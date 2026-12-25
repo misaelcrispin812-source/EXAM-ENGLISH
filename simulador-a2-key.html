@@ -425,8 +425,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>Ejercicios de gramática A2 por temas: presente simple y continuo, pasado, futuro, comparativos, modales, preposiciones y preguntas. Corrección inmediata con explicación.</p>
-          <div class="exam-meta"><span>7 temas</span><span>54 preguntas</span><span>Sin límite</span></div>
+          <p>Gramática A2 y vocabulario cotidiano: there is/are, peticiones, direcciones, estudios, casa, familia, ciudad y tiempo libre, además de los temas ya incluidos. Corrección inmediata con explicación.</p>
+          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -1250,13 +1250,13 @@ DATA.grammar.topics = [
   },
   {
     id: 'g8', title: 'Present perfect', emoji: '✅',
-    rule: '<b>Present perfect:</b> have/has + participio pasado. Experiencias (<i>ever/never</i>), acciones recientes (<i>just</i>) y resultados presentes (<i>already/yet</i>). <b>For</b> (periodo) y <b>since</b> (inicio).',
+    rule: '<b>Present perfect:</b> have/has + participio pasado. Introducción a experiencias (<i>ever/never</i>), acciones recientes (<i>just</i>) y resultados presentes (<i>already/yet</i>). El uso con <i>for/since</i> se practica en B1.',
     items: [
       { id: 'g8q1', q: 'I have ___ finished my homework.', options: ['just', 'yet', 'ever'], answer: 0, explain: '"Just" = hace muy poco.' },
       { id: 'g8q2', q: 'Have you ___ been to London?', options: ['ever', 'never', 'yet'], answer: 0, explain: 'Experiencia en preguntas: ever.' },
       { id: 'g8q3', q: "She hasn't called me ___.", options: ['already', 'yet', 'just'], answer: 1, explain: '"Yet" en negativas al final.' },
-      { id: 'g8q4', q: 'We have lived here ___ 2019.', options: ['for', 'since', 'ago'], answer: 1, explain: 'Since + punto de inicio.' },
-      { id: 'g8q5', q: 'They have known each other ___ ten years.', options: ['since', 'for', 'from'], answer: 1, explain: 'For + periodo de tiempo.' },
+      { id: 'g8q4', q: 'Have you ___ ridden a horse?', options: ['ever', 'never', 'yet'], answer: 0, explain: 'Ever se usa en preguntas sobre experiencias.' },
+      { id: 'g8q5', q: 'She has ___ eaten octopus; this is her first time.', options: ['never', 'ever', 'just'], answer: 0, explain: 'Never expresa que no se ha tenido esa experiencia.' },
       { id: 'g8q6', q: 'I have ___ seen that film. It was great!', options: ['already', 'yet', 'ever'], answer: 0, explain: 'Already en afirmativas.' },
       { id: 'g8q7', q: "He has ___ eaten sushi. He doesn't like it.", options: ['never', 'ever', 'just'], answer: 0, explain: 'Never = nunca en la vida.' },
       { id: 'g8q8', q: 'Has the train arrived ___?', options: ['yet', 'already', 'just'], answer: 0, explain: 'En preguntas se usa normalmente yet.' }
@@ -1428,6 +1428,118 @@ DATA.grammar.topics = [
       { id: 'g20q6', q: "Can you ___ your room, please? It's very messy.", options: ['tidy up', 'wake up', 'look up'], answer: 0, explain: 'Tidy up = ordenar.' },
       { id: 'g20q7', q: "It was so ___ that we couldn't see the road.", options: ['foggy', 'sunny', 'hot'], answer: 0, explain: 'Foggy = con niebla.' },
       { id: 'g20q8', q: 'I need to ___ the bus at 8:15.', options: ['catch', 'ride', 'drive'], answer: 0, explain: 'Catch the bus = tomar el autobús.' }
+    ]
+  },
+  {
+    id: 'g21', title: 'There is/are & quantities', emoji: '🏘️',
+    rule: '<b>There is</b> + singular/incontable; <b>there are</b> + plural. Preguntas: <i>Is there...?</i> / <i>Are there...?</i> Usa <b>a/an</b> con un sustantivo contable singular, <b>some</b> normalmente en afirmativas y <b>any</b> en preguntas y negativas.',
+    items: [
+      { id: 'g21q1', q: 'There ___ a bus stop near the school.', options: ['is', 'are', 'be'], answer: 0, explain: 'There is + sustantivo singular: a bus stop.' },
+      { id: 'g21q2', q: '___ there any apples in the fridge?', options: ['Is', 'Are', 'Do'], answer: 1, explain: 'Pregunta con sustantivo plural: Are there...?' },
+      { id: 'g21q3', q: 'There ___ any milk left.', options: ["isn't", "aren't", "don't"], answer: 0, explain: 'Milk es incontable: there isn\'t any milk.' },
+      { id: 'g21q4', q: 'There are ___ sandwiches for everyone.', options: ['some', 'any', 'a'], answer: 0, explain: 'Some se usa normalmente en afirmativas.' },
+      { id: 'g21q5', q: 'There is ___ orange on the table.', options: ['a', 'an', 'some'], answer: 1, explain: 'An va antes de un sonido vocálico: an orange.' },
+      { id: 'g21q6', q: 'How ___ chairs are there in the room?', options: ['much', 'many', 'any'], answer: 1, explain: 'Many se usa con sustantivos contables plurales.' },
+      { id: 'g21q7', q: 'How ___ water is there in the bottle?', options: ['many', 'much', 'few'], answer: 1, explain: 'Much se usa con sustantivos incontables.' },
+      { id: 'g21q8', q: 'There ___ two bedrooms and a bathroom.', options: ['is', 'are', 'has'], answer: 1, explain: 'El primer sustantivo es plural: there are two bedrooms.' }
+    ]
+  },
+  {
+    id: 'g22', title: 'Imperatives, let\'s & polite requests', emoji: '🙋',
+    rule: 'Usa el verbo base para instrucciones (<i>Turn left</i>), <b>don\'t + verbo</b> para prohibiciones y <b>let\'s + verbo</b> para sugerencias. En peticiones: <i>Can/Could you + verbo?</i>; <i>would like</i> va seguido de <b>to + infinitivo</b>.',
+    items: [
+      { id: 'g22q1', q: '___ straight ahead at the next street.', options: ['Go', 'Goes', 'Going'], answer: 0, explain: 'El imperativo afirmativo usa el verbo base: go.' },
+      { id: 'g22q2', q: 'Let\'s ___ a film tonight.', options: ['watch', 'to watch', 'watching'], answer: 0, explain: 'Let\'s + verbo base.' },
+      { id: 'g22q3', q: '___ touch that wire. It is dangerous.', options: ["Don't", "Doesn't", "Not"], answer: 0, explain: 'Imperativo negativo: don\'t + verbo base.' },
+      { id: 'g22q4', q: 'Would you like ___ with us?', options: ['come', 'to come', 'coming'], answer: 1, explain: 'Would like + to + infinitivo.' },
+      { id: 'g22q5', q: 'Could you ___ me the way to the station?', options: ['tell', 'to tell', 'telling'], answer: 0, explain: 'Could you + verbo base para una petición cortés.' },
+      { id: 'g22q6', q: '___ be careful near the road.', options: ['Please', 'Are', 'Do to'], answer: 0, explain: 'Please puede suavizar una instrucción.' },
+      { id: 'g22q7', q: 'Let\'s ___ late for class.', options: ['not be', "don't be", "aren't"], answer: 0, explain: 'Let\'s not + verbo base.' },
+      { id: 'g22q8', q: 'Can I ___ you a hand?', options: ['give', 'to give', 'giving'], answer: 0, explain: 'Can I + verbo base para ofrecer ayuda.' }
+    ]
+  },
+  {
+    id: 'g23', title: 'Prepositions of movement & directions', emoji: '🧭',
+    rule: '<b>Across</b> = de un lado al otro; <b>through</b> = por dentro; <b>along</b> = siguiendo una calle o camino; <b>past</b> = pasando junto a algo; <b>between</b> = entre dos lugares. Para dar indicaciones: <i>turn left/right</i> y <i>go straight ahead</i>.',
+    items: [
+      { id: 'g23q1', q: 'We walked ___ the bridge to reach the other side.', options: ['across', 'through', 'between'], answer: 0, explain: 'Across indica cruzar de un lado al otro.' },
+      { id: 'g23q2', q: 'The train went ___ a long tunnel.', options: ['through', 'across', 'along'], answer: 0, explain: 'Through indica movimiento por el interior de un túnel.' },
+      { id: 'g23q3', q: 'Walk ___ this street until you see the bank.', options: ['along', 'through', 'between'], answer: 0, explain: 'Along indica seguir una calle o camino.' },
+      { id: 'g23q4', q: 'The pharmacy is ___ the bank and the café.', options: ['between', 'across', 'through'], answer: 0, explain: 'Between se usa para la posición entre dos lugares.' },
+      { id: 'g23q5', q: 'Go ___ the school; the bus stop is just after it.', options: ['past', 'through', 'across'], answer: 0, explain: 'Past indica pasar junto a un lugar.' },
+      { id: 'g23q6', q: 'Turn left ___ the traffic lights.', options: ['at', 'through', 'between'], answer: 0, explain: 'At the traffic lights = en el semáforo.' },
+      { id: 'g23q7', q: 'We got ___ the bus at the station.', options: ['off', 'across', 'through'], answer: 0, explain: 'Get off = bajar de un autobús.' },
+      { id: 'g23q8', q: 'The children ran ___ the room when the bell rang.', options: ['into', 'along', 'past'], answer: 0, explain: 'Into expresa movimiento hacia el interior.' }
+    ]
+  },
+  {
+    id: 'g24', title: 'Vocabulary: School & studies', emoji: '🎒',
+    rule: 'Vocabulario A2 de estudios: <b>subject, lesson, timetable, break, homework, exam, mark, classmate</b>. Colocaciones: <i>do homework, revise for an exam, get a good mark</i>.',
+    items: [
+      { id: 'g24q1', q: 'My favourite school ___ is history.', options: ['subject', 'break', 'mark'], answer: 0, explain: 'Subject = asignatura.' },
+      { id: 'g24q2', q: 'We have a short ___ between the two lessons.', options: ['break', 'timetable', 'exam'], answer: 0, explain: 'Break = recreo/descanso.' },
+      { id: 'g24q3', q: 'I need to ___ for my English exam tonight.', options: ['study', 'pass', 'lend'], answer: 0, explain: 'Study for an exam = estudiar para un examen.' },
+      { id: 'g24q4', q: 'Please write the test date in your ___.', options: ['timetable', 'classmate', 'homework'], answer: 0, explain: 'Timetable = horario.' },
+      { id: 'g24q5', q: 'I got a good ___ in my maths test.', options: ['mark', 'lesson', 'subject'], answer: 0, explain: 'Mark = nota/calificación.' },
+      { id: 'g24q6', q: 'We have to ___ our homework before Friday.', options: ['do', 'make', 'take'], answer: 0, explain: 'Do homework es la colocación correcta.' },
+      { id: 'g24q7', q: 'Leo sits next to me in class. He is my ___.', options: ['classmate', 'teacher', 'timetable'], answer: 0, explain: 'Classmate = compañero de clase.' },
+      { id: 'g24q8', q: 'She passed the ___ and celebrated with her friends.', options: ['exam', 'break', 'subject'], answer: 0, explain: 'Pass an exam = aprobar un examen.' }
+    ]
+  },
+  {
+    id: 'g25', title: 'Vocabulary: Home & household chores', emoji: '🛋️',
+    rule: 'Vocabulario A2 de casa: <b>kitchen, bedroom, cupboard, shelf, stairs, sink, pillow, blanket</b>. Tareas: <i>make the bed, wash the dishes, do the washing, sweep the floor</i>.',
+    items: [
+      { id: 'g25q1', q: 'We keep the plates and cups in the ___.', options: ['cupboard', 'pillow', 'stairs'], answer: 0, explain: 'Cupboard = armario.' },
+      { id: 'g25q2', q: 'Put the books on the ___.', options: ['shelf', 'sink', 'blanket'], answer: 0, explain: 'Shelf = estante.' },
+      { id: 'g25q3', q: 'You wash your hands in the ___.', options: ['sink', 'pillow', 'stairs'], answer: 0, explain: 'Sink = fregadero/lavabo.' },
+      { id: 'g25q4', q: 'It is cold, so I need another ___.', options: ['blanket', 'shelf', 'cupboard'], answer: 0, explain: 'Blanket = manta.' },
+      { id: 'g25q5', q: 'I always ___ before I leave for school.', options: ['make my bed', 'do my shelf', 'wash my pillow'], answer: 0, explain: 'Make the bed = hacer la cama.' },
+      { id: 'g25q6', q: 'After dinner, we ___ together.', options: ['wash the dishes', 'make the stairs', 'do the pillow'], answer: 0, explain: 'Wash the dishes = lavar los platos.' },
+      { id: 'g25q7', q: 'Could you ___ the floor? It is dirty.', options: ['sweep', 'make', 'catch'], answer: 0, explain: 'Sweep the floor = barrer el suelo.' },
+      { id: 'g25q8', q: 'My bedroom is upstairs. I go up the ___.', options: ['stairs', 'sink', 'cupboard'], answer: 0, explain: 'Stairs = escaleras.' }
+    ]
+  },
+  {
+    id: 'g26', title: 'Vocabulary: People & family', emoji: '👨‍👩‍👧',
+    rule: 'Familia y personas: <b>parents, grandparents, cousin, aunt, uncle, only child, friendly, shy</b>. Apariencia: <b>curly hair, straight hair, beard, glasses</b>. Expresiones: <i>look like, have brown eyes, be a good friend</i>.',
+    items: [
+      { id: 'g26q1', q: 'My mother\'s sister is my ___.', options: ['aunt', 'cousin', 'niece'], answer: 0, explain: 'Aunt = tía.' },
+      { id: 'g26q2', q: 'My uncle\'s daughter is my ___.', options: ['cousin', 'grandmother', 'neighbour'], answer: 0, explain: 'Cousin = prima/primo.' },
+      { id: 'g26q3', q: 'Ben has no brothers or sisters. He is an ___.', options: ['only child', 'uncle', 'adult'], answer: 0, explain: 'Only child = hijo único.' },
+      { id: 'g26q4', q: 'Mia has many friends and talks to everyone. She is ___.', options: ['friendly', 'shy', 'tired'], answer: 0, explain: 'Friendly = amable/sociable.' },
+      { id: 'g26q5', q: 'He doesn\'t speak much to new people. He is ___.', options: ['shy', 'curly', 'friendly'], answer: 0, explain: 'Shy = tímido.' },
+      { id: 'g26q6', q: 'My brother has ___ hair, not straight hair.', options: ['curly', 'beard', 'glasses'], answer: 0, explain: 'Curly hair = pelo rizado.' },
+      { id: 'g26q7', q: 'You ___ your father. You have the same eyes.', options: ['look like', 'look after', 'look for'], answer: 0, explain: 'Look like = parecerse a.' },
+      { id: 'g26q8', q: 'My cousin and I spend a lot of time together. We are good ___.', options: ['friends', 'classmates', 'neighbours'], answer: 0, explain: 'Good friends = buenos amigos.' }
+    ]
+  },
+  {
+    id: 'g27', title: 'Vocabulary: Town & transport', emoji: '🚏',
+    rule: 'Lugares y transporte: <b>library, post office, bus stop, railway station, traffic lights, crossing, platform, underground</b>. Indicaciones: <i>turn left, go straight on, get on/off</i>.',
+    items: [
+      { id: 'g27q1', q: 'You can borrow books from the ___.', options: ['library', 'crossing', 'platform'], answer: 0, explain: 'Library = biblioteca.' },
+      { id: 'g27q2', q: 'I need to send this letter at the ___.', options: ['post office', 'bus stop', 'café'], answer: 0, explain: 'Post office = oficina de correos.' },
+      { id: 'g27q3', q: 'We waited for the bus at the ___.', options: ['bus stop', 'platform', 'crossing'], answer: 0, explain: 'Bus stop = parada de autobús.' },
+      { id: 'g27q4', q: 'The train leaves from ___ four.', options: ['platform', 'traffic lights', 'underground'], answer: 0, explain: 'Platform = andén.' },
+      { id: 'g27q5', q: 'Stop when the ___ are red.', options: ['traffic lights', 'railway station', 'post office'], answer: 0, explain: 'Traffic lights = semáforos.' },
+      { id: 'g27q6', q: 'Use the pedestrian ___ to cross the road safely.', options: ['crossing', 'platform', 'library'], answer: 0, explain: 'Pedestrian crossing = paso de peatones.' },
+      { id: 'g27q7', q: 'In London, many people travel by ___.', options: ['underground', 'crossing', 'traffic lights'], answer: 0, explain: 'Underground = metro.' },
+      { id: 'g27q8', q: 'The bus is here. Let\'s ___ quickly.', options: ['get on', 'get off', 'get up'], answer: 0, explain: 'Get on = subir a un autobús.' }
+    ]
+  },
+  {
+    id: 'g28', title: 'Vocabulary: Hobbies & entertainment', emoji: '🎨',
+    rule: 'Tiempo libre: <b>board game, concert, match, team, guitar, photography, cycling, swimming</b>. Colocaciones: <i>play chess, go cycling, take photos, watch a match</i>.',
+    items: [
+      { id: 'g28q1', q: 'We play this board game with black and white pieces: ___.', options: ['chess', 'cycling', 'concert'], answer: 0, explain: 'Chess = ajedrez.' },
+      { id: 'g28q2', q: 'My favourite band is playing a ___ on Saturday.', options: ['concert', 'match', 'team'], answer: 0, explain: 'Concert = concierto.' },
+      { id: 'g28q3', q: 'Our school ___ won the football game.', options: ['team', 'guitar', 'photography'], answer: 0, explain: 'Team = equipo.' },
+      { id: 'g28q4', q: 'I play the ___ in a music group.', options: ['guitar', 'cycling', 'match'], answer: 0, explain: 'Guitar = guitarra.' },
+      { id: 'g28q5', q: 'Let\'s go ___ in the park this afternoon.', options: ['cycling', 'chess', 'concert'], answer: 0, explain: 'Go cycling = ir en bicicleta.' },
+      { id: 'g28q6', q: 'I enjoy ___; I take pictures of birds and buildings.', options: ['photography', 'swimming', 'football'], answer: 0, explain: 'Photography = fotografía.' },
+      { id: 'g28q7', q: 'We are going to ___ a football match on TV.', options: ['watch', 'play', 'do'], answer: 0, explain: 'Watch a match = ver un partido.' },
+      { id: 'g28q8', q: 'She goes ___ at the pool every Sunday.', options: ['swimming', 'chess', 'guitar'], answer: 0, explain: 'Go swimming = ir a nadar.' }
     ]
   }
 ];
@@ -3030,8 +3142,13 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
+  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarCount());
+  if (sg) sg.textContent = String(grammarTotal);
+  const sgTopicsHome = $('#statGrammarTopicsHome');
+  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
+  const sgCountHome = $('#statGrammarCountHome');
+  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

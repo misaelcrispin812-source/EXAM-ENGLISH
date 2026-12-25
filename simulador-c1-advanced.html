@@ -455,8 +455,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>8 temas avanzados C1 (inversión, condicionales mixtas, pasiva avanzada, causativos, estructuras enfáticas, gerundios/infinitivos complejos, conectores y modales de deducción).</p>
-          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
+          <p>Gramática avanzada y vocabulario académico C1, con práctica de registro formal e informal, tono y adecuación al contexto.</p>
+          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -1793,6 +1793,21 @@ DATA.grammar.topics.push({
     { id: 'g36_6', q: 'The damage is ___. (reverse)', options: ['irreversible', 'unreversible', 'disreversible'], answer: 0, explain: 'ir- + reversible: irreversible.' },
     { id: 'g36_7', q: 'The response was ___ slow. (proportion)', options: ['disproportionately', 'unproportionately', 'inproportionately'], answer: 0, explain: 'dis- + proportionate + -ly.' },
     { id: 'g36_8', q: 'They launched a ___ attack. (counter)', options: ['counterattack', 'anticounter', 'againstattack'], answer: 0, explain: 'Prefijo counter-: counterattack.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g37', emoji: '🎙️', title: 'Register, Tone & Formal vs. Informal English',
+  rule: 'En C1, elige el registro según el propósito y el destinatario. El inglés formal suele preferir formas completas, peticiones indirectas y léxico preciso; el informal admite contracciones, phrasal verbs y expresiones conversacionales.',
+  items: [
+    { id: 'g37_1', q: 'In a formal email, which opening is most appropriate?', options: ['Dear Ms Patel,', 'Hey,', 'Hiya!'], answer: 0, explain: 'Dear + tratamiento/nombre es apropiado en correspondencia formal.' },
+    { id: 'g37_2', q: 'Please ___ the attached report at your earliest convenience.', options: ['review', 'check it out', 'have a look-see at'], answer: 0, explain: 'Review es más preciso y formal que check it out.' },
+    { id: 'g37_3', q: 'Which request sounds most tactful in a professional context?', options: ['Would you mind sending the figures by Friday?', 'Send me the figures by Friday.', 'You have to send the figures Friday.'], answer: 0, explain: 'Would you mind... formula una petición indirecta y cortés.' },
+    { id: 'g37_4', q: 'Choose the more formal alternative to: The plan was put off.', options: ['The plan was postponed.', 'The plan got pushed back.', 'The plan was put on hold kinda.'], answer: 0, explain: 'Postpone es una alternativa formal a put off.' },
+    { id: 'g37_5', q: 'A report should normally avoid which expression?', options: ['kids', 'children', 'young people'], answer: 0, explain: 'Kids es informal; children es más neutral/formal.' },
+    { id: 'g37_6', q: 'Which sentence is suitably cautious for an academic discussion?', options: ['The results appear to suggest a gradual change.', 'The results prove everything changed.', 'The results are, like, a huge deal.'], answer: 0, explain: 'Appear to suggest expresa cautela y evita una afirmación excesiva.' },
+    { id: 'g37_7', q: 'Choose the appropriate formal disagreement.', options: ['I am not entirely convinced by this argument.', 'That idea is rubbish.', 'Nah, I don\'t buy it.'], answer: 0, explain: 'I am not entirely convinced suaviza el desacuerdo sin perder claridad.' },
+    { id: 'g37_8', q: 'Which phrase is best suited to a friendly message to a close colleague?', options: ['Let\'s catch up over coffee.', 'I would be grateful if you could attend.', 'Please accept the assurances of my highest consideration.'], answer: 0, explain: 'Catch up over coffee es conversacional e informal.' }
   ]
 });
 
@@ -3227,8 +3242,13 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
+  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarCount());
+  if (sg) sg.textContent = String(grammarTotal);
+  const sgTopicsHome = $('#statGrammarTopicsHome');
+  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
+  const sgCountHome = $('#statGrammarCountHome');
+  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

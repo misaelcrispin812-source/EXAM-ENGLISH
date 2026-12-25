@@ -455,8 +455,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>8 temas avanzados C2 (inversión, condicionales mixtas, pasiva avanzada, causativos, estructuras enfáticas, gerundios/infinitivos complejos, conectores y modales de deducción).</p>
-          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
+          <p>Gramática y vocabulario avanzado C2, con énfasis en precisión léxica, colocaciones y uso de palabras según el contexto.</p>
+          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -1793,6 +1793,21 @@ DATA.grammar.topics.push({
     { id: 'g36_6', q: 'I can ___ you that everything is fine.', options: ['assure', 'ensure', 'insure'], answer: 0, explain: 'Assure = dar seguridad a alguien.' },
     { id: 'g36_7', q: 'The medicine had ___ effects.', options: ['adverse', 'averse', 'inverse'], answer: 0, explain: 'Adverse = adverso. Averse = reacio a.' },
     { id: 'g36_8', q: 'She is not ___ to taking risks.', options: ['averse', 'adverse', 'inverse'], answer: 0, explain: 'Averse to = reacio a.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g37', emoji: '🎯', title: 'Lexical Precision in Context',
+  rule: 'C2 requiere elegir palabras por significado, colocación y contexto, no solo por traducción. Fíjate en el registro, las restricciones gramaticales y las asociaciones habituales de cada palabra.',
+  items: [
+    { id: 'g37_1', q: 'The inquiry found no evidence to ___ the witness\'s account; the footage contradicted it.', options: ['corroborate', 'undermine', 'mitigate'], answer: 0, explain: 'Corroborate = confirmar o respaldar con pruebas.' },
+    { id: 'g37_2', q: 'The new measures are intended to ___ the effects of the crisis, not eliminate it entirely.', options: ['mitigate', 'scrutinise', 'corroborate'], answer: 0, explain: 'Mitigate = reducir la gravedad o el impacto.' },
+    { id: 'g37_3', q: 'The committee will ___ every clause before approving the contract.', options: ['scrutinise', 'alleviate', 'concede'], answer: 0, explain: 'Scrutinise = examinar con mucho cuidado.' },
+    { id: 'g37_4', q: 'By omitting the results, the report may ___ the credibility of the entire study.', options: ['undermine', 'corroborate', 'alleviate'], answer: 0, explain: 'Undermine credibility = debilitar la credibilidad.' },
+    { id: 'g37_5', q: 'The policy was ___ designed as a temporary measure, yet it remained in place for decades.', options: ['ostensibly', 'unequivocally', 'sporadically'], answer: 0, explain: 'Ostensibly indica lo que se afirma o parece ser, con posible contraste con la realidad.' },
+    { id: 'g37_6', q: 'Refusing to disclose the data is ___ obstructing the investigation.', options: ['tantamount to', 'on behalf of', 'in keeping with'], answer: 0, explain: 'Be tantamount to + sustantivo/-ing = equivaler prácticamente a.' },
+    { id: 'g37_7', q: 'The ruling marked a ___ moment in the history of privacy law; the approach changed permanently.', options: ['watershed', 'fleeting', 'incidental'], answer: 0, explain: 'A watershed moment = un punto de inflexión decisivo.' },
+    { id: 'g37_8', q: 'The proposal was workable, ___ expensive.', options: ['albeit', 'whereby', 'lest'], answer: 0, explain: 'Albeit = aunque; introduce una concesión breve: workable, albeit expensive.' }
   ]
 });
 
@@ -3227,8 +3242,13 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
+  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarCount());
+  if (sg) sg.textContent = String(grammarTotal);
+  const sgTopicsHome = $('#statGrammarTopicsHome');
+  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
+  const sgCountHome = $('#statGrammarCountHome');
+  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

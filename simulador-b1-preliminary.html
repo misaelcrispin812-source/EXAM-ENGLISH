@@ -456,8 +456,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>Ejercicios de gramática B1 por temas: present perfect, pasados, futuro, condicionales, pasiva, relativos, modales y gerundio o infinitivo. Corrección inmediata con explicación.</p>
-          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
+          <p>Gramática B1 y vocabulario temático, incluidas las diferencias entre used to, be used to y get used to. Corrección inmediata con explicación.</p>
+          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -1450,7 +1450,7 @@ DATA.speaking.parts = [
    ========================================================= */
 DATA.grammar.topics.push({
   id: 'g1', emoji: '🧩', title: 'Present perfect',
-  rule: 'Present perfect: have/has + participio pasado. Usos: experiencias (ever/never), acciones recientes (just/already/yet), y situaciones que continúan (for/since). Present Perfect Continuous: have/has been + -ing para duración (How long have you been...?).',
+  rule: 'Present perfect: have/has + participio pasado. Usos: experiencias (ever/never), acciones recientes (just/already/yet) y situaciones que continúan (for + periodo, since + inicio).',
   items: [
     { id: 'g1_1', q: 'I ___ my keys. I can\'t find them anywhere.', options: ['have lost', 'lost', 'lose'], answer: 0, explain: 'Resultado presente de una acción pasada: have lost.' },
     { id: 'g1_2', q: 'We ___ in this town since 2019.', options: ['live', 'have lived', 'are living'], answer: 1, explain: 'Acción que empezó en el pasado y continúa: have lived + since.' },
@@ -1459,7 +1459,7 @@ DATA.grammar.topics.push({
     { id: 'g1_5', q: 'I haven\'t seen Tom ___ last Friday.', options: ['for', 'since', 'from'], answer: 1, explain: 'Since + momento de inicio.' },
     { id: 'g1_6', q: 'They ___ just finished their homework.', options: ['have', 'has', 'had'], answer: 0, explain: 'Acción reciente con just: have just finished.' },
     { id: 'g1_7', q: 'I haven\'t called him ___.', options: ['already', 'yet', 'still'], answer: 1, explain: 'Yet en negativas al final: haven\'t... yet.' },
-    { id: 'g1_8', q: 'How long ___ you been learning English?', options: ['do', 'have', 'are'], answer: 1, explain: 'Present Perfect Continuous para duración: have you been learning.' }
+    { id: 'g1_8', q: 'How long ___ you known Maya? They met at primary school.', options: ['do', 'have', 'are'], answer: 1, explain: 'Present perfect simple con el verbo de estado know y duración que continúa.' }
   ]
 });
 
@@ -2016,6 +2016,21 @@ DATA.grammar.topics.push({
     { id: 'g38_6', q: 'The ___ of this book is famous. (invent)', options: ['inventor', 'invention', 'inventive'], answer: 0, explain: '-ion/-or: invention (cosa) / inventor (persona). Aquí elige la forma correcta según contexto: The invention of...' },
     { id: 'g38_7', q: 'This exercise is ___. I can\'t do it. (possible)', options: ['impossible', 'unpossible', 'dispossible'], answer: 0, explain: 'Prefijo negativo: impossible.' },
     { id: 'g38_8', q: 'He gave me a very ___ present. (use)', options: ['useful', 'useless', 'used'], answer: 0, explain: '-ful = con cualidad: useful.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g39', emoji: '🔁', title: 'Used to vs. be/get used to',
+  rule: '<b>Used to + verbo base</b> describe hábitos o estados pasados que ya no son verdad. <b>Be used to + sustantivo/-ing</b> significa estar acostumbrado; <b>get used to</b> expresa el proceso de acostumbrarse.',
+  items: [
+    { id: 'g39_1', q: 'We ___ live near the beach when I was a child.', options: ['used to', 'are used to', 'use to'], answer: 0, explain: 'Used to + verbo base para un estado habitual pasado.' },
+    { id: 'g39_2', q: 'I ___ like coffee, but now I drink it every day.', options: ["didn't use to", "wasn't used to", "don't used to"], answer: 0, explain: 'Negativa en pasado: didn\'t use to + verbo base.' },
+    { id: 'g39_3', q: '___ you use to walk to school?', options: ['Did', 'Were', 'Do'], answer: 0, explain: 'Pregunta: Did + sujeto + use to + verbo base.' },
+    { id: 'g39_4', q: 'She works at night, so she is ___ working late.', options: ['used to', 'use to', 'get used'], answer: 0, explain: 'Be used to + forma -ing: estar acostumbrado.' },
+    { id: 'g39_5', q: 'It was difficult at first, but I ___ the cold weather now.', options: ['am used to', 'used to', 'use to'], answer: 0, explain: 'Am used to + sustantivo: ya estoy acostumbrado al frío.' },
+    { id: 'g39_6', q: 'He moved to Spain last year and is still ___ speaking Spanish every day.', options: ['getting used to', 'used to', 'use to'], answer: 0, explain: 'Get used to + -ing expresa el proceso de acostumbrarse.' },
+    { id: 'g39_7', q: 'My grandparents ___ have a car, so they walked everywhere.', options: ["didn't use to", "weren't used to", "don't use"], answer: 0, explain: 'Un hábito pasado que ya no existe: didn\'t use to have.' },
+    { id: 'g39_8', q: 'After a month, she ___ her new routine.', options: ['got used to', 'used to', 'was use to'], answer: 0, explain: 'Got used to + sustantivo expresa que llegó a acostumbrarse.' }
   ]
 });
 
@@ -3701,8 +3716,13 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
+  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarCount());
+  if (sg) sg.textContent = String(grammarTotal);
+  const sgTopicsHome = $('#statGrammarTopicsHome');
+  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
+  const sgCountHome = $('#statGrammarCountHome');
+  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

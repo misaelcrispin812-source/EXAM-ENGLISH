@@ -455,8 +455,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>8 temas avanzados B2 (inversión, condicionales mixtas, pasiva avanzada, causativos, estructuras enfáticas, gerundios/infinitivos complejos, conectores y modales de deducción).</p>
-          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
+          <p>Gramática avanzada y vocabulario contextual B2, con práctica de tiempos, estructuras, consumo, alimentación y vida urbana.</p>
+          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -1827,6 +1827,66 @@ DATA.grammar.topics.push({
     { id: 'g38_6', q: 'It was an extremely ___ situation. (danger)', options: ['dangerous', 'endangered', 'dangerful'], answer: 0, explain: '-ous: dangerous.' },
     { id: 'g38_7', q: 'He behaved ___ at the meeting. (profession)', options: ['professionally', 'professional', 'profession'], answer: 0, explain: 'Adverbio: professionally.' },
     { id: 'g38_8', q: 'The instructions were ___, so nobody understood. (clear)', options: ['unclear', 'disclear', 'inclear'], answer: 0, explain: 'Prefijo negativo: unclear.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g39', emoji: '⏱️', title: 'Present Perfect Continuous',
+  rule: '<b>Have/has been + -ing</b> destaca la duración de una actividad que empezó antes y continúa, o una actividad reciente cuyo resultado vemos ahora. Contrasta con el present perfect simple para estados y acciones completadas.',
+  items: [
+    { id: 'g39_1', q: 'I ___ all morning, so I need a break.', options: ['have been studying', 'had studied', 'am studying'], answer: 0, explain: 'Duración de una actividad reciente con resultado presente: have been studying.' },
+    { id: 'g39_2', q: 'How long ___ for the bus?', options: ['have you been waiting', 'are you waiting', 'did you wait'], answer: 0, explain: 'How long pregunta por una duración que continúa: have you been waiting.' },
+    { id: 'g39_3', q: 'The streets are wet. It ___ all night.', options: ['has been raining', 'had rained', 'is raining'], answer: 0, explain: 'Una actividad reciente explica el resultado presente: has been raining.' },
+    { id: 'g39_4', q: 'She ___ at the hospital since March.', options: ['has been working', 'is working', 'worked'], answer: 0, explain: 'Since + inicio y actividad que continúa: has been working.' },
+    { id: 'g39_5', q: 'Why are your hands covered in paint? ___ you ___ the fence?', options: ['Have / been painting', 'Did / paint', 'Are / paint'], answer: 0, explain: 'La actividad reciente explica el resultado visible ahora.' },
+    { id: 'g39_6', q: 'He ___ for three hours and still has not finished the report.', options: ['has been working', 'worked', 'is worked'], answer: 0, explain: 'La acción continúa y se destaca cuánto tiempo lleva.' },
+    { id: 'g39_7', q: 'I ___ this car for ten years, so I know it well.', options: ['have owned', 'have been owning', 'am owning'], answer: 0, explain: 'Own es un verbo de estado y normalmente se usa en present perfect simple.' },
+    { id: 'g39_8', q: 'We ___ three reports today; they are ready to send.', options: ['have written', 'have been writing', 'are writing'], answer: 0, explain: 'Se destaca el resultado completo: los tres informes están listos.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g40', emoji: '⏪', title: 'Future in the Past',
+  rule: '<b>Would + verbo base</b> expresa una predicción o intención futura vista desde un momento pasado. <b>Was/were going to</b> describe un plan pasado, a menudo no realizado; <b>was/were about to</b> indica que algo iba a ocurrir inmediatamente.',
+  items: [
+    { id: 'g40_1', q: 'I thought the meeting ___ at nine, but it started at ten.', options: ['would begin', 'will begin', 'begins'], answer: 0, explain: 'Would begin expresa futuro visto desde un momento pasado.' },
+    { id: 'g40_2', q: 'They ___ move abroad, but they changed their minds.', options: ['were going to', 'are going to', 'would have'], answer: 0, explain: 'Were going to expresa un plan pasado que no se realizó.' },
+    { id: 'g40_3', q: 'He said he ___ me after work.', options: ['would call', 'will call', 'calls'], answer: 0, explain: 'En estilo indirecto, will pasa a would.' },
+    { id: 'g40_4', q: 'We ___ buy tickets, but the concert sold out first.', options: ['were going to', 'would', 'have been'], answer: 0, explain: 'Were going to describe una intención que no llegó a realizarse.' },
+    { id: 'g40_5', q: 'She knew that one day she ___ a successful designer.', options: ['would become', 'will become', 'becomes'], answer: 0, explain: 'Would become es una predicción futura desde el pasado.' },
+    { id: 'g40_6', q: 'I was just ___ call you when you arrived.', options: ['about to', 'going', 'due'], answer: 0, explain: 'Was about to + verbo indica una acción inminente en el pasado.' },
+    { id: 'g40_7', q: 'The bus ___ leave at six, but it was delayed.', options: ['was due to', 'would to', 'is about'], answer: 0, explain: 'Was due to + verbo expresa algo programado para después.' },
+    { id: 'g40_8', q: 'Nobody expected that the small shop ___ into a large company.', options: ['would grow', 'will grow', 'grows'], answer: 0, explain: 'Would grow sitúa el crecimiento futuro desde una perspectiva pasada.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g41', emoji: '🥗', title: 'Food, Nutrition & Consumer Choices',
+  rule: 'Alimentación y consumo B2: <b>nutritious, processed, portion, dietary, locally sourced, expiry date, food waste, misleading label</b>. Colocaciones: <i>a balanced diet, cut down on sugar, reduce waste</i>.',
+  items: [
+    { id: 'g41_1', q: 'Fresh vegetables are usually more ___ than heavily processed snacks.', options: ['nutritious', 'nutritional', 'nutrition'], answer: 0, explain: 'Nutritious describe comida que aporta nutrientes.' },
+    { id: 'g41_2', q: 'This meal contains a lot of salt because it is highly ___.', options: ['processed', 'sourced', 'balanced'], answer: 0, explain: 'Processed = procesado.' },
+    { id: 'g41_3', q: 'The recipe serves four people, so each ___ should be moderate.', options: ['portion', 'label', 'waste'], answer: 0, explain: 'Portion = porción.' },
+    { id: 'g41_4', q: 'The doctor recommended a ___ diet with less sugar.', options: ['balanced', 'expired', 'misleading'], answer: 0, explain: 'A balanced diet = una dieta equilibrada.' },
+    { id: 'g41_5', q: 'Always check the ___ date before buying fresh food.', options: ['expiry', 'portion', 'source'], answer: 0, explain: 'Expiry date = fecha de caducidad.' },
+    { id: 'g41_6', q: 'The supermarket buys vegetables from nearby farms; they are ___.', options: ['locally sourced', 'highly processed', 'well advertised'], answer: 0, explain: 'Locally sourced = de origen local.' },
+    { id: 'g41_7', q: 'Restaurants can help the environment by reducing food ___.', options: ['waste', 'diet', 'portion'], answer: 0, explain: 'Food waste = desperdicio de alimentos.' },
+    { id: 'g41_8', q: 'The package says "healthy", but it contains lots of sugar. The label may be ___.', options: ['misleading', 'nutritious', 'balanced'], answer: 0, explain: 'Misleading = engañoso.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g42', emoji: '🏙️', title: 'Urban Life, Transport & Infrastructure',
+  rule: 'Ciudad y transporte B2: <b>commute, congestion, pedestrianised, affordable housing, amenities, outskirts, redevelopment, traffic-calming</b>. Colocaciones: <i>ease congestion, improve public transport, regenerate a neighbourhood</i>.',
+  items: [
+    { id: 'g42_1', q: 'I ___ to work by train every day; the journey takes 40 minutes.', options: ['commute', 'congest', 'redevelop'], answer: 0, explain: 'Commute = desplazarse habitualmente entre casa y trabajo.' },
+    { id: 'g42_2', q: 'The roads are full of cars and traffic ___.', options: ['congestion', 'amenities', 'housing'], answer: 0, explain: 'Traffic congestion = congestión de tráfico.' },
+    { id: 'g42_3', q: 'The council made the shopping street ___, so cars cannot enter.', options: ['pedestrianised', 'affordable', 'commuting'], answer: 0, explain: 'Pedestrianised = convertido en zona peatonal.' },
+    { id: 'g42_4', q: 'Many families cannot find ___ in the city centre.', options: ['affordable housing', 'traffic calming', 'redevelopment'], answer: 0, explain: 'Affordable housing = vivienda asequible.' },
+    { id: 'g42_5', q: 'The new park and sports centre are useful local ___.', options: ['amenities', 'outskirts', 'commutes'], answer: 0, explain: 'Amenities = servicios o instalaciones de una zona.' },
+    { id: 'g42_6', q: 'They live on the ___ of the city, far from the centre.', options: ['outskirts', 'congestion', 'amenities'], answer: 0, explain: 'Outskirts = las afueras.' },
+    { id: 'g42_7', q: 'The council plans to ___ the old industrial area into homes and shops.', options: ['redevelop', 'commute', 'congest'], answer: 0, explain: 'Redevelop = renovar/desarrollar de nuevo una zona.' },
+    { id: 'g42_8', q: 'Lower speed limits and raised crossings are traffic-___ measures.', options: ['calming', 'housing', 'commuting'], answer: 0, explain: 'Traffic-calming measures reducen la velocidad del tráfico.' }
   ]
 });
 
@@ -3261,8 +3321,13 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
+  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarCount());
+  if (sg) sg.textContent = String(grammarTotal);
+  const sgTopicsHome = $('#statGrammarTopicsHome');
+  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
+  const sgCountHome = $('#statGrammarCountHome');
+  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

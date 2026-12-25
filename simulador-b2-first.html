@@ -432,7 +432,7 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
           <div class="exam-card-top"><span class="exam-ico">📖</span><span class="badge">25 % de la nota</span></div>
           <h3>Reading &amp; Use of English</h3>
           <p>Siete partes: opción múltiple, cloze abierto, formación de palabras, transformación de frases, opción múltiple en lectura, texto con huecos eliminados y selección múltiple de párrafos.</p>
-          <div class="exam-meta"><span>75 minutos</span><span>52 preguntas</span></div>
+          <div class="exam-meta"><span>75 minutos</span><span>7 partes · 52 preguntas</span></div>
         </article>
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">✍️</span><span class="badge">25 % de la nota</span></div>
@@ -945,6 +945,75 @@ DATA.reading.parts.push({
   ]
 });
 
+
+DATA.reading.parts.push({
+  id: 'r5', part: 5, title: 'Part 5', subtitle: 'Multiple choice (Questions 31?36)', type: 'mc',
+  instructions: 'Read the text below. For questions 31?36, choose the answer (A, B, C or D) which you think fits best according to the text.',
+  passage: [
+    'A CAREER CHANGE THAT PAID OFF',
+    'When Olivia Harris left her job as a corporate lawyer in London, many of her colleagues thought she was making a terrible mistake. She had spent ten years building a successful career, earning a high salary and gaining the respect of her firm. Yet, despite the outward appearance of success, Olivia felt increasingly unfulfilled. The long hours, constant pressure and lack of creativity had slowly drained her enthusiasm.',
+    'The turning point came during a hiking holiday in Scotland. Surrounded by mountains and fresh air, Olivia realised how little time she spent doing things that genuinely mattered to her. She had always loved photography, but it had remained nothing more than a weekend hobby. On the final day of the trip, she made a decision: she would give herself one year to turn photography into a career.',
+    'The transition was far from easy. In the beginning, Olivia earned very little money and often doubted herself. She took on small projects, photographed local events and built a portfolio from scratch. Unlike her previous job, there was no clear path to promotion and no guarantee of stability. However, she found the work deeply satisfying. For the first time in years, she felt in control of her time and proud of what she was creating.',
+    'Three years later, Olivia now runs a successful travel photography business. Her work has appeared in magazines and tourism campaigns, and she leads workshops for aspiring photographers. Looking back, she does not regret leaving law, even though the journey was uncertain. "Success isn\'t just about money or status," she says. "It\'s about waking up excited by what you do."'
+  ],
+  items: [
+    { id: 'r5q1', n: 31, q: 'Why did Olivia decide to leave her job as a lawyer?', options: ['She was dismissed by her firm.', 'She felt her work no longer satisfied her.', 'She wanted to move to Scotland permanently.', 'She had always planned a short career in law.'], answer: 1, explain: 'El texto dice que, aunque tenía éxito externo, se sentía cada vez más insatisfecha y sin entusiasmo.' },
+    { id: 'r5q2', n: 32, q: 'What happened during Olivia\'s holiday in Scotland?', options: ['She met a professional photographer.', 'She realised she needed a change in her life.', 'She was offered a new legal position.', 'She decided to stop working completely.'], answer: 1, explain: 'En Escocia se dio cuenta de que dedicaba poco tiempo a lo que realmente le importaba y decidió cambiar.' },
+    { id: 'r5q3', n: 33, q: 'What was difficult about Olivia\'s career change?', options: ['She had to move to another country.', 'She missed working with her old colleagues.', 'She faced financial uncertainty at first.', 'She could not find any photography clients.'], answer: 2, explain: 'Al principio ganaba muy poco dinero y dudaba de sí misma; había inestabilidad económica.' },
+    { id: 'r5q4', n: 34, q: 'What does Olivia value most about her new career?', options: ['The chance to travel for free.', 'The feeling of control and fulfilment.', 'The opportunity to become famous.', 'The support of her former employer.'], answer: 1, explain: 'Encontraba el trabajo profundamente satisfactorio y sentía control sobre su tiempo y orgullo por lo que creaba.' },
+    { id: 'r5q5', n: 35, q: 'What does Olivia say about success?', options: ['It depends mainly on professional reputation.', 'It should be measured by personal happiness.', 'It is impossible without financial risk.', 'It requires giving up all hobbies.'], answer: 1, explain: 'Olivia afirma que el éxito no es solo dinero o estatus, sino despertarse ilusionado con lo que haces.' },
+    { id: 'r5q6', n: 36, q: 'Which would be the best headline for this article?', options: ['A lawyer returns to the courtroom', 'Why photography is an easy profession', 'From law to photography: a risky but rewarding move', 'How to earn more money after changing jobs'], answer: 2, explain: 'El texto cuenta su paso de abogada a fotógrafa, un cambio arriesgado pero gratificante.' }
+  ]
+});
+
+DATA.reading.parts.push({
+  id: 'r6', part: 6, title: 'Part 6', subtitle: 'Gapped text (Questions 37?42)', type: 'gapped', gapped: true,
+  instructions: 'Six sentences have been removed from the article. Choose from the sentences A-G the one which fits each gap (37?42). There is one extra sentence which you do not need to use.',
+  passage: 'THE POWER OF MICRO-HABITS\n\nMany people fail to achieve their goals not because they lack motivation, but because they try to change too much at once. Starting an intense exercise programme or studying for three hours every day may sound impressive, but it is often difficult to maintain. [[37]]\n\nThis is where micro-habits can make a real difference. A micro-habit is a very small action that is so easy to do that it hardly requires willpower. For example, instead of committing to read for an hour, you might decide to read just one page. [[38]]\n\nThe key is consistency. When an action is repeated daily, it becomes part of your routine and eventually part of your identity. Over time, these tiny behaviours can lead to remarkable results. [[39]]\n\nMicro-habits also reduce the fear of failure. If your goal is to write one sentence a day, it feels almost impossible to fail. [[40]] On many days, you will naturally do more than the minimum you planned.\n\nOf course, small habits are not a magical solution. They still require patience and a clear sense of direction. [[41]] But by lowering the barrier to getting started, they help people build momentum.\n\nIn a world that celebrates dramatic transformations, micro-habits offer a quieter alternative. [[42]] Sometimes, the smallest step is the one that matters most.',
+  options: [
+    { key: 'A', label: 'As a result, people often give up after only a few days.' },
+    { key: 'B', label: 'This makes it much easier to get started, even on busy or stressful days.' },
+    { key: 'C', label: 'That is why some experts recommend avoiding routines completely.' },
+    { key: 'D', label: 'A person who reads one page a day may finish several books in a year.' },
+    { key: 'E', label: 'Once you begin, the task often feels less intimidating than you expected.' },
+    { key: 'F', label: 'You still need to know what larger goal you are working towards.' },
+    { key: 'G', label: 'They remind us that progress does not always have to be fast or spectacular.' }
+  ],
+  items: [
+    { id: 'r6q1', n: 37, q: 'Gap 37', answer: 'A', explain: 'Tras explicar que los cambios grandes son difíciles de mantener, la consecuencia lógica es que la gente abandona pronto.' },
+    { id: 'r6q2', n: 38, q: 'Gap 38', answer: 'B', explain: 'El ejemplo de leer una página muestra una acción fácil; la frase B explica que por eso es más fácil empezar.' },
+    { id: 'r6q3', n: 39, q: 'Gap 39', answer: 'D', explain: 'Después de decir que los pequeños hábitos producen grandes resultados, D da un ejemplo concreto.' },
+    { id: 'r6q4', n: 40, q: 'Gap 40', answer: 'E', explain: 'Si el objetivo es mínimo, es fácil empezar y además una vez empezado suele parecer menos intimidante.' },
+    { id: 'r6q5', n: 41, q: 'Gap 41', answer: 'F', explain: 'Aunque los micro-hábitos ayudan, aún hace falta saber hacia qué objetivo mayor se trabaja.' },
+    { id: 'r6q6', n: 42, q: 'Gap 42', answer: 'G', explain: 'Cierra el texto reforzando la idea de progreso pequeño pero constante.' }
+  ]
+});
+
+DATA.reading.parts.push({
+  id: 'r7', part: 7, title: 'Part 7', subtitle: 'Multiple matching (Questions 43?52)', type: 'match',
+  instructions: 'You are going to read an article in which four people talk about learning a new skill as an adult. For questions 43?52, choose from the people (A-D). The people may be chosen more than once.',
+  texts: [
+    { key: 'A', title: 'Marta — Learning to code', body: 'I signed up for a coding course because my company was introducing new software. At first I was embarrassed by how little I knew, especially when younger colleagues seemed to understand everything immediately. What helped was practising for twenty minutes every evening instead of leaving it all to the weekend. I also discovered that making mistakes was useful, because each error showed me exactly what I needed to review. I still wouldn\'t call myself an expert, but I can now solve problems that used to make me panic.' },
+    { key: 'B', title: 'Daniel — Learning to cook', body: 'After years of relying on takeaway meals, I decided to learn how to cook properly. I bought an expensive course online, but I barely used it. What really worked was cooking with my neighbour, who showed me simple dishes and explained things in plain language. I liked the social side of learning together, and it kept me motivated. Now I cook most evenings, not because I have to, but because I find it relaxing after work.' },
+    { key: 'C', title: 'Aisha — Learning to drive', body: 'Learning to drive at 35 was more stressful than I expected. I had no problem understanding the theory, but I kept losing confidence during practical lessons. My instructor was patient, but progress felt slow. The breakthrough came when I stopped comparing myself to teenagers passing their tests quickly. I needed more time, and that was fine. Passing the test gave me independence, but the bigger achievement was proving to myself that I could learn something that scared me.' },
+    { key: 'D', title: 'Leo — Learning Spanish', body: 'I started learning Spanish before a trip to Mexico. I used apps, podcasts and videos, and I enjoyed the flexibility of studying whenever I had free time. The problem was speaking. I knew lots of words, but I froze in real conversations. Joining a small conversation group forced me to use the language imperfectly but actively. It was uncomfortable at first, yet it was the only thing that truly improved my confidence. The trip was much better because I could communicate, even with mistakes.' }
+  ],
+  options: [
+    { key: 'A', label: 'Marta' }, { key: 'B', label: 'Daniel' }, { key: 'C', label: 'Aisha' }, { key: 'D', label: 'Leo' }
+  ],
+  items: [
+    { id: 'r7q1', n: 43, q: 'Which person says they learned better through regular short practice?', answer: 'A', explain: 'Marta practicaba veinte minutos cada noche en vez de dejarlo todo para el fin de semana.' },
+    { id: 'r7q2', n: 44, q: 'Which person found learning with someone else more effective than studying alone?', answer: 'B', explain: 'Daniel apenas usó el curso online; le funcionó cocinar con su vecino.' },
+    { id: 'r7q3', n: 45, q: 'Which person needed to stop comparing their progress with others?', answer: 'C', explain: 'Aisha mejoró cuando dejó de compararse con adolescentes que aprobaban rápido.' },
+    { id: 'r7q4', n: 46, q: 'Which person says speaking was the most difficult skill to develop?', answer: 'D', explain: 'Leo conocía palabras, pero se bloqueaba en conversaciones reales.' },
+    { id: 'r7q5', n: 47, q: 'Which person felt embarrassed at the beginning?', answer: 'A', explain: 'Marta se sentía avergonzada por lo poco que sabía al principio.' },
+    { id: 'r7q6', n: 48, q: 'Which person now enjoys the skill as a way to relax?', answer: 'B', explain: 'Daniel cocina ahora porque le resulta relajante después del trabajo.' },
+    { id: 'r7q7', n: 49, q: 'Which person says the emotional achievement was as important as the practical result?', answer: 'C', explain: 'Aisha valora tanto la independencia como demostrar que podía aprender algo que le daba miedo.' },
+    { id: 'r7q8', n: 50, q: 'Which person benefited from using the skill in real situations despite making mistakes?', answer: 'D', explain: 'Leo mejoró al unirse a un grupo de conversación y usar el idioma de forma imperfecta pero activa.' },
+    { id: 'r7q9', n: 51, q: 'Which person wasted money on a learning resource?', answer: 'B', explain: 'Daniel compr? un curso online caro pero apenas lo us?.' },
+    { id: 'r7q10', n: 52, q: 'Which person says mistakes were a helpful part of learning?', answer: 'A', explain: 'Marta descubri? que los errores eran ?tiles porque le mostraban qué repasar.' }
+  ]
+});
 /* ---------------- WRITING ---------------- */
 DATA.writing = [
   {
@@ -963,14 +1032,24 @@ DATA.writing = [
     choice: true,
     options: [
       {
-        label: 'Option A · Article', title: 'The best journey I have ever taken',
+        label: 'Option A — Article', title: 'The best journey I have ever taken',
         prompt: 'You see this announcement in an international travel magazine: "We are looking for articles about memorable journeys. Tell us about a trip that changed your perspective, where you went and why it was so special."',
         bullets: ['where you went', 'what made the journey unique', 'how it changed your perspective']
       },
       {
-        label: 'Option B · Review', title: 'A film or book review',
+        label: 'Option B — Review', title: 'A film or book review',
         prompt: 'You have been asked to write a review of a film or book that explores a futuristic world. Describe the plot, evaluate the special effects or writing style, and state whether you would recommend it.',
         bullets: ['plot description', 'evaluation of style/effects', 'recommendation']
+      },
+      {
+        label: 'Option C — Report', title: 'Improving the local sports centre',
+        prompt: 'Your college principal has asked you to write a report about the local sports centre used by students. Describe the facilities, explain what problems students have experienced, and suggest how the centre could be improved.',
+        bullets: ['current facilities', 'problems students have experienced', 'recommendations for improvement']
+      },
+      {
+        label: 'Option D — Email/Letter', title: 'Replying to an international friend',
+        prompt: 'You have received an email from an English-speaking friend who wants to spend a month in your country to improve their language. Write an email replying to your friend. Tell them the best place to stay, suggest activities to practise the language, and explain what cultural differences they should be aware of.',
+        bullets: ['best place to stay', 'activities to practise the language', 'cultural differences to be aware of']
       }
     ],
     minWords: 140,
@@ -1076,6 +1155,44 @@ DATA.listening.parts.push({
   ]
 });
 
+
+DATA.listening.parts.push({
+  id: 'l3', part: 3, title: 'Part 3', subtitle: 'Multiple matching (Questions 19?23)', type: 'match', audioMode: 'part',
+  instructions: 'You will hear five short extracts in which people talk about a challenge they faced at work. For questions 19?23, choose from the list (A-H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.',
+  audio: 'Speaker 1: When I started managing a small team, I thought being friendly would be enough. But I avoided difficult conversations, and problems grew. Eventually I realised I had to give clear feedback, even when it felt uncomfortable. It was awkward at first, but the team actually respected me more for it.\n\nSpeaker 2: I was asked to give a presentation to senior managers, and I was terrified. I spent days memorising every sentence. On the day, I forgot one line and panicked. After that, I learned to use notes and focus on communicating ideas instead of performing perfectly.\n\nSpeaker 3: My biggest challenge was moving to a new city for work. The job was fine, but I didn\'t know anyone. I used to go straight home after work. Then I joined a local sports club, not because I loved sport, but because I needed a routine that involved other people.\n\nSpeaker 4: I used to say yes to every task because I wanted to look committed. Soon I was working late every night and making silly mistakes. The hardest thing was admitting I had too much to do, but once I spoke to my manager, we reorganised my workload.\n\nSpeaker 5: I had a brilliant idea for a project, but my colleagues were not convinced. Instead of arguing, I asked them what worried them and adapted my plan. The final version was different from my original idea, but it was better and everyone supported it.',
+  options: [
+    { key: 'A', label: 'I learned to accept that perfection was unnecessary.' },
+    { key: 'B', label: 'I needed to become more assertive.' },
+    { key: 'C', label: 'I discovered that collaboration improved my idea.' },
+    { key: 'D', label: 'I regretted changing jobs too quickly.' },
+    { key: 'E', label: 'I found a way to deal with loneliness.' },
+    { key: 'F', label: 'I realised I had to set limits.' },
+    { key: 'G', label: 'I decided to look for a different career.' },
+    { key: 'H', label: 'I had to learn technical skills very fast.' }
+  ],
+  items: [
+    { id: 'l3q1', n: 19, q: 'Speaker 1', answer: 'B', explain: 'El hablante 1 aprendió a dar feedback claro aunque fuera incómodo: necesitaba ser más asertivo.' },
+    { id: 'l3q2', n: 20, q: 'Speaker 2', answer: 'A', explain: 'El hablante 2 aprendió a no buscar la perfección y a comunicarse con notas.' },
+    { id: 'l3q3', n: 21, q: 'Speaker 3', answer: 'E', explain: 'El hablante 3 se uni? a un club para tener rutina y contacto social ante la soledad.' },
+    { id: 'l3q4', n: 22, q: 'Speaker 4', answer: 'F', explain: 'El hablante 4 tuvo que aprender a poner límites y admitir que tenía demasiado trabajo.' },
+    { id: 'l3q5', n: 23, q: 'Speaker 5', answer: 'C', explain: 'El hablante 5 adapt? su idea escuchando a otros y el resultado fue mejor gracias a la colaboración.' }
+  ]
+});
+
+DATA.listening.parts.push({
+  id: 'l4', part: 4, title: 'Part 4', subtitle: 'Multiple choice (Questions 24?30)', type: 'mc', audioMode: 'part',
+  instructions: 'You will hear an interview with a scientist talking about urban gardens. For questions 24?30, choose the best answer (A, B or C).',
+  audio: 'Interviewer: Today I\'m talking to Dr Helen Morris, who studies urban gardening projects. Helen, why are cities investing in community gardens?\nDr Morris: Well, people often think it\'s just about making neighbourhoods look nicer, and that is a benefit. But the real value is social. Gardens bring together people who might otherwise never meet. Older residents, teenagers, families from different backgrounds — they end up sharing advice, tools and stories.\nInterviewer: Are there environmental benefits too?\nDr Morris: Definitely. Plants can reduce heat in built-up areas and improve drainage after heavy rain. But we should be realistic. A few gardens won\'t solve climate change by themselves. Their impact is local, but still meaningful.\nInterviewer: What mistakes do new projects make?\nDr Morris: The most common one is focusing too much on the opening day. There\'s a lot of excitement at the beginning, but nobody plans who will water the plants in August or repair the fence in winter. A garden is a long-term commitment.\nInterviewer: How can schools get involved?\nDr Morris: Not by treating the garden as an extra science lesson only. The best school gardens are used across subjects. Students can measure growth in maths, write about the seasons in language classes and learn about nutrition too.\nInterviewer: What about people with no outdoor space?\nDr Morris: They can still grow herbs on a windowsill or join a shared garden. The important thing is participation. You don\'t need a big garden to learn patience and responsibility.\nInterviewer: And what do you personally enjoy about gardening?\nDr Morris: I love the slow pace. My work involves data and deadlines, so gardening reminds me that not everything can be rushed. You can\'t force a tomato to grow faster.\nInterviewer: Finally, what is the future of urban gardening?\nDr Morris: I think it will become more practical. With food prices rising, people are seeing gardens not as a trendy hobby but as a useful skill.',
+  items: [
+    { id: 'l4q1', n: 24, q: 'According to Dr Morris, the main value of community gardens is', options: ['improving the appearance of cities.', 'bringing different people together.', 'increasing property prices.'], answer: 1, explain: 'Dice que el valor real es social: reúne a personas que de otro modo no se conocerían.' },
+    { id: 'l4q2', n: 25, q: 'What does Dr Morris say about the environmental impact of gardens?', options: ['It is limited but still important.', 'It has been greatly exaggerated.', 'It is the main reason cities fund them.'], answer: 0, explain: 'Afirma que el impacto es local pero significativo, y que no resolverá el cambio climático por sí solo.' },
+    { id: 'l4q3', n: 26, q: 'What common mistake do new projects make?', options: ['Choosing the wrong plants.', 'Not planning for long-term maintenance.', 'Spending too much money on tools.'], answer: 1, explain: 'El error común es no planear quién cuidará el jardín a largo plazo.' },
+    { id: 'l4q4', n: 27, q: 'Dr Morris thinks school gardens work best when', options: ['they are managed by science teachers.', 'they are used in different subjects.', 'students work in them after school only.'], answer: 1, explain: 'Recomienda usarlos en varias asignaturas, no solo como clase extra de ciencias.' },
+    { id: 'l4q5', n: 28, q: 'What does Dr Morris say about people without gardens?', options: ['They should avoid growing plants indoors.', 'They can still take part in small ways.', 'They need special training first.'], answer: 1, explain: 'Pueden cultivar hierbas en una ventana o unirse a un jardín compartido; lo importante es participar.' },
+    { id: 'l4q6', n: 29, q: 'Why does Dr Morris personally enjoy gardening?', options: ['It helps her disconnect from pressure.', 'It allows her to compete with others.', 'It gives her new research data.'], answer: 0, explain: 'Le gusta el ritmo lento porque su trabajo tiene datos y plazos; le recuerda que no todo se puede apresurar.' },
+    { id: 'l4q7', n: 30, q: 'How does Dr Morris see the future of urban gardening?', options: ['As a passing fashion.', 'As a more practical activity.', 'As something only for experts.'], answer: 1, explain: 'Cree que será más práctico por el aumento de precios de los alimentos.' }
+  ]
+});
 DATA.listening.parts.sort((a, b) => a.part - b.part);
 
 /* ---------------- SPEAKING ---------------- */
@@ -1154,8 +1271,9 @@ DATA.grammar.topics.push({
   ]
 });
 
+
 DATA.grammar.topics.push({
-  id: 'g2', emoji: '⚡', title: 'Mixed Conditionals (Condicionales mixtas)',
+  id: 'g2', emoji: '🔀', title: 'Mixed Conditionals (Condicionales mixtas)',
   rule: '<b>Condicionales mixtas:</b> Combinan pasado y presente. Tipo 2/3 (If + past simple, would have + participio) para una condición hipotética permanente que habría tenido un resultado pasado. Tipo 3/2 (If + past perfect, would + infinitivo) para una condición pasada irreal con un resultado presente.',
   items: [
     { id: 'g2_1', q: 'If I ___ harder at university, I would have a better job now.', options: ['studied', 'had studied', 'would study'], answer: 1, explain: 'Condición pasada irreal con resultado presente -> If + past perfect (had studied).' },
@@ -1165,19 +1283,568 @@ DATA.grammar.topics.push({
     { id: 'g2_5', q: 'If he had listened to my advice, he ___ in trouble right now.', options: ['wouldn\'t be', 'wouldn\'t have been', 'hadn\'t been'], answer: 0, explain: 'Pasado irreal (had listened) con estado presente (wouldn\'t be in trouble right now).' },
     { id: 'g2_6', q: 'We ___ tired today if we had gone to bed earlier last night.', options: ['wouldn\'t be', 'wouldn\'t have been', 'weren\'t'], answer: 0, explain: 'Pasado (had gone) con estado presente (wouldn\'t be tired today).' },
     { id: 'g2_7', q: 'If she loved acting, she ___ the role offered last week.', options: ['would accept', 'would have accepted', 'accepted'], answer: 1, explain: 'Condición general (loved) con oferta pasada (would have accepted).' },
-    { id: 'g2_8', q: 'If I had won the lottery, I ___ a mansion in the countryside.', options: ['would buy', 'would have bought', 'bought'], answer: 1, explain: 'Pasado irreal (had won) con resultado permanente o hipotético pasado (would have bought).' }
+    { id: 'g2_8', q: 'If I had won the lottery, I ___ own a mansion by the sea now.', options: ['would', 'will', 'had'], answer: 0, explain: 'Condición pasada irreal (had won) con resultado presente (would own now).' }
   ]
 });
+
+
+DATA.grammar.topics.push({
+  id: 'g3', emoji: '🏗️', title: 'Passive voice & reporting structures',
+  rule: 'Pasiva B2: todos los tiempos (is being built, has been stolen, will be completed) y pasiva con modales. Estructuras impersonales de reporte: It is said/believed/thought that... / He is said/believed to... / He is believed to have done (pasado).',
+  items: [
+    { id: 'g3_1', q: 'This road ___ at the moment, so there\'s a lot of traffic.', options: ['is being repaired', 'is repairing', 'has repaired'], answer: 0, explain: 'Pasiva continua: is being + past participle.' },
+    { id: 'g3_2', q: 'The painting ___ from the museum last night.', options: ['has been stolen', 'was being stolen', 'is stealing'], answer: 0, explain: 'Present perfect passive: has been stolen.' },
+    { id: 'g3_3', q: 'It ___ that the company is planning to expand.', options: ['is believed', 'believes', 'is believing'], answer: 0, explain: 'Estructura impersonal: It is believed that...' },
+    { id: 'g3_4', q: 'She ___ to be one of the best designers in the country.', options: ['is said', 'says', 'is saying'], answer: 0, explain: 'He/She is said to... (reporting structure).' },
+    { id: 'g3_5', q: 'The suspect ___ to have left the country.', options: ['is believed', 'believes', 'believed'], answer: 0, explain: 'Reporting structure pasada: is believed to have left.' },
+    { id: 'g3_6', q: 'The new stadium ___ by the end of next year.', options: ['will have been completed', 'will be completing', 'will have completed'], answer: 0, explain: 'Future perfect passive: will have been completed.' },
+    { id: 'g3_7', q: 'It ___ that the storm caused serious damage.', options: ['is reported', 'reports', 'has reported'], answer: 0, explain: 'Impersonal: It is reported that...' },
+    { id: 'g3_8', q: 'The results ___ to the students tomorrow.', options: ['will be given', 'will give', 'are giving'], answer: 0, explain: 'Future passive: will be given.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g4', emoji: '🛠️', title: 'Causatives (have/get something done)',
+  rule: '<b>Causativos:</b> usamos <i>have/get something done</i> cuando otra persona hace algo por nosotros (I had my hair cut). <i>Have someone do something</i> = hacer que alguien haga algo. <i>Get someone to do something</i> = conseguir/persuadir a alguien.',
+  items: [
+    { id: 'g4_1', q: 'I need to ___ my car repaired this week.', options: ['have', 'make', 'do'], answer: 0, explain: 'Causativo: have something done.' },
+    { id: 'g4_2', q: 'She ___ her nails done before the wedding.', options: ['got', 'made', 'did'], answer: 0, explain: 'Get something done = have something done (más informal).' },
+    { id: 'g4_3', q: 'We finally ___ the plumber to fix the leak.', options: ['had', 'got', 'made'], answer: 1, explain: 'Get someone to do something = persuadir/conseguir que alguien haga algo.' },
+    { id: 'g4_4', q: 'The teacher ___ the students rewrite the essay.', options: ['had', 'got', 'made to'], answer: 0, explain: 'Have someone do something (sin to).' },
+    { id: 'g4_5', q: 'They ___ their house painted last summer.', options: ['have', 'had', 'were'], answer: 1, explain: 'Pasado del causativo: had their house painted.' },
+    { id: 'g4_6', q: 'I\'m going to ___ my eyes tested tomorrow.', options: ['get', 'be', 'make'], answer: 0, explain: 'Get something done para servicios: get my eyes tested.' },
+    { id: 'g4_7', q: 'He ___ his assistant send the documents.', options: ['got', 'had', 'made'], answer: 1, explain: 'Have someone do something: had his assistant send.' },
+    { id: 'g4_8', q: 'We should ___ the locks changed after moving in.', options: ['have', 'let', 'allow'], answer: 0, explain: 'Causativo de servicio: have the locks changed.' }
+  ]
+});
+
+
+DATA.grammar.topics.push({
+  id: 'g5', emoji: '🕵️', title: 'Modals of deduction (present & past)',
+  rule: '<b>Deducción:</b> <i>must</i> = estoy casi seguro de que es verdad; <i>might/may/could</i> = es posible; <i>can\'t</i> = es imposible. En pasado: <i>must have + participio</i>, <i>might have + participio</i>, <i>can\'t have + participio</i>.',
+  items: [
+    { id: 'g5_1', q: 'She\'s not answering her phone. She ___ be in a meeting.', options: ['can\'t', 'must', 'shouldn\'t'], answer: 1, explain: 'Deducción lógica afirmativa en presente: must be.' },
+    { id: 'g5_2', q: 'That ___ be Tom. He\'s on holiday in Japan this week.', options: ['mustn\'t', 'can\'t', 'might not'], answer: 1, explain: 'Imposibilidad lógica: can\'t be Tom.' },
+    { id: 'g5_3', q: 'I\'m not sure where he is. He ___ have missed the bus.', options: ['must', 'might', 'can\'t'], answer: 1, explain: 'Posibilidad en pasado: might have missed.' },
+    { id: 'g5_4', q: 'You ___ have seen her at the party. She wasn\'t invited.', options: ['mustn\'t', 'can\'t', 'might not'], answer: 1, explain: 'Imposibilidad en pasado: can\'t have seen.' },
+    { id: 'g5_5', q: 'The lights are off. They ___ have gone home already.', options: ['must', 'can', 'should'], answer: 0, explain: 'Deducción fuerte sobre el pasado: must have gone.' },
+    { id: 'g5_6', q: 'He studied all night. He ___ be exhausted today.', options: ['must', 'can\'t', 'might not'], answer: 0, explain: 'Deducción lógica presente: must be exhausted.' },
+    { id: 'g5_7', q: 'I suppose it ___ rain later, but I\'m not sure.', options: ['must', 'could', 'can\'t'], answer: 1, explain: 'Posibilidad incierta: could/might/may rain.' },
+    { id: 'g5_8', q: 'They ___ have forgotten about the meeting; otherwise they would be here.', options: ['can\'t', 'must', 'should'], answer: 1, explain: 'Deducción lógica en pasado: must have forgotten.' }
+  ]
+});
+
+
+DATA.grammar.topics.push({
+  id: 'g6', emoji: '🧾', title: 'Gerunds, infinitives & verb patterns',
+  rule: 'Patrones B2: verb + -ing (admit, deny, suggest, avoid), verb + to (refuse, threaten, afford). Verbos con cambio de significado: remember/forget/stop/try/regret/mean + -ing vs to. Formas avanzadas: to have done, being told, having done.',
+  items: [
+    { id: 'g6_1', q: 'I regret ___ you that your application has been unsuccessful.', options: ['to inform', 'informing', 'inform'], answer: 0, explain: 'Regret + to-inf = lamentar tener que hacer algo (ahora).' },
+    { id: 'g6_2', q: 'I regret ___ so much money when I was younger.', options: ['spending', 'to spend', 'spend'], answer: 0, explain: 'Regret + -ing = arrepentirse de algo pasado.' },
+    { id: 'g6_3', q: 'He stopped ___ a coffee on his way to work.', options: ['to have', 'having', 'have'], answer: 0, explain: 'Stop + to-inf = parar para hacer otra cosa.' },
+    { id: 'g6_4', q: 'She stopped ___ coffee because it made her nervous.', options: ['drinking', 'to drink', 'drink'], answer: 1, explain: 'Stop + -ing = dejar de hacer algo.' },
+    { id: 'g6_5', q: 'Try ___ the computer off and on again.', options: ['turning', 'to turn', 'turn'], answer: 0, explain: 'Try + -ing = probar a ver si funciona.' },
+    { id: 'g6_6', q: 'I tried ___ him, but he didn\'t answer.', options: ['to call', 'calling', 'call'], answer: 0, explain: 'Try + to-inf = intentar (con esfuerzo).' },
+    { id: 'g6_7', q: 'She denied ___ the window.', options: ['breaking', 'to break', 'break'], answer: 0, explain: 'Deny + -ing.' },
+    { id: 'g6_8', q: 'He claims ___ the best candidate for the job.', options: ['to be', 'being', 'be'], answer: 0, explain: 'Claim + to-inf; también se ve to have done en pasado.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g7', emoji: '🗣️', title: 'Reported speech & reporting verbs',
+  rule: 'Reported speech B2: backshift y verbos de reporte con patrones: accuse sb of + -ing, admit + -ing, deny + -ing, refuse + to, warn sb not to, suggest + -ing/that, apologise for + -ing, promise + to, remind sb to.',
+  items: [
+    { id: 'g7_1', q: '"I didn\'t break the window," he said. -> He ___ breaking the window.', options: ['denied', 'refused', 'accused'], answer: 0, explain: 'Deny + -ing.' },
+    { id: 'g7_2', q: '"Don\'t touch that wire," he said to me. -> He ___ me not to touch that wire.', options: ['warned', 'refused', 'suggested'], answer: 0, explain: 'Warn + object + not to.' },
+    { id: 'g7_3', q: '"I\'ll definitely help you," she said. -> She ___ to help me.', options: ['promised', 'agreed', 'suggested'], answer: 0, explain: 'Promise + to + infinitivo.' },
+    { id: 'g7_4', q: '"Why don\'t we go to the cinema?" he said. -> He ___ going to the cinema.', options: ['suggested', 'offered', 'reminded'], answer: 0, explain: 'Suggest + -ing.' },
+    { id: 'g7_5', q: '"You stole my phone!" she said to him. -> She ___ him of stealing her phone.', options: ['accused', 'blamed', 'admitted'], answer: 0, explain: 'Accuse sb of + -ing.' },
+    { id: 'g7_6', q: '"I\'m sorry I\'m late," he said. -> He ___ for being late.', options: ['apologised', 'admitted', 'refused'], answer: 0, explain: 'Apologise for + -ing.' },
+    { id: 'g7_7', q: '"I won\'t answer your questions," the man said. -> The man ___ to answer the questions.', options: ['refused', 'denied', 'reminded'], answer: 0, explain: 'Refuse + to + infinitivo.' },
+    { id: 'g7_8', q: '"Remember to lock the door," Mum said to me. -> Mum ___ me to lock the door.', options: ['reminded', 'warned', 'told'], answer: 0, explain: 'Remind + object + to + infinitivo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g8', emoji: '🔗', title: 'Linking words & discourse markers',
+  rule: 'Conectores B2: contraste (although, despite/in spite of, whereas, while, nevertheless, nonetheless, even so, despite the fact that), causa/resultado (therefore, consequently, due to), propósito (so as to, in order not to), adición (moreover, furthermore).',
+  items: [
+    { id: 'g8_1', q: '___ the rain, we enjoyed the trip.', options: ['Despite', 'Although', 'Whereas'], answer: 0, explain: 'Despite + noun/-ing (sin oración completa).' },
+    { id: 'g8_2', q: '___ it was raining, we enjoyed the trip.', options: ['Although', 'Despite', 'In spite of'], answer: 0, explain: 'Although + cláusula.' },
+    { id: 'g8_3', q: 'He studied hard. ___, he didn\'t pass the exam.', options: ['Nevertheless', 'Despite', 'Because'], answer: 0, explain: 'Nevertheless = contraste (sin embargo).' },
+    { id: 'g8_4', q: 'She went out ___ the fact that she was ill.', options: ['despite', 'although', 'whereas'], answer: 0, explain: 'Despite the fact that + cláusula.' },
+    { id: 'g8_5', q: '___ I like coffee, my brother prefers tea.', options: ['Whereas', 'Despite', 'Nevertheless'], answer: 0, explain: 'Whereas = contraste entre dos ideas.' },
+    { id: 'g8_6', q: 'He left early ___ to avoid the traffic.', options: ['so as', 'in order that', 'despite'], answer: 0, explain: 'So as to + infinitivo = propósito.' },
+    { id: 'g8_7', q: 'She spoke quietly ___ not to wake the baby.', options: ['in order', 'so as', 'despite'], answer: 0, explain: 'In order not to = propósito negativo.' },
+    { id: 'g8_8', q: 'The film was long. ___, it was very entertaining.', options: ['Even so', 'Despite', 'Although'], answer: 0, explain: 'Even so = aun así (conector de contraste).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g9', emoji: '🔮', title: 'Future Continuous & Future Perfect',
+  rule: 'Future Continuous: will be + -ing (acción en progreso en un momento futuro). Future Perfect: will have + past participle (acción completada antes de un punto futuro). Future Perfect Continuous: will have been + -ing. También: be about to, be due to, be bound/likely to.',
+  items: [
+    { id: 'g9_1', q: 'This time tomorrow, I ___ on the beach.', options: ['will be lying', 'will lie', 'will have lain'], answer: 0, explain: 'Future continuous: acción en progreso en un momento futuro.' },
+    { id: 'g9_2', q: 'By next June, we ___ here for ten years.', options: ['will have lived', 'will live', 'will be living'], answer: 0, explain: 'Future perfect: completado antes de un punto futuro.' },
+    { id: 'g9_3', q: 'By 6 pm, she ___ for eight hours.', options: ['will have been working', 'will be working', 'will work'], answer: 0, explain: 'Future perfect continuous: duración hasta un punto futuro.' },
+    { id: 'g9_4', q: 'The train ___ at 10:30, according to the timetable.', options: ['is due to arrive', 'is about to arrive', 'is bound to arriving'], answer: 0, explain: 'Be due to = programado.' },
+    { id: 'g9_5', q: 'Hurry up! The film ___ start.', options: ['is about to', 'is due to', 'will have'], answer: 0, explain: 'Be about to = a punto de.' },
+    { id: 'g9_6', q: 'She\'s studied so hard that she ___ pass.', options: ['is bound to', 'is about to', 'is due to'], answer: 0, explain: 'Be bound to = muy probable.' },
+    { id: 'g9_7', q: 'Don\'t call at 8. We ___ dinner.', options: ['will be having', 'will have had', 'have'], answer: 0, explain: 'Future continuous: en progreso en ese momento.' },
+    { id: 'g9_8', q: 'By the time you arrive, I ___ the report.', options: ['will have finished', 'will be finishing', 'finish'], answer: 0, explain: 'Future perfect: completado antes de otro momento futuro.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g10', emoji: '📖', title: 'Narrative Tenses & Would vs. Used to',
+  rule: 'Narrative tenses: Past Simple (acción principal), Past Continuous (escena/acción en progreso), Past Perfect (acción anterior), Past Perfect Continuous (duración anterior). Would vs used to: would solo acciones repetidas (no estados); used to para acciones y estados pasados.',
+  items: [
+    { id: 'g10_1', q: 'I ___ TV when suddenly the lights went out.', options: ['was watching', 'watched', 'had watched'], answer: 0, explain: 'Past continuous: escena en progreso interrumpida.' },
+    { id: 'g10_2', q: 'When we arrived, the film ___.', options: ['had already started', 'already started', 'was already starting'], answer: 0, explain: 'Past perfect: acción anterior a otra pasada.' },
+    { id: 'g10_3', q: 'She was exhausted because she ___ all day.', options: ['had been working', 'was working', 'worked'], answer: 0, explain: 'Past perfect continuous: duración anterior.' },
+    { id: 'g10_4', q: 'When I was a child, we ___ to the seaside every summer.', options: ['used to go', 'would be going', 'are used to go'], answer: 0, explain: 'Used to para hábito pasado (y también válido con would aquí).' },
+    { id: 'g10_5', q: 'My grandfather ___ have a big house by the lake. (state)', options: ['used to', 'would', 'was used to'], answer: 0, explain: 'Estado pasado: solo used to (no would).' },
+    { id: 'g10_6', q: 'Every evening, my dad ___ tell us a story.', options: ['would', 'is used to', 'was used to'], answer: 0, explain: 'Would para acciones repetidas en el pasado.' },
+    { id: 'g10_7', q: 'We ___ know each other, but now we\'re best friends.', options: ['didn\'t use to', 'wouldn\'t', 'weren\'t used to'], answer: 0, explain: 'Estado pasado negativo: didn\'t use to.' },
+    { id: 'g10_8', q: 'I ___ living in a big city now, but it was hard at first.', options: ['am used to', 'used to', 'would'], answer: 0, explain: 'Be used to + -ing = estar acostumbrado.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g11', emoji: '💭', title: 'Wish, If only & Unreal Past',
+  rule: 'Wish/If only + Past Simple (deseo presente), + Past Perfect (arrepentimiento pasado), + would (molestia/deseo de cambio). It\'s (high) time + past simple. Would rather/sooner + past. As if/as though + past/past perfect.',
+  items: [
+    { id: 'g11_1', q: 'I wish I ___ more free time. (now)', options: ['had', 'have', 'would have'], answer: 0, explain: 'Wish + past simple = deseo presente.' },
+    { id: 'g11_2', q: 'If only I ___ harder for the exam. (past regret)', options: ['had studied', 'studied', 'would study'], answer: 0, explain: 'If only + past perfect = arrepentimiento.' },
+    { id: 'g11_3', q: 'I wish you ___ making so much noise.', options: ['would stop', 'stopped', 'had stopped'], answer: 0, explain: 'Wish + would = molestia/deseo de cambio de comportamiento.' },
+    { id: 'g11_4', q: 'It\'s high time you ___ to bed.', options: ['went', 'go', 'had gone'], answer: 0, explain: 'It\'s (high) time + past simple.' },
+    { id: 'g11_5', q: 'I\'d rather you ___ tell anyone about this.', options: ['didn\'t', 'don\'t', 'wouldn\'t'], answer: 0, explain: 'Would rather + subject + past simple.' },
+    { id: 'g11_6', q: 'He talks as if he ___ everything.', options: ['knew', 'knows', 'had known'], answer: 0, explain: 'As if/as though + past simple (irreal presente).' },
+    { id: 'g11_7', q: 'She looked as though she ___ crying.', options: ['had been', 'is', 'was being'], answer: 0, explain: 'As if/as though + past perfect/continuous para algo anterior.' },
+    { id: 'g11_8', q: 'I wish I ___ that email. It caused problems.', options: ['hadn\'t sent', 'didn\'t send', 'wouldn\'t send'], answer: 0, explain: 'Wish + past perfect = arrepentimiento pasado.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g12', emoji: '🔀', title: 'Conditionals & Alternatives to If',
+  rule: 'Third Conditional: If + past perfect, would have + past participle. Condicionales con modales (might/could have). Alternativas a if: provided/providing that, as long as, on condition that, suppose/supposing, otherwise, unless.',
+  items: [
+    { id: 'g12_1', q: 'If I had known about the meeting, I ___ attended.', options: ['would have', 'would', 'will have'], answer: 0, explain: 'Third conditional: would have + past participle.' },
+    { id: 'g12_2', q: 'If she had left earlier, she ___ the train.', options: ['might have caught', 'might catch', 'will catch'], answer: 0, explain: 'Third conditional con modal: might have caught.' },
+    { id: 'g12_3', q: 'You can borrow my car ___ you bring it back before 10.', options: ['as long as', 'unless', 'otherwise'], answer: 0, explain: 'As long as = con la condición de que.' },
+    { id: 'g12_4', q: 'I\'ll lend you the money ___ you pay me back next week.', options: ['provided that', 'otherwise', 'in case'], answer: 0, explain: 'Provided that = siempre que.' },
+    { id: 'g12_5', q: '___ you won the lottery, what would you do?', options: ['Supposing', 'Unless', 'Otherwise'], answer: 0, explain: 'Supposing = y si... (hipótesis).' },
+    { id: 'g12_6', q: 'You\'d better hurry; ___, you\'ll miss the bus.', options: ['otherwise', 'unless', 'providing'], answer: 0, explain: 'Otherwise = si no / de lo contrario.' },
+    { id: 'g12_7', q: 'We wouldn\'t have got lost if we ___ a map.', options: ['had brought', 'brought', 'would bring'], answer: 0, explain: 'Third conditional: if + past perfect.' },
+    { id: 'g12_8', q: 'You can\'t enter the club ___ you are over 18.', options: ['unless', 'as long as', 'provided'], answer: 0, explain: 'Unless = a menos que.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g13', emoji: '🧩', title: 'Relative & Participle Clauses',
+  rule: 'Relativas B2: defining/non-defining, whom, preposition + which/whom, cuantificadores + of which/whom. Participle clauses: -ing (activa/simultánea), past participle (pasiva), having + past participle (anterior).',
+  items: [
+    { id: 'g13_1', q: 'The woman ___ I spoke was very helpful.', options: ['to whom', 'to who', 'which'], answer: 0, explain: 'Preposition + whom en relativa formal.' },
+    { id: 'g13_2', q: 'She has three brothers, all ___ are engineers.', options: ['of whom', 'of which', 'who'], answer: 0, explain: 'Cuantificador + of whom para personas.' },
+    { id: 'g13_3', q: 'He bought several books, two ___ were in English.', options: ['of which', 'of whom', 'which'], answer: 0, explain: 'Cuantificador + of which para cosas.' },
+    { id: 'g13_4', q: '___ in 1920, the building is now a museum.', options: ['Built', 'Building', 'Having built'], answer: 0, explain: 'Participle clause pasiva: Built in 1920...' },
+    { id: 'g13_5', q: '___ his homework, he went out to play.', options: ['Having finished', 'Finished', 'Finishing'], answer: 0, explain: 'Having + past participle = acción anterior.' },
+    { id: 'g13_6', q: '___ tired, I went to bed early.', options: ['Feeling', 'Felt', 'Having felt'], answer: 0, explain: '-ing participle clause: razón/simultaneidad.' },
+    { id: 'g13_7', q: 'The man ___ lives next door is a pilot.', options: ['who', 'whom', 'which'], answer: 0, explain: 'Defining relative: who como sujeto.' },
+    { id: 'g13_8', q: 'This is the hotel ___ we stayed last summer.', options: ['at which', 'at whom', 'which'], answer: 0, explain: 'Preposition + which para lugar (formal).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g14', emoji: '✨', title: 'Cleft Sentences & Emphasis',
+  rule: 'Cleft sentences para enfocar información: It was... who/that..., What... is/was..., The thing/reason/person who... Enfasis con do/does/did. All (that)... / The only thing...',
+  items: [
+    { id: 'g14_1', q: '___ was John who broke the window.', options: ['It', 'What', 'That'], answer: 0, explain: 'Cleft sentence: It was + foco + who/that.' },
+    { id: 'g14_2', q: '___ I really need is a holiday.', options: ['What', 'That', 'It'], answer: 0, explain: 'What-clause para enfocar.' },
+    { id: 'g14_3', q: 'The reason ___ I called you was to ask for help.', options: ['why', 'that', 'which'], answer: 0, explain: 'The reason why/that...' },
+    { id: 'g14_4', q: '___ you have to do is fill in this form.', options: ['All', 'What', 'It'], answer: 0, explain: 'All (that) you have to do is...' },
+    { id: 'g14_5', q: 'The person ___ told me was your brother.', options: ['who', 'which', 'what'], answer: 0, explain: 'The person who... (cleft-like focus).' },
+    { id: 'g14_6', q: 'It was in Paris ___ we met.', options: ['that', 'where', 'which'], answer: 0, explain: 'Cleft: It was in Paris that we met.' },
+    { id: 'g14_7', q: 'I ___ like your new haircut! (emphasis)', options: ['do', 'did', 'am'], answer: 0, explain: 'Do/does/did para énfasis.' },
+    { id: 'g14_8', q: 'What surprised me ___ his attitude.', options: ['was', 'is it', 'that'], answer: 0, explain: 'What-clause + was + foco.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g15', emoji: '📈', title: 'Advanced Comparatives & Degree',
+  rule: 'Comparativos avanzados B2: the + comparative, the + comparative; comparativos graduales (more and more); intensificadores (far, much, nowhere near, not nearly as, considerably, by far); so/such... that.',
+  items: [
+    { id: 'g15_1', q: 'The harder you work, ___ you get.', options: ['the luckier', 'luckier', 'the luckiest'], answer: 0, explain: 'Double comparative: the + comp, the + comp.' },
+    { id: 'g15_2', q: 'This exam is ___ as difficult as the last one.', options: ['nowhere near', 'not far', 'nothing like'], answer: 0, explain: 'Nowhere near as... as = ni de lejos tan...' },
+    { id: 'g15_3', q: 'She\'s ___ the best player in the team.', options: ['by far', 'much more', 'nowhere'], answer: 0, explain: 'By far = con diferencia (superlativo).' },
+    { id: 'g15_4', q: 'It\'s getting ___ to find a good job.', options: ['harder and harder', 'more hard', 'the harder'], answer: 0, explain: 'Comparativo gradual: harder and harder.' },
+    { id: 'g15_5', q: 'This book is ___ more interesting than I expected.', options: ['considerably', 'by far as', 'nowhere near'], answer: 0, explain: 'Considerably/much/far + comparativo.' },
+    { id: 'g15_6', q: 'It was ___ a boring film that I fell asleep.', options: ['such', 'so', 'too'], answer: 0, explain: 'Such + a + adj + noun + that.' },
+    { id: 'g15_7', q: 'He is not ___ as talented as his sister.', options: ['nearly', 'by far', 'much'], answer: 0, explain: 'Not nearly as... as = ni mucho menos tan...' },
+    { id: 'g15_8', q: 'The ___ I study, ___ confused I get.', options: ['more / the more', 'more / more', 'most / more'], answer: 0, explain: 'Double comparative: the more..., the more...' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g16', emoji: '⚠️', title: 'Past Modals: Criticism & Necessity',
+  rule: 'Past modals B2: should/ought to have done (reproche/arrepentimiento), could have done (posibilidad no realizada), might have done (posibilidad pasada), needn\'t have done (se hizo pero no era necesario) vs didn\'t need to do (no era necesario, y quizás no se hizo).',
+  items: [
+    { id: 'g16_1', q: 'You ___ told me earlier. I could have helped you.', options: ['should have', 'must have', 'can have'], answer: 0, explain: 'Should have = reproche/arrepentimiento.' },
+    { id: 'g16_2', q: 'I ___ bought this jacket. I never wear it.', options: ['shouldn\'t have', 'needn\'t have', 'didn\'t need to'], answer: 0, explain: 'Shouldn\'t have = no debería haberlo hecho (pero lo hice).' },
+    { id: 'g16_3', q: 'She ___ gone home. Her car isn\'t here. (deduction past)', options: ['must have', 'should have', 'can\'t have'], answer: 0, explain: 'Must have = deducción segura en pasado.' },
+    { id: 'g16_4', q: 'He ___ taken the wrong train. He looks confused.', options: ['might have', 'mustn\'t have', 'shouldn\'t have'], answer: 0, explain: 'Might have = posibilidad pasada.' },
+    { id: 'g16_5', q: 'We ___ bought so much food. Nobody was hungry. (but we did)', options: ['needn\'t have', 'didn\'t need to', 'mustn\'t have'], answer: 0, explain: 'Needn\'t have done = se hizo pero no era necesario.' },
+    { id: 'g16_6', q: 'I ___ wake up early because it was a holiday. (so I didn\'t)', options: ['didn\'t need to', 'needn\'t have', 'mustn\'t'], answer: 0, explain: 'Didn\'t need to = no era necesario (y no se hizo).' },
+    { id: 'g16_7', q: 'You ___ been so rude to her. (criticism)', options: ['ought not to have', 'mustn\'t have', 'didn\'t need to'], answer: 0, explain: 'Ought not to have = reproche formal.' },
+    { id: 'g16_8', q: 'He studied hard but he ___ passed the exam anyway; it was very easy.', options: ['needn\'t have', 'didn\'t need to', 'couldn\'t have'], answer: 0, explain: 'Needn\'t have studied = estudió pero no hacía falta.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g17', emoji: '🧷', title: 'Articles, Quantifiers & Determiners',
+  rule: 'Artículos B2: zero article en conceptos generales e instituciones (in prison, at university, go to bed). Cuantificadores: a great deal of, hardly any, every single, each vs every, all, most, no. Determiners: either, neither, both, none.',
+  items: [
+    { id: 'g17_1', q: 'He was sent to ___ for two years. (as a prisoner)', options: ['prison', 'the prison', 'a prison'], answer: 0, explain: 'Zero article en instituciones (como prisionero): in/to prison.' },
+    { id: 'g17_2', q: 'She went to ___ to visit her brother who is an inmate.', options: ['the prison', 'prison', 'a prison'], answer: 0, explain: 'The prison = edificio específico (visita).' },
+    { id: 'g17_3', q: '___ people know about this. (almost none)', options: ['Hardly any', 'A great deal of', 'Most of'], answer: 0, explain: 'Hardly any = casi ninguno.' },
+    { id: 'g17_4', q: 'There was ___ traffic this morning.', options: ['a great deal of', 'many', 'a few'], answer: 0, explain: 'A great deal of + incontable (traffic).' },
+    { id: 'g17_5', q: '___ single person in the room agreed.', options: ['Every', 'Each', 'All'], answer: 0, explain: 'Every single = énfasis en cada uno sin excepción.' },
+    { id: 'g17_6', q: 'They gave ___ student a certificate. (one by one)', options: ['each', 'every', 'all'], answer: 0, explain: 'Each = individualmente (uno por uno).' },
+    { id: 'g17_7', q: 'I like ___ music, but not this song.', options: ['- (no article)', 'the', 'a'], answer: 0, explain: 'Zero article para conceptos generales incontables.' },
+    { id: 'g17_8', q: 'She goes to ___ by bus every day. (as a student)', options: ['university', 'the university', 'an university'], answer: 0, explain: 'Zero article en instituciones: go to university.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g18', emoji: '🔤', title: 'Dependent Prepositions & 3-Word Phrasal Verbs',
+  rule: 'Preposiciones dependientes B2: insist on, capable of, succeed in, blame for, result in, accused of, prevent from, congratulate on. Phrasal verbs de 3 palabras: put up with, get away with, come up with, look down on, run out of, look forward to.',
+  items: [
+    { id: 'g18_1', q: 'She succeeded ___ passing the exam.', options: ['in', 'on', 'at'], answer: 0, explain: 'Succeed in + -ing.' },
+    { id: 'g18_2', q: 'He insisted ___ paying for dinner.', options: ['on', 'in', 'at'], answer: 0, explain: 'Insist on + -ing.' },
+    { id: 'g18_3', q: 'They blamed him ___ the accident.', options: ['for', 'of', 'about'], answer: 0, explain: 'Blame sb for.' },
+    { id: 'g18_4', q: 'The heavy rain resulted ___ flooding.', options: ['in', 'to', 'on'], answer: 0, explain: 'Result in = provocar/causar.' },
+    { id: 'g18_5', q: 'I can\'t put ___ with this noise anymore.', options: ['up', 'on', 'off'], answer: 0, explain: 'Put up with = tolerar.' },
+    { id: 'g18_6', q: 'He came ___ with a brilliant idea.', options: ['up', 'out', 'on'], answer: 0, explain: 'Come up with = idear/proponer.' },
+    { id: 'g18_7', q: 'The thief got ___ with the crime.', options: ['away', 'out', 'off'], answer: 0, explain: 'Get away with = salir impune.' },
+    { id: 'g18_8', q: 'She looks ___ on people who don\'t read.', options: ['down', 'up', 'out'], answer: 0, explain: 'Look down on = menospreciar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g19', emoji: '🙂', title: 'Character, behaviour & emotions',
+  rule: 'Rasgos B2: conscientious, arrogant, gullible, outspoken, stubborn, sympathetic. Emociones: overwhelmed, relieved, furious, uneasy.',
+  items: [
+    { id: 'g19_1', q: 'She\'s very ___. She always does her work carefully.', options: ['conscientious', 'arrogant', 'gullible'], answer: 0, explain: 'Conscientious = responsable/aplicado.' },
+    { id: 'g19_2', q: 'He thinks he\'s better than everyone. He\'s so ___.', options: ['arrogant', 'sympathetic', 'outspoken'], answer: 0, explain: 'Arrogant = arrogante.' },
+    { id: 'g19_3', q: 'Don\'t believe everything you read online; don\'t be so ___.', options: ['gullible', 'stubborn', 'conscientious'], answer: 0, explain: 'Gullible = crédulo/inocentón.' },
+    { id: 'g19_4', q: 'She is very ___ and always says exactly what she thinks.', options: ['outspoken', 'relieved', 'uneasy'], answer: 0, explain: 'Outspoken = franco/directo.' },
+    { id: 'g19_5', q: 'I felt ___ when I heard I had passed the exam.', options: ['relieved', 'furious', 'overwhelmed'], answer: 0, explain: 'Relieved = aliviado.' },
+    { id: 'g19_6', q: 'She was ___ with work and didn\'t know where to start.', options: ['overwhelmed', 'relieved', 'sympathetic'], answer: 0, explain: 'Overwhelmed = abrumado.' },
+    { id: 'g19_7', q: 'He was absolutely ___ when he found out someone had lied to him.', options: ['furious', 'uneasy', 'conscientious'], answer: 0, explain: 'Furious = furioso.' },
+    { id: 'g19_8', q: 'I felt ___ about walking home alone at night.', options: ['uneasy', 'relieved', 'outspoken'], answer: 0, explain: 'Uneasy = inquieto/incómodo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g20', emoji: '🤝', title: 'Social relationships & conflicts',
+  rule: 'Relaciones B2: bond, acquaintance, mutual respect, peer pressure; conflictos: fall out, make amends, hold a grudge, break up; crianza: bring up, take after, spoil.',
+  items: [
+    { id: 'g20_1', q: 'They have a strong ___ because they grew up together.', options: ['bond', 'acquaintance', 'pressure'], answer: 0, explain: 'Bond = vínculo.' },
+    { id: 'g20_2', q: 'She\'s not a close friend, just an ___.', options: ['acquaintance', 'bond', 'peer'], answer: 0, explain: 'Acquaintance = conocido.' },
+    { id: 'g20_3', q: 'Teenagers often feel ___ to fit in with friends.', options: ['peer pressure', 'mutual respect', 'bond'], answer: 0, explain: 'Peer pressure = presión de grupo.' },
+    { id: 'g20_4', q: 'They ___ over money and didn\'t speak for months.', options: ['fell out', 'made amends', 'brought up'], answer: 0, explain: 'Fall out = pelearse.' },
+    { id: 'g20_5', q: 'He tried to ___ by apologising and buying her flowers.', options: ['make amends', 'hold a grudge', 'break up'], answer: 0, explain: 'Make amends = enmendar/reparar.' },
+    { id: 'g20_6', q: 'She still ___ against him for what he said.', options: ['holds a grudge', 'makes amends', 'takes after'], answer: 0, explain: 'Hold a grudge = guardar rencor.' },
+    { id: 'g20_7', q: 'She really ___ her mother; they look and act alike.', options: ['takes after', 'brings up', 'spoils'], answer: 0, explain: 'Take after = parecerse a (familiar).' },
+    { id: 'g20_8', q: 'His parents ___ him too much and he gets everything he wants.', options: ['spoil', 'bring up', 'take after'], answer: 0, explain: 'Spoil = mimar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g21', emoji: '🧠', title: 'Mind, memory & thinking',
+  rule: 'Cognición B2: recall, remind vs remember, assume, doubt, figure out, make up one\'s mind, bear in mind, have second thoughts.',
+  items: [
+    { id: 'g21_1', q: 'I can\'t ___ his name right now.', options: ['recall', 'remind', 'assume'], answer: 0, explain: 'Recall = recordar/evocar.' },
+    { id: 'g21_2', q: 'Please ___ me to call the doctor later.', options: ['remind', 'remember', 'recall'], answer: 0, explain: 'Remind = recordarle a alguien.' },
+    { id: 'g21_3', q: 'I ___ to lock the door before I left.', options: ['remember', 'remind', 'doubt'], answer: 0, explain: 'Remember = acordarse (uno mismo).' },
+    { id: 'g21_4', q: 'Don\'t ___ the worst. I\'m sure he\'s fine.', options: ['assume', 'figure out', 'recall'], answer: 0, explain: 'Assume = dar por hecho/suponer.' },
+    { id: 'g21_5', q: 'I can\'t ___ out how to use this app.', options: ['figure', 'make', 'bear'], answer: 0, explain: 'Figure out = entender/resolver.' },
+    { id: 'g21_6', q: 'I can\'t ___ my mind about what to study.', options: ['make up', 'bear in', 'have'], answer: 0, explain: 'Make up one\'s mind = decidirse.' },
+    { id: 'g21_7', q: '___ in mind that the deadline is Friday.', options: ['Bear', 'Make', 'Have'], answer: 0, explain: 'Bear in mind = tener en cuenta.' },
+    { id: 'g21_8', q: 'I\'m having second ___ about moving abroad.', options: ['thoughts', 'minds', 'ideas'], answer: 0, explain: 'Have second thoughts = tener dudas/ reconsiderar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g22', emoji: '🩺', title: 'Health, wellbeing & medicine',
+  rule: 'Salud B2: insomnia, anxiety, immune system, symptom vs side effect, surgery, prescribe, recover from, come down with, balanced diet, cut down on.',
+  items: [
+    { id: 'g22_1', q: 'He couldn\'t sleep for weeks because of ___.', options: ['insomnia', 'symptom', 'surgery'], answer: 0, explain: 'Insomnia = insomnio.' },
+    { id: 'g22_2', q: 'A high temperature is a ___ of the flu.', options: ['symptom', 'side effect', 'prescription'], answer: 0, explain: 'Symptom = síntoma.' },
+    { id: 'g22_3', q: 'Dizziness can be a ___ of this medicine.', options: ['side effect', 'symptom', 'recovery'], answer: 0, explain: 'Side effect = efecto secundario.' },
+    { id: 'g22_4', q: 'The doctor ___ antibiotics for the infection.', options: ['prescribed', 'recovered', 'operated'], answer: 0, explain: 'Prescribe = recetar.' },
+    { id: 'g22_5', q: 'It took him months to ___ the operation.', options: ['recover from', 'come down with', 'cut down on'], answer: 0, explain: 'Recover from = recuperarse de.' },
+    { id: 'g22_6', q: 'I think I\'m ___ a cold.', options: ['coming down with', 'recovering from', 'cutting down on'], answer: 0, explain: 'Come down with = caer enfermo con.' },
+    { id: 'g22_7', q: 'You should ___ on sugar.', options: ['cut down', 'come down', 'recover'], answer: 0, explain: 'Cut down on = reducir.' },
+    { id: 'g22_8', q: 'A ___ diet includes fruit, vegetables and protein.', options: ['balanced', 'immune', 'anxious'], answer: 0, explain: 'Balanced diet = dieta equilibrada.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g23', emoji: '👗', title: 'Fashion, appearance & style',
+  rule: 'Moda B2: scruffy, trendy, old-fashioned, tailored, complexion, wrinkle, build; verbos: suit, match, fit, dress up, wear out.',
+  items: [
+    { id: 'g23_1', q: 'Those shoes don\'t ___ your outfit.', options: ['match', 'fit', 'suit'], answer: 0, explain: 'Match = combinar.' },
+    { id: 'g23_2', q: 'This dress doesn\'t ___. It\'s too tight.', options: ['fit', 'suit', 'match'], answer: 0, explain: 'Fit = quedar (talla).' },
+    { id: 'g23_3', q: 'Dark colours really ___ you.', options: ['suit', 'fit', 'match'], answer: 0, explain: 'Suit = sentar bien.' },
+    { id: 'g23_4', q: 'He looked ___ in his old, dirty clothes.', options: ['scruffy', 'trendy', 'tailored'], answer: 0, explain: 'Scruffy = desaliñado.' },
+    { id: 'g23_5', q: 'That jacket looks very ___. Is it from this season?', options: ['trendy', 'old-fashioned', 'scruffy'], answer: 0, explain: 'Trendy = de moda.' },
+    { id: 'g23_6', q: 'She wore a beautifully ___ suit to the interview.', options: ['tailored', 'worn out', 'old-fashioned'], answer: 0, explain: 'Tailored = hecho a medida/entallado.' },
+    { id: 'g23_7', q: 'My trainers are completely ___. I need new ones.', options: ['worn out', 'dressed up', 'matched'], answer: 0, explain: 'Wear out = desgastar.' },
+    { id: 'g23_8', q: 'She has a fair ___ and burns easily in the sun.', options: ['complexion', 'build', 'wrinkle'], answer: 0, explain: 'Complexion = tez.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g24', emoji: '🏡', title: 'Home, architecture & lifestyle',
+  rule: 'Vivienda B2: suburbs, outskirts, renovation, landlord, tenant, mortgage; decorate, furnish, do up; hectic, sedentary.',
+  items: [
+    { id: 'g24_1', q: 'They live in the ___, outside the city centre.', options: ['suburbs', 'outskirts of', 'downtown'], answer: 0, explain: 'Suburbs = afueras residenciales.' },
+    { id: 'g24_2', q: 'The house is on the ___ of town.', options: ['outskirts', 'suburbs', 'centre'], answer: 0, explain: 'Outskirts = periferia/borde de la ciudad.' },
+    { id: 'g24_3', q: 'The ___ is increasing the rent next month.', options: ['landlord', 'tenant', 'neighbour'], answer: 0, explain: 'Landlord = casero/propietario.' },
+    { id: 'g24_4', q: 'The ___ pays rent every month.', options: ['tenant', 'landlord', 'builder'], answer: 0, explain: 'Tenant = inquilino.' },
+    { id: 'g24_5', q: 'They took out a ___ to buy their house.', options: ['mortgage', 'rent', 'loan fee'], answer: 0, explain: 'Mortgage = hipoteca.' },
+    { id: 'g24_6', q: 'They\'re going to ___ up the old kitchen.', options: ['do', 'make', 'set'], answer: 0, explain: 'Do up = renovar/reformar.' },
+    { id: 'g24_7', q: 'We need to ___ the flat with a sofa and a table.', options: ['furnish', 'decorate', 'build'], answer: 0, explain: 'Furnish = amueblar.' },
+    { id: 'g24_8', q: 'He has a very ___ lifestyle, sitting at a desk all day.', options: ['sedentary', 'hectic', 'active'], answer: 0, explain: 'Sedentary = sedentario.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g25', emoji: '💼', title: 'Work, career & business',
+  rule: 'Trabajo B2: promotion, redundancy, resign, retire, perk, workload, deadline; applicant, candidate, shortlist, take on; profit, launch, merge.',
+  items: [
+    { id: 'g25_1', q: 'She got a ___ and is now the manager.', options: ['promotion', 'redundancy', 'perk'], answer: 0, explain: 'Promotion = ascenso.' },
+    { id: 'g25_2', q: 'He lost his job due to ___.', options: ['redundancy', 'promotion', 'deadline'], answer: 0, explain: 'Redundancy = despido por recorte.' },
+    { id: 'g25_3', q: 'She decided to ___ because she found a better job.', options: ['resign', 'retire', 'apply'], answer: 0, explain: 'Resign = dimitir.' },
+    { id: 'g25_4', q: 'My ___ is too heavy; I have too many tasks.', options: ['workload', 'deadline', 'perk'], answer: 0, explain: 'Workload = carga de trabajo.' },
+    { id: 'g25_5', q: 'The ___ for the project is Friday.', options: ['deadline', 'shift', 'profit'], answer: 0, explain: 'Deadline = fecha límite.' },
+    { id: 'g25_6', q: 'The company plans to ___ a new product this year.', options: ['launch', 'merge', 'resign'], answer: 0, explain: 'Launch = lanzar.' },
+    { id: 'g25_7', q: 'The two companies decided to ___.', options: ['merge', 'retire', 'shortlist'], answer: 0, explain: 'Merge = fusionarse.' },
+    { id: 'g25_8', q: 'We\'ve ___ five new employees this month.', options: ['taken on', 'taken off', 'taken up'], answer: 0, explain: 'Take on = contratar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g26', emoji: '🎓', title: 'Higher education & learning',
+  rule: 'Educación B2: lecture, seminar, dissertation, undergraduate, scholarship, tuition fees; drop out, fall behind, hand in, plagiarise.',
+  items: [
+    { id: 'g26_1', q: 'He attended a ___ on modern history.', options: ['lecture', 'seminar paper', 'degree'], answer: 0, explain: 'Lecture = conferencia/clase magistral.' },
+    { id: 'g26_2', q: 'Students discuss topics in a small ___.', options: ['seminar', 'lecture hall', 'campus'], answer: 0, explain: 'Seminar = seminario.' },
+    { id: 'g26_3', q: 'She wrote a 10,000-word ___ for her degree.', options: ['dissertation', 'scholarship', 'tuition'], answer: 0, explain: 'Dissertation = tesis/trabajo final.' },
+    { id: 'g26_4', q: 'He received a ___ to study abroad.', options: ['scholarship', 'tuition fee', 'undergraduate'], answer: 0, explain: 'Scholarship = beca.' },
+    { id: 'g26_5', q: 'University ___ have increased a lot.', options: ['tuition fees', 'scholarships', 'lectures'], answer: 0, explain: 'Tuition fees = matrícula/tasas.' },
+    { id: 'g26_6', q: 'She had to ___ of university because of money problems.', options: ['drop out', 'fall behind', 'hand in'], answer: 0, explain: 'Drop out = abandonar los estudios.' },
+    { id: 'g26_7', q: 'If you miss classes, you\'ll ___.', options: ['fall behind', 'drop out', 'hand in'], answer: 0, explain: 'Fall behind = quedarse atrás.' },
+    { id: 'g26_8', q: 'You must ___ your essay by Monday.', options: ['hand in', 'fall behind', 'drop out'], answer: 0, explain: 'Hand in = entregar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g27', emoji: '🔬', title: 'Science, technology & innovation',
+  rule: 'Ciencia/tecnología B2: breakthrough, cutting-edge, artificial intelligence, patent, research; glitch, breakdown, obsolete; come up with, carry out.',
+  items: [
+    { id: 'g27_1', q: 'Scientists made a major ___ in cancer research.', options: ['breakthrough', 'glitch', 'patent'], answer: 0, explain: 'Breakthrough = avance importante.' },
+    { id: 'g27_2', q: 'The company uses ___ technology.', options: ['cutting-edge', 'obsolete', 'broken down'], answer: 0, explain: 'Cutting-edge = de vanguardia/puntero.' },
+    { id: 'g27_3', q: '___ is changing many industries.', options: ['Artificial intelligence', 'A patent', 'A breakdown'], answer: 0, explain: 'Artificial intelligence = inteligencia artificial.' },
+    { id: 'g27_4', q: 'The inventor got a ___ for her design.', options: ['patent', 'breakthrough', 'glitch'], answer: 0, explain: 'Patent = patente.' },
+    { id: 'g27_5', q: 'There\'s a ___ in the system; it keeps crashing.', options: ['glitch', 'breakthrough', 'research'], answer: 0, explain: 'Glitch = fallo técnico.' },
+    { id: 'g27_6', q: 'This phone is ___. It can\'t run new apps.', options: ['obsolete', 'cutting-edge', 'innovative'], answer: 0, explain: 'Obsolete = obsoleto.' },
+    { id: 'g27_7', q: 'They ___ out an experiment in the lab.', options: ['carried', 'came', 'found'], answer: 0, explain: 'Carry out = llevar a cabo.' },
+    { id: 'g27_8', q: 'She ___ up with a clever solution.', options: ['came', 'carried', 'put'], answer: 0, explain: 'Come up with = idear.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g28', emoji: '🗞️', title: 'Media, press & advertising',
+  rule: 'Medios B2: bias, censorship, coverage, editorial, headline, tabloid vs broadsheet; endorse, target audience, slogan, hype, campaign.',
+  items: [
+    { id: 'g28_1', q: 'The newspaper was accused of political ___.', options: ['bias', 'coverage', 'hype'], answer: 0, explain: 'Bias = sesgo.' },
+    { id: 'g28_2', q: 'The event received a lot of media ___.', options: ['coverage', 'censorship', 'slogan'], answer: 0, explain: 'Coverage = cobertura mediática.' },
+    { id: 'g28_3', q: 'A ___ usually focuses on sensational news.', options: ['tabloid', 'broadsheet', 'editorial'], answer: 0, explain: 'Tabloid = periódico sensacionalista.' },
+    { id: 'g28_4', q: 'A ___ is a more serious newspaper.', options: ['broadsheet', 'tabloid', 'commercial'], answer: 0, explain: 'Broadsheet = periódico serio.' },
+    { id: 'g28_5', q: 'The ad ___ is \'Just do it\'.', options: ['slogan', 'headline', 'bias'], answer: 0, explain: 'Slogan = eslogan.' },
+    { id: 'g28_6', q: 'The product was ___ by a famous athlete.', options: ['endorsed', 'censored', 'broadcast'], answer: 0, explain: 'Endorse = promocionar/respaldar.' },
+    { id: 'g28_7', q: 'The ___ audience for this ad is teenagers.', options: ['target', 'biased', 'headline'], answer: 0, explain: 'Target audience = público objetivo.' },
+    { id: 'g28_8', q: 'There was a lot of ___ before the film\'s release.', options: ['hype', 'coverage', 'editorial'], answer: 0, explain: 'Hype = bombo/publicidad exagerada.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g29', emoji: '🎭', title: 'Art, literature & entertainment',
+  rule: 'Cultura B2: masterpiece, plot, rehearsal, venue, blockbuster, standing ovation, critic, review, adaptation, cast.',
+  items: [
+    { id: 'g29_1', q: 'The film was a huge ___ and made millions.', options: ['blockbuster', 'masterpiece', 'rehearsal'], answer: 0, explain: 'Blockbuster = éxito de taquilla.' },
+    { id: 'g29_2', q: 'The painting is considered a ___.', options: ['masterpiece', 'venue', 'critic'], answer: 0, explain: 'Masterpiece = obra maestra.' },
+    { id: 'g29_3', q: 'The actors are still in ___ before opening night.', options: ['rehearsal', 'adaptation', 'review'], answer: 0, explain: 'Rehearsal = ensayo.' },
+    { id: 'g29_4', q: 'The concert ___ holds 5,000 people.', options: ['venue', 'cast', 'plot'], answer: 0, explain: 'Venue = lugar/recinto.' },
+    { id: 'g29_5', q: 'The audience gave the actors a ___.', options: ['standing ovation', 'review', 'rehearsal'], answer: 0, explain: 'Standing ovation = ovación de pie.' },
+    { id: 'g29_6', q: 'The ___ gave the play a negative review.', options: ['critic', 'cast', 'venue'], answer: 0, explain: 'Critic = crítico.' },
+    { id: 'g29_7', q: 'The movie is an ___ of a famous novel.', options: ['adaptation', 'rehearsal', 'masterpiece'], answer: 0, explain: 'Adaptation = adaptación.' },
+    { id: 'g29_8', q: 'The whole ___ performed brilliantly.', options: ['cast', 'venue', 'critic'], answer: 0, explain: 'Cast = reparto.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g30', emoji: '🌍', title: 'Travel, tourism & global culture',
+  rule: 'Viajes B2: itinerary, off the beaten track, package holiday, jet lag, homesick, culture shock; commute, voyage, expedition, excursion.',
+  items: [
+    { id: 'g30_1', q: 'Our ___ includes visits to three cities.', options: ['itinerary', 'excursion', 'voyage'], answer: 0, explain: 'Itinerary = itinerario.' },
+    { id: 'g30_2', q: 'We wanted to go somewhere ___, away from tourists.', options: ['off the beaten track', 'package holiday', 'on board'], answer: 0, explain: 'Off the beaten track = fuera de lo típico.' },
+    { id: 'g30_3', q: 'A ___ includes flights, hotel and meals.', options: ['package holiday', 'excursion', 'expedition'], answer: 0, explain: 'Package holiday = viaje organizado/paquete.' },
+    { id: 'g30_4', q: 'I\'m suffering from ___ after the long flight.', options: ['jet lag', 'culture shock', 'homesick'], answer: 0, explain: 'Jet lag = desfase horario.' },
+    { id: 'g30_5', q: 'He felt ___ when he moved abroad and missed his family.', options: ['homesick', 'jet lag', 'abroad'], answer: 0, explain: 'Homesick = nostálgico/echar de menos casa.' },
+    { id: 'g30_6', q: 'Moving to another country can cause ___.', options: ['culture shock', 'jet lag', 'commute'], answer: 0, explain: 'Culture shock = choque cultural.' },
+    { id: 'g30_7', q: 'She ___ to work by train every day.', options: ['commutes', 'voyages', 'expedites'], answer: 0, explain: 'Commute = viajar al trabajo diariamente.' },
+    { id: 'g30_8', q: 'They went on a scientific ___ to Antarctica.', options: ['expedition', 'excursion', 'package'], answer: 0, explain: 'Expedition = expedición.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g31', emoji: '🌿', title: 'Environment & climate crisis',
+  rule: 'Medio ambiente B2: carbon footprint, greenhouse effect, deforestation, biodiversity, fossil fuels, sustainable, biodegradable, wipe out, die out.',
+  items: [
+    { id: 'g31_1', q: 'We should reduce our ___ by flying less.', options: ['carbon footprint', 'greenhouse effect', 'biodiversity'], answer: 0, explain: 'Carbon footprint = huella de carbono.' },
+    { id: 'g31_2', q: 'The ___ causes global temperatures to rise.', options: ['greenhouse effect', 'deforestation', 'fossil fuel'], answer: 0, explain: 'Greenhouse effect = efecto invernadero.' },
+    { id: 'g31_3', q: '___ is destroying the rainforest.', options: ['Deforestation', 'Biodiversity', 'Sustainability'], answer: 0, explain: 'Deforestation = deforestación.' },
+    { id: 'g31_4', q: 'We need to protect ___ in the oceans.', options: ['biodiversity', 'fossil fuels', 'carbon'], answer: 0, explain: 'Biodiversity = biodiversidad.' },
+    { id: 'g31_5', q: 'Coal and oil are ___.', options: ['fossil fuels', 'renewable energy', 'biodegradable'], answer: 0, explain: 'Fossil fuels = combustibles fósiles.' },
+    { id: 'g31_6', q: 'We should use ___ materials that break down naturally.', options: ['biodegradable', 'sustainable', 'fossil'], answer: 0, explain: 'Biodegradable = biodegradable.' },
+    { id: 'g31_7', q: 'Many species could ___ if we don\'t act.', options: ['die out', 'wipe off', 'cut down'], answer: 0, explain: 'Die out = extinguirse.' },
+    { id: 'g31_8', q: 'The pollution could ___ entire ecosystems.', options: ['wipe out', 'die out', 'run out'], answer: 0, explain: 'Wipe out = aniquilar/destruir por completo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g32', emoji: '⚖️', title: 'Society, law & crime',
+  rule: 'Sociedad y ley B2: verdict, jury, witness, sentence, fine, fraud, smuggling, bribery, vandal; inequality, charity, welfare, protest.',
+  items: [
+    { id: 'g32_1', q: 'The ___ found the defendant guilty.', options: ['jury', 'witness', 'judge\'s verdict'], answer: 0, explain: 'Jury = jurado. (verdict es el veredicto)' },
+    { id: 'g32_2', q: 'The judge gave him a five-year ___.', options: ['sentence', 'verdict', 'fine'], answer: 0, explain: 'Sentence = condena.' },
+    { id: 'g32_3', q: 'The ___ decided the man was not guilty.', options: ['verdict', 'sentence', 'witness'], answer: 0, explain: 'Verdict = veredicto.' },
+    { id: 'g32_4', q: 'He was caught ___ drugs across the border.', options: ['smuggling', 'bribing', 'vandalising'], answer: 0, explain: 'Smuggling = contrabando.' },
+    { id: 'g32_5', q: 'The company was accused of ___.', options: ['fraud', 'bribery', 'charity'], answer: 0, explain: 'Fraud = fraude.' },
+    { id: 'g32_6', q: 'He was arrested for ___ after offering money to an official.', options: ['bribery', 'smuggling', 'fine'], answer: 0, explain: 'Bribery = soborno.' },
+    { id: 'g32_7', q: 'A ___ damaged the bus stop.', options: ['vandal', 'witness', 'jury'], answer: 0, explain: 'Vandal = vándalo.' },
+    { id: 'g32_8', q: 'People marched in the streets to ___ against the law.', options: ['protest', 'welfare', 'fine'], answer: 0, explain: 'Protest = protestar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g33', emoji: '🔁', title: 'Confusable Words',
+  rule: 'Pares confundibles B2: rise/raise, lie/lay, economic/economical, historic/historical, sensible/sensitive, rob/steal, borrow/lend, say/tell.',
+  items: [
+    { id: 'g33_1', q: 'The sun ___ in the east.', options: ['rises', 'raises', 'arises'], answer: 0, explain: 'Rise (sin objeto) = subir/levantarse.' },
+    { id: 'g33_2', q: 'She ___ her hand to ask a question.', options: ['raised', 'rose', 'arose'], answer: 0, explain: 'Raise (con objeto) = levantar.' },
+    { id: 'g33_3', q: 'Be careful not to ___ to your parents.', options: ['lie', 'lay', 'lain'], answer: 0, explain: 'Lie = mentir / tumbarse (aquí mentir).' },
+    { id: 'g33_4', q: 'He ___ the book on the table. (past of lay)', options: ['laid', 'lay', 'lied'], answer: 0, explain: 'Lay (laid, laid) = poner (con objeto).' },
+    { id: 'g33_5', q: 'The country is facing an ___ crisis.', options: ['economic', 'economical', 'economy'], answer: 0, explain: 'Economic = económico (relacionado con economía).' },
+    { id: 'g33_6', q: 'This car is very ___. It uses little fuel.', options: ['economical', 'economic', 'economy'], answer: 0, explain: 'Economical = ahorrativo.' },
+    { id: 'g33_7', q: 'It was a ___ moment in history.', options: ['historic', 'historical', 'history'], answer: 0, explain: 'Historic = histórico (importante).' },
+    { id: 'g33_8', q: 'She is very ___. She always makes good decisions.', options: ['sensible', 'sensitive', 'sensibly'], answer: 0, explain: 'Sensible = sensato. Sensitive = sensible (emocional).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g34', emoji: '🧱', title: 'Advanced Collocations',
+  rule: 'Collocations B2: make allowances/amends, do damage/harm, take advantage/granted, put pressure on, set an example/goal, pay attention/tribute, catch sight of.',
+  items: [
+    { id: 'g34_1', q: 'You should make ___ for beginners. They\'re still learning.', options: ['allowances', 'advantages', 'harm'], answer: 0, explain: 'Make allowances for = ser comprensivo con.' },
+    { id: 'g34_2', q: 'The storm did serious ___ to the roof.', options: ['damage', 'pressure', 'example'], answer: 0, explain: 'Do damage = causar daños.' },
+    { id: 'g34_3', q: 'He took ___ of the opportunity and applied for the job.', options: ['advantage', 'harm', 'pressure'], answer: 0, explain: 'Take advantage of = aprovechar.' },
+    { id: 'g34_4', q: 'Don\'t take your health for ___.', options: ['granted', 'advantage', 'example'], answer: 0, explain: 'Take for granted = dar por sentado.' },
+    { id: 'g34_5', q: 'The coach put ___ on the players to win.', options: ['pressure', 'damage', 'goal'], answer: 0, explain: 'Put pressure on = presionar.' },
+    { id: 'g34_6', q: 'She set a good ___ for her younger sister.', options: ['example', 'pressure', 'allowance'], answer: 0, explain: 'Set an example = dar ejemplo.' },
+    { id: 'g34_7', q: 'We need to set a clear ___ for the project.', options: ['goal', 'damage', 'tribute'], answer: 0, explain: 'Set a goal = fijar una meta.' },
+    { id: 'g34_8', q: 'I caught ___ of a deer in the forest.', options: ['sight', 'view', 'look'], answer: 0, explain: 'Catch sight of = ver de repente.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g35', emoji: '💬', title: 'Phrasal Verbs idiomáticos B2',
+  rule: 'Phrasal verbs B2: bring about, call off, come across, get over, look into, put off, turn down, work out, run into, take over.',
+  items: [
+    { id: 'g35_1', q: 'The new law brought ___ big changes.', options: ['about', 'up', 'off'], answer: 0, explain: 'Bring about = provocar/causar.' },
+    { id: 'g35_2', q: 'They had to call ___ the match because of rain.', options: ['off', 'out', 'up'], answer: 0, explain: 'Call off = cancelar.' },
+    { id: 'g35_3', q: 'I came ___ an old photo while cleaning.', options: ['across', 'over', 'up'], answer: 0, explain: 'Come across = encontrar por casualidad.' },
+    { id: 'g35_4', q: 'It took her months to get ___ the breakup.', options: ['over', 'off', 'away'], answer: 0, explain: 'Get over = superar.' },
+    { id: 'g35_5', q: 'The police are looking ___ the incident.', options: ['into', 'after', 'for'], answer: 0, explain: 'Look into = investigar.' },
+    { id: 'g35_6', q: 'He turned ___ the job offer.', options: ['down', 'up', 'off'], answer: 0, explain: 'Turn down = rechazar.' },
+    { id: 'g35_7', q: 'We need to work ___ a solution.', options: ['out', 'up', 'off'], answer: 0, explain: 'Work out = encontrar/resolver.' },
+    { id: 'g35_8', q: 'I ran ___ an old friend at the airport.', options: ['into', 'over', 'away'], answer: 0, explain: 'Run into = encontrarse con (por casualidad).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g36', emoji: '🗣️', title: 'Idioms & Fixed Expressions',
+  rule: 'Modismos B2: once in a blue moon, a piece of cake, cost an arm and a leg, out of the blue, under the weather, on the whole, by no means, break the ice.',
+  items: [
+    { id: 'g36_1', q: 'I only eat fast food once in a ___.', options: ['blue moon', 'while time', 'long day'], answer: 0, explain: 'Once in a blue moon = muy de vez en cuando.' },
+    { id: 'g36_2', q: 'The exam was a piece of ___.', options: ['cake', 'pie', 'bread'], answer: 0, explain: 'A piece of cake = muy fácil.' },
+    { id: 'g36_3', q: 'That hotel cost an arm and a ___.', options: ['leg', 'foot', 'hand'], answer: 0, explain: 'Cost an arm and a leg = muy caro.' },
+    { id: 'g36_4', q: 'She called me out of the ___.', options: ['blue', 'black', 'red'], answer: 0, explain: 'Out of the blue = de repente.' },
+    { id: 'g36_5', q: 'I\'m feeling a bit under the ___.', options: ['weather', 'cloud', 'rain'], answer: 0, explain: 'Under the weather = indispuesto.' },
+    { id: 'g36_6', q: '___ the whole, the project was a success.', options: ['On', 'In', 'By'], answer: 0, explain: 'On the whole = en general.' },
+    { id: 'g36_7', q: 'It is ___ no means easy.', options: ['by', 'in', 'on'], answer: 0, explain: 'By no means = de ninguna manera.' },
+    { id: 'g36_8', q: 'He told a joke to break the ___.', options: ['ice', 'silence', 'cold'], answer: 0, explain: 'Break the ice = romper el hielo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g37', emoji: '🏷️', title: 'Word Formation I: Prefixes & Nouns',
+  rule: 'Word formation B2: prefijos (over-, under-, mis-, dis-, il-, ir-, im-, un-) y sufijos nominales (-ance, -ence, -ship, -hood, -ity, -ment).',
+  items: [
+    { id: 'g37_1', q: 'His ___ of the rules caused problems. (understand)', options: ['misunderstanding', 'understanding', 'disunderstanding'], answer: 0, explain: 'Mis- = mal/incorrecto: misunderstanding.' },
+    { id: 'g37_2', q: 'The ___ between the two countries lasted years. (friend)', options: ['friendship', 'friendly', 'friendness'], answer: 0, explain: '-ship forma sustantivo: friendship.' },
+    { id: 'g37_3', q: 'We need to improve road ___. (safe)', options: ['safety', 'safeness', 'safement'], answer: 0, explain: '-ty forma sustantivo: safety.' },
+    { id: 'g37_4', q: 'Her ___ made everyone admire her. (brave)', options: ['bravery', 'braveness', 'bravement'], answer: 0, explain: '-ery/-ry: bravery.' },
+    { id: 'g37_5', q: 'There has been a big ___ in technology. (improve)', options: ['improvement', 'improving', 'improveness'], answer: 0, explain: '-ment forma sustantivo: improvement.' },
+    { id: 'g37_6', q: 'His ___ was obvious when he couldn\'t answer. (ignore)', options: ['ignorance', 'ignorement', 'ignority'], answer: 0, explain: '-ance: ignorance.' },
+    { id: 'g37_7', q: 'The teacher showed great ___. (patient)', options: ['patience', 'patientness', 'patienty'], answer: 0, explain: '-ence/-nce: patience.' },
+    { id: 'g37_8', q: 'It\'s ___ to talk loudly in a library. (polite)', options: ['impolite', 'unpolite', 'dispolite'], answer: 0, explain: 'Prefijo negativo correcto: impolite.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g38', emoji: '🔤', title: 'Word Formation II: Adjectives & Adverbs',
+  rule: 'Word formation B2: cadenas de transformación (comfort -> uncomfortable -> uncomfortably; succeed -> success -> successful -> successfully; vary -> various -> variety). Adjetivos (-ful, -less, -ive, -ous, -al) y adverbios (-ly).',
+  items: [
+    { id: 'g38_1', q: 'She was ___ when she heard the news. (comfort)', options: ['uncomfortable', 'comfortless', 'discomfortable'], answer: 0, explain: 'Un- + comfortable = incómodo.' },
+    { id: 'g38_2', q: 'He completed the task ___. (success)', options: ['successfully', 'successful', 'successive'], answer: 0, explain: 'Adverbio: successfully.' },
+    { id: 'g38_3', q: 'There is a wide ___ of courses available. (vary)', options: ['variety', 'various', 'variably'], answer: 0, explain: 'Sustantivo: variety.' },
+    { id: 'g38_4', q: 'The weather is very ___ in spring. (change)', options: ['changeable', 'changeful', 'changingly'], answer: 0, explain: '-able: changeable.' },
+    { id: 'g38_5', q: 'She gave a very ___ performance. (impress)', options: ['impressive', 'impressed', 'impression'], answer: 0, explain: '-ive: impressive.' },
+    { id: 'g38_6', q: 'It was an extremely ___ situation. (danger)', options: ['dangerous', 'endangered', 'dangerful'], answer: 0, explain: '-ous: dangerous.' },
+    { id: 'g38_7', q: 'He behaved ___ at the meeting. (profession)', options: ['professionally', 'professional', 'profession'], answer: 0, explain: 'Adverbio: professionally.' },
+    { id: 'g38_8', q: 'The instructions were ___, so nobody understood. (clear)', options: ['unclear', 'disclear', 'inclear'], answer: 0, explain: 'Prefijo negativo: unclear.' }
+  ]
+});
+
 
 const PRACTICE = {
   r1: { section: 'reading', partId: 'r1', label: 'Reading · Part 1 (Multiple-choice cloze)', btn: 'Part 1' },
   r2: { section: 'reading', partId: 'r2', label: 'Reading · Part 2 (Open cloze)', btn: 'Part 2' },
   r3: { section: 'reading', partId: 'r3', label: 'Reading · Part 3 (Word formation)', btn: 'Part 3' },
   r4: { section: 'reading', partId: 'r4', label: 'Reading · Part 4 (Key word transformation)', btn: 'Part 4' },
+  r5: { section: 'reading', partId: 'r5', label: 'Reading · Part 5 (Multiple choice)', btn: 'Part 5' },
+  r6: { section: 'reading', partId: 'r6', label: 'Reading · Part 6 (Gapped text)', btn: 'Part 6' },
+  r7: { section: 'reading', partId: 'r7', label: 'Reading · Part 7 (Multiple matching)', btn: 'Part 7' },
   w1: { section: 'writing', partId: 'w1', label: 'Writing · Part 1 (Essay)', btn: 'Part 1 · Essay' },
-  w2: { section: 'writing', partId: 'w2', label: 'Writing · Part 2 (Article/Review)', btn: 'Part 2 · Task 2' },
+  w2: { section: 'writing', partId: 'w2', label: 'Writing · Part 2 (Article/Review/Report/Letter)', btn: 'Part 2 · Choice' },
   l1: { section: 'listening', partId: 'l1', label: 'Listening · Part 1 (Multiple choice)', btn: 'Part 1' },
   l2: { section: 'listening', partId: 'l2', label: 'Listening · Part 2 (Sentence completion)', btn: 'Part 2' },
+  l3: { section: 'listening', partId: 'l3', label: 'Listening · Part 3 (Multiple matching)', btn: 'Part 3' },
+  l4: { section: 'listening', partId: 'l4', label: 'Listening · Part 4 (Multiple choice)', btn: 'Part 4' },
   s1: { section: 'speaking', partId: 's1', label: 'Speaking · Part 1 (Interview)', btn: 'Part 1 · Interview' },
   s2: { section: 'speaking', partId: 's2', label: 'Speaking · Part 2 (Long turn)', btn: 'Part 2 · Photos' },
   s3: { section: 'speaking', partId: 's3', label: 'Speaking · Part 3 (Collaborative)', btn: 'Part 3 · Collaborative' },
@@ -1185,16 +1852,16 @@ const PRACTICE = {
 };
 
 const PRACTICE_GROUPS = [
-  { title: '📖 Reading & Use of English', keys: ['r1', 'r2', 'r3', 'r4'] },
+  { title: '📖 Reading & Use of English', keys: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'] },
   { title: '✍️ Writing', keys: ['w1', 'w2'] },
-  { title: '🎧 Listening', keys: ['l1', 'l2'] },
+  { title: '🎧 Listening', keys: ['l1', 'l2', 'l3', 'l4'] },
   { title: '🗣️ Speaking', keys: ['s1', 's2', 's3', 's4'] }
 ];
 
 const FULL_SECTIONS = {
-  reading: { title: 'Reading and Use of English', eyebrow: 'Sección 1 de 3 · 75 minutos', minutes: 75, submitLabel: 'Entregar Reading & Use of English' },
-  listening: { title: 'Listening', eyebrow: 'Sección 2 de 3 · ≈ 40 minutos', minutes: 40, submitLabel: 'Entregar Listening' },
-  speaking: { title: 'Speaking', eyebrow: 'Sección 3 de 3 · ≈ 14 minutos', minutes: 14, submitLabel: 'Finalizar examen' }
+  reading: { title: 'Reading & Use of English + Writing', eyebrow: 'Sección 1 de 3 · 120 minutos (2 horas)', minutes: 120, submitLabel: 'Entregar Reading, Use of English y Writing' },
+  listening: { title: 'Listening', eyebrow: 'Sección 2 de 3 · 40 minutos', minutes: 40, submitLabel: 'Entregar Listening' },
+  speaking: { title: 'Speaking', eyebrow: 'Sección 3 de 3 · 14 minutos', minutes: 14, submitLabel: 'Finalizar examen' }
 };
 
 const WRITING_CRITERIA = [
@@ -1259,7 +1926,7 @@ function computeReading(attempt) {
     DATA.reading.parts.forEach(p => p.items.forEach(it => { max++; if (isCorrect(it, attempt.answers[it.id])) raw++; }));
     return { raw, max, pct: pct(raw, max) };
   }
-  if (attempt.kind === 'practice' && /^r[1-4]$/.test(attempt.practiceKey || '')) {
+  if (attempt.kind === 'practice' && /^r[1-7]$/.test(attempt.practiceKey || '')) {
     const p = getReadingPart(attempt.practiceKey); let raw = 0, max = 0;
     if (p) p.items.forEach(it => { max++; if (isCorrect(it, attempt.answers[it.id])) raw++; });
     return { raw, max, pct: pct(raw, max) };
@@ -1272,7 +1939,7 @@ function computeListening(attempt) {
     DATA.listening.parts.forEach(p => p.items.forEach(it => { max++; if (isCorrect(it, attempt.answers[it.id])) raw++; }));
     return { raw, max, pct: pct(raw, max) };
   }
-  if (attempt.kind === 'practice' && /^l[1-2]$/.test(attempt.practiceKey || '')) {
+  if (attempt.kind === 'practice' && /^l[1-4]$/.test(attempt.practiceKey || '')) {
     const p = getListeningPart(attempt.practiceKey); let raw = 0, max = 0;
     if (p) p.items.forEach(it => { max++; if (isCorrect(it, attempt.answers[it.id])) raw++; });
     return { raw, max, pct: pct(raw, max) };
@@ -1515,6 +2182,15 @@ function optionButtonsGroup(qid, pairs) {
   if (t && t.answers && t.answers[qid] !== undefined && t.answers[qid] !== null) cur = String(t.answers[qid]);
   return pairs.map(p => optionHTML(qid, p.value, p.key, p.label, cur === String(p.value))).join('');
 }
+
+function gapTextPassageHTML(paras) {
+  const arr = (Array.isArray(paras) ? paras.slice() : String(paras).split(/\n\n+/));
+  let html = '<div class="passage">';
+  const fmt = p => esc(p).replace(/\[\[(\d+)\]\]/g, '<span class="gap-mark">[$1]</span>');
+  if (arr.length > 1) html += '<h4>' + fmt(arr.shift()) + '</h4>';
+  arr.forEach(p => { html += '<p>' + fmt(p) + '</p>'; });
+  return html + '</div>';
+}
 function passageHTML(paras) {
   const arr = (Array.isArray(paras) ? paras.slice() : String(paras).split(/\n\n+/));
   let html = '<div class="passage">';
@@ -1580,7 +2256,7 @@ function mcItemHTML(item, num, ctx) {
 
 function renderReadingPart(part, ctx) {
   let html = '<section class="part-card" id="exam-' + esc(part.id) + '" data-part="' + esc(part.id) + '">'
-    + partHeadHTML('Reading & Use of English · ' + part.title, part.subtitle, part.instructions);
+    + partHeadHTML('Reading & Use of English ? ' + part.title, part.subtitle, part.instructions);
   let body = '';
   if (ctx.palette) newPaletteGroup(part.title);
   const nextNum = () => ctx.nextNum++;
@@ -1590,13 +2266,42 @@ function renderReadingPart(part, ctx) {
   } else if (part.type === 'cloze-open') {
     part.items.forEach(it => { const num = nextNum(); if (ctx.palette) addPaletteItem(it.id, num); });
     body += clozeOpenHTML(part, false) + '<p class="muted small" style="margin-top:10px">Escribe una sola palabra en cada espacio.</p>';
+  } else if (part.type === 'mc') {
+    if (Array.isArray(part.passage)) body += passageHTML(part.passage);
+    part.items.forEach(it => {
+      const num = nextNum();
+      if (ctx.palette) addPaletteItem(it.id, num);
+      body += mcItemHTML(it, num, ctx);
+    });
+  } else if (part.type === 'gapped') {
+    body += gapTextPassageHTML(part.passage);
+    body += '<div class="opt-list">' + part.options.map(o => '<div><b>' + esc(o.key) + '</b> ? ' + esc(o.label) + '</div>').join('') + '</div>';
+    const pairs = part.options.map(o => ({ value: o.key, key: o.key, label: o.label }));
+    part.items.forEach(it => {
+      const num = nextNum();
+      if (ctx.palette) addPaletteItem(it.id, num);
+      body += '<div class="q-card" id="q-' + esc(it.id) + '" data-question="' + esc(it.id) + '">'
+        + '<div class="q-head"><span class="q-num">' + num + '</span><div class="q-text">Gap ' + it.n + '</div></div>'
+        + '<div class="options" role="radiogroup" aria-label="Question ' + num + '">' + optionButtonsGroup(it.id, pairs) + '</div></div>';
+    });
+  } else if (part.type === 'match') {
+    body += '<div class="match-texts">' + part.texts.map(t =>
+      '<div class="match-text"><h4><i>' + esc(t.key) + '</i>' + esc(t.title) + '</h4><p>' + esc(t.body) + '</p></div>').join('') + '</div>';
+    const pairs = part.options.map(o => ({ value: o.key, key: o.key, label: o.label }));
+    part.items.forEach(it => {
+      const num = nextNum();
+      if (ctx.palette) addPaletteItem(it.id, num);
+      body += '<div class="q-card" id="q-' + esc(it.id) + '" data-question="' + esc(it.id) + '">'
+        + '<div class="q-head"><span class="q-num">' + num + '</span><div class="q-text">' + esc(it.q) + '</div></div>'
+        + '<div class="options" role="radiogroup" aria-label="Question ' + num + '">' + optionButtonsGroup(it.id, pairs) + '</div></div>';
+    });
   }
   return html + body + '</section>';
 }
 
 function renderListeningPart(part, ctx) {
   let html = '<section class="part-card" id="exam-' + esc(part.id) + '" data-part="' + esc(part.id) + '">'
-    + partHeadHTML('Listening · ' + part.title, part.subtitle, part.instructions);
+    + partHeadHTML('Listening ? ' + part.title, part.subtitle, part.instructions);
   let body = '';
   if (ctx.palette) newPaletteGroup(part.title);
   if (part.audioMode === 'part' && part.audio) {
@@ -1612,6 +2317,17 @@ function renderListeningPart(part, ctx) {
   } else if (part.type === 'cloze-open') {
     part.items.forEach(it => { const num = nextNum(); if (ctx.palette) addPaletteItem(it.id, num); });
     body += clozeOpenHTML(part, true);
+  } else if (part.type === 'match') {
+    body += '<div class="opt-list">' + part.options.map(o => '<div><b>' + esc(o.key) + '</b> ' + esc(o.label) + '</div>').join('') + '</div>';
+    part.items.forEach(it => {
+      const num = nextNum();
+      if (ctx.palette) addPaletteItem(it.id, num);
+      body += '<div class="q-card" id="q-' + esc(it.id) + '" data-question="' + esc(it.id) + '">'
+        + '<div class="q-head"><span class="q-num">' + num + '</span><div class="q-text">' + esc(it.q) + '</div></div>'
+        + '<div class="options" role="radiogroup" aria-label="Question ' + num + '">'
+        + optionButtonsGroup(it.id, part.options.map(o => ({ value: o.key, key: o.key, label: o.label })))
+        + '</div></div>';
+    });
   }
   return html + body + '</section>';
 }

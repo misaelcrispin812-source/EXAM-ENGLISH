@@ -1156,96 +1156,278 @@ DATA.grammar.topics = [
     id: 'g1', title: 'Present simple vs. present continuous', emoji: '🕒',
     rule: 'Usa el <b>present simple</b> para rutinas y cosas que siempre son verdad (every day, usually, always): <i>She plays tennis every Monday.</i> Usa el <b>present continuous</b> (am/is/are + -ing) para acciones que pasan ahora o alrededor de ahora (now, at the moment, Look!, Listen!): <i>Look! She is playing tennis.</i>',
     items: [
-      { id: 'g1q1', q: 'My brother ___ football every Saturday.', options: ['plays', 'is playing', 'play'], answer: 0, explain: '«Every Saturday» indica rutina → present simple. Con he/she/it se añade -s: plays.' },
-      { id: 'g1q2', q: 'Look! The children ___ in the garden.', options: ['play', 'are playing', 'plays'], answer: 1, explain: '«Look!» señala lo que está pasando ahora → present continuous: are + -ing.' },
-      { id: 'g1q3', q: 'I ___ my homework at the moment.', options: ['do', 'am doing', 'does'], answer: 1, explain: '«At the moment» = ahora mismo → present continuous: am doing.' },
-      { id: 'g1q4', q: 'Sarah usually ___ the bus to school.', options: ['takes', 'is taking', 'take'], answer: 0, explain: '«Usually» expresa una rutina → present simple: she takes.' },
-      { id: 'g1q5', q: 'What time ___ you get up on school days?', options: ['do', 'are', 'does'], answer: 0, explain: 'Pregunta en present simple con «you»: auxiliar do + verbo en infinitivo.' },
-      { id: 'g1q6', q: 'Be quiet! The baby ___.', options: ['sleeps', 'is sleeping', 'sleep'], answer: 1, explain: '«Be quiet!» describe lo que ocurre ahora mismo → is sleeping.' },
-      { id: 'g1q7', q: 'Tom ___ like fish.', options: ['don\'t', 'doesn\'t', 'isn\'t'], answer: 1, explain: 'Negativa en present simple con he/she/it: doesn\'t + verbo en infinitivo.' },
-      { id: 'g1q8', q: 'Listen! Someone ___ at the door.', options: ['knocks', 'is knocking', 'knock'], answer: 1, explain: '«Listen!» indica una acción en curso → is knocking.' }
+      { id: 'g1q1', q: 'My brother ___ football every Saturday.', options: ['plays', 'is playing', 'play'], answer: 0, explain: '"Every Saturday" indica rutina -> present simple. Con he/she/it se añade -s: plays.' },
+      { id: 'g1q2', q: 'Look! The children ___ in the garden.', options: ['play', 'are playing', 'plays'], answer: 1, explain: '"Look!" señala lo que está pasando ahora -> present continuous: are + -ing.' },
+      { id: 'g1q3', q: 'I ___ my homework at the moment.', options: ['do', 'am doing', 'does'], answer: 1, explain: '"At the moment" = ahora mismo -> present continuous: am doing.' },
+      { id: 'g1q4', q: 'Sarah usually ___ the bus to school.', options: ['takes', 'is taking', 'take'], answer: 0, explain: '"Usually" expresa una rutina -> present simple: she takes.' },
+      { id: 'g1q5', q: 'What time ___ you get up on school days?', options: ['do', 'are', 'does'], answer: 0, explain: 'Pregunta en present simple con "you": auxiliar do + verbo en infinitivo.' },
+      { id: 'g1q6', q: 'Be quiet! The baby ___.', options: ['sleeps', 'is sleeping', 'sleep'], answer: 1, explain: '"Be quiet!" describe lo que ocurre ahora mismo -> is sleeping.' },
+      { id: 'g1q7', q: 'Tom ___ like fish.', options: ["don't", "doesn't", "isn't"], answer: 1, explain: "Negativa en present simple con he/she/it: doesn't + verbo en infinitivo." },
+      { id: 'g1q8', q: 'Listen! Someone ___ at the door.', options: ['knocks', 'is knocking', 'knock'], answer: 1, explain: '"Listen!" indica una acción en curso -> is knocking.' }
     ]
   },
   {
-    id: 'g2', title: 'Past simple', emoji: '⏪',
-    rule: 'Para acciones terminadas en el pasado (yesterday, last night, two days ago). Regulares con <b>-ed</b> (<i>played, watched</i>); irregulares tienen forma propia (<i>went, had, bought</i>). En negativas e interrogativas usa <b>did + infinitivo</b>: <i>I didn\'t go. Did you go...?</i> El verbo be es <b>was / were</b>.',
+    id: 'g2', title: 'Past simple', emoji: '📅',
+    rule: 'Para acciones terminadas en el pasado (yesterday, last night, two days ago). Regulares con <b>-ed</b> (<i>played, watched</i>); irregulares tienen forma propia (<i>went, had, bought</i>). En negativas e interrogativas usa <b>did + infinitivo</b>. El verbo be es <b>was / were</b>.',
     items: [
-      { id: 'g2q1', q: 'I ___ to the cinema last night.', options: ['go', 'went', 'gone'], answer: 1, explain: '«Last night» pide pasado simple; go es irregular → went.' },
-      { id: 'g2q2', q: 'We ___ at home yesterday evening.', options: ['was', 'were', 'are'], answer: 1, explain: 'Pasado de be con «we»: were.' },
+      { id: 'g2q1', q: 'I ___ to the cinema last night.', options: ['go', 'went', 'gone'], answer: 1, explain: '"Last night" pide pasado simple; go es irregular -> went.' },
+      { id: 'g2q2', q: 'We ___ at home yesterday evening.', options: ['was', 'were', 'are'], answer: 1, explain: 'Pasado de be con "we": were.' },
       { id: 'g2q3', q: '___ you see Maria yesterday?', options: ['Did', 'Do', 'Were'], answer: 0, explain: 'Pregunta en pasado simple: did + verbo en infinitivo (Did you see...?).' },
-      { id: 'g2q4', q: 'She didn\'t ___ breakfast this morning.', options: ['had', 'have', 'has'], answer: 1, explain: 'Después de didn\'t el verbo va en infinitivo: didn\'t have.' },
-      { id: 'g2q5', q: 'My sister ___ a new phone last month.', options: ['buy', 'bought', 'buys'], answer: 1, explain: '«Last month» → pasado simple; buy es irregular → bought.' },
+      { id: 'g2q4', q: "She didn't ___ breakfast this morning.", options: ['had', 'have', 'has'], answer: 1, explain: "Después de didn't el verbo va en infinitivo: didn't have." },
+      { id: 'g2q5', q: 'My sister ___ a new phone last month.', options: ['buy', 'bought', 'buys'], answer: 1, explain: '"Last month" -> pasado simple; buy es irregular -> bought.' },
       { id: 'g2q6', q: 'Where ___ you go on holiday last summer?', options: ['did', 'was', 'do'], answer: 0, explain: 'Pregunta con wh- en pasado simple: Where did you go...?' },
-      { id: 'g2q7', q: 'The film ___ at eight o\'clock last night.', options: ['start', 'started', 'starting'], answer: 1, explain: 'Acción terminada en el pasado («last night») → started.' },
-      { id: 'g2q8', q: 'They ___ a great time at the party.', options: ['have', 'had', 'has'], answer: 1, explain: 'La fiesta ya pasó → pasado simple: had (have a great time).' }
+      { id: 'g2q7', q: "The film ___ at eight o'clock last night.", options: ['start', 'started', 'starting'], answer: 1, explain: 'Acción terminada en el pasado -> started.' },
+      { id: 'g2q8', q: 'They ___ a great time at the party.', options: ['have', 'had', 'has'], answer: 1, explain: 'La fiesta ya pasó -> pasado simple: had.' }
     ]
   },
   {
-    id: 'g3', title: 'Futuro: will y be going to', emoji: '🔮',
-    rule: '<b>Will</b> para decisiones espontáneas, ofrecimientos y predicciones con <i>I think / I\'m sure</i>. <b>Be going to</b> para planes e intenciones ya decididos y predicciones con pruebas visibles (<i>Look at those clouds!</i>). También usamos el present continuous para citas concertadas: <i>We\'re meeting at six.</i>',
+    id: 'g3', title: 'Futuro: will y be going to', emoji: '🚀',
+    rule: '<b>Will</b> para decisiones espontáneas, ofrecimientos y predicciones con <i>I think / I\'m sure</i>. <b>Be going to</b> para planes e intenciones ya decididos y predicciones con evidencia visible. También el present continuous para citas concertadas.',
     items: [
-      { id: 'g3q1', q: 'Look at those clouds! It ___ rain.', options: ['is going to', 'will', 'goes to'], answer: 0, explain: 'Hay una prueba visible (las nubes) → be going to.' },
-      { id: 'g3q2', q: 'I think our team ___ win the match.', options: ['is going to', 'will', 'wins'], answer: 1, explain: 'Con «I think» lo más natural es will para hacer una predicción.' },
-      { id: 'g3q3', q: 'We ___ my grandparents next weekend. We\'ve already bought the tickets.', options: ['are visiting', 'visit', 'visited'], answer: 0, explain: 'Es un plan ya decidido (las entradas están compradas) → present continuous con valor de futuro.' },
-      { id: 'g3q4', q: 'Don\'t worry, I ___ help you with your homework.', options: ['am going to', 'will', 'am helping'], answer: 1, explain: 'Ofrecimiento que se hace en el momento de hablar → will.' },
-      { id: 'g3q5', q: 'She ___ study medicine at university next year.', options: ['is going to', 'goes', 'went'], answer: 0, explain: 'Intención o plan para el futuro → is going to.' },
-      { id: 'g3q6', q: '___ you open the window, please?', options: ['Will', 'Are', 'Did'], answer: 0, explain: 'Petición educada: Will you...?, con will + infinitivo.' },
-      { id: 'g3q7', q: 'I\'m sure you ___ like this book — it\'s really funny.', options: ['will', 'are going', 'do'], answer: 0, explain: '«I\'m sure» expresa una predicción segura → will.' },
-      { id: 'g3q8', q: 'They ___ to the beach tomorrow. They\'ve already bought the bus tickets.', options: ['are going', 'will going', 'go'], answer: 0, explain: 'Plan ya organizado → present continuous «are going to the beach». «Will» nunca va seguido de -ing.' }
+      { id: 'g3q1', q: 'Look at those clouds! It ___ rain.', options: ['is going to', 'will', 'goes to'], answer: 0, explain: 'Hay una prueba visible (las nubes) -> be going to.' },
+      { id: 'g3q2', q: 'I think our team ___ win the match.', options: ['is going to', 'will', 'wins'], answer: 1, explain: 'Con "I think" usamos will para una predicción.' },
+      { id: 'g3q3', q: "We ___ my grandparents next weekend. We've already bought the tickets.", options: ['are visiting', 'visit', 'visited'], answer: 0, explain: 'Plan ya decidido -> present continuous con valor de futuro.' },
+      { id: 'g3q4', q: "Don't worry, I ___ help you with your homework.", options: ['am going to', 'will', 'am helping'], answer: 1, explain: 'Ofrecimiento espontáneo -> will.' },
+      { id: 'g3q5', q: 'She ___ study medicine at university next year.', options: ['is going to', 'goes', 'went'], answer: 0, explain: 'Intención/plan -> is going to.' },
+      { id: 'g3q6', q: '___ you open the window, please?', options: ['Will', 'Are', 'Did'], answer: 0, explain: 'Petición educada: Will you...?' },
+      { id: 'g3q7', q: "I'm sure you ___ like this book – it's really funny.", options: ['will', 'are going', 'do'], answer: 0, explain: '"I\'m sure" expresa predicción -> will.' },
+      { id: 'g3q8', q: "They ___ to the beach tomorrow. They've already bought the bus tickets.", options: ['are going', 'will going', 'go'], answer: 0, explain: 'Plan ya organizado -> are going.' }
     ]
   },
   {
     id: 'g4', title: 'Comparativos y superlativos', emoji: '⚖️',
-    rule: 'Comparativo: adjetivo + <b>-er</b> (<i>faster</i>) o <b>more</b> + adjetivo (<i>more expensive</i>) + <b>than</b>. Superlativo: <b>the</b> + adjetivo + <b>-est</b> (<i>the fastest</i>) o <b>the most</b> + adjetivo. Irregulares: <i>good → better → the best</i>; <i>bad → worse → the worst</i>.',
+    rule: 'Comparativo: adjetivo + <b>-er</b> o <b>more</b> + adjetivo + <b>than</b>. Superlativo: <b>the</b> + adjetivo + <b>-est</b> / <b>the most</b> + adjetivo. Irregulares: <i>good->better->the best</i>; <i>bad->worse->the worst</i>.',
     items: [
-      { id: 'g4q1', q: 'My bag is ___ than yours.', options: ['heavy', 'heavier', 'heaviest'], answer: 1, explain: 'Comparativo con «than»: heavy → heavier (la y pasa a i + er).' },
-      { id: 'g4q2', q: 'It\'s ___ restaurant in our town.', options: ['the best', 'better', 'good'], answer: 0, explain: 'Superlativo irregular de good: the best.' },
-      { id: 'g4q3', q: 'A train is ___ than a bus.', options: ['fast', 'faster', 'fastest'], answer: 1, explain: 'Comparativo de un adjetivo corto: faster than.' },
-      { id: 'g4q4', q: 'Today is ___ than yesterday.', options: ['hot', 'hotter', 'hottest'], answer: 1, explain: '«Hot» duplica la consonante final: hot → hotter.' },
-      { id: 'g4q5', q: 'My new laptop is ___ than my old one.', options: ['good', 'better', 'best'], answer: 1, explain: 'Comparativo irregular: good → better (than).' },
-      { id: 'g4q6', q: 'Which city is ___, Rome or Paris?', options: ['big', 'bigger', 'the biggest'], answer: 1, explain: 'Comparamos dos ciudades → comparativo: bigger.' },
-      { id: 'g4q7', q: 'This is ___ book in the library.', options: ['the oldest', 'older', 'old'], answer: 0, explain: 'Superlativo con «in» (de toda la biblioteca): the oldest.' },
+      { id: 'g4q1', q: 'My bag is ___ than yours.', options: ['heavy', 'heavier', 'heaviest'], answer: 1, explain: 'Comparativo: heavy -> heavier.' },
+      { id: 'g4q2', q: "It's ___ restaurant in our town.", options: ['the best', 'better', 'good'], answer: 0, explain: 'Superlativo irregular de good: the best.' },
+      { id: 'g4q3', q: 'A train is ___ than a bus.', options: ['fast', 'faster', 'fastest'], answer: 1, explain: 'Comparativo de adjetivo corto: faster than.' },
+      { id: 'g4q4', q: 'Today is ___ than yesterday.', options: ['hot', 'hotter', 'hottest'], answer: 1, explain: 'Hot duplica consonante: hotter.' },
+      { id: 'g4q5', q: 'My new laptop is ___ than my old one.', options: ['good', 'better', 'best'], answer: 1, explain: 'Comparativo irregular: better.' },
+      { id: 'g4q6', q: 'Which city is ___, Rome or Paris?', options: ['big', 'bigger', 'the biggest'], answer: 1, explain: 'Comparación entre dos: bigger.' },
+      { id: 'g4q7', q: 'This is ___ book in the library.', options: ['the oldest', 'older', 'old'], answer: 0, explain: 'Superlativo: the oldest.' },
       { id: 'g4q8', q: 'My sister is two years ___ than me.', options: ['older', 'the oldest', 'old'], answer: 0, explain: 'Comparativo + than: older than me.' }
     ]
   },
   {
     id: 'g5', title: 'Modales: can, must, have to, should', emoji: '🔐',
-    rule: '<b>Can</b> = habilidad o permiso (<i>I can swim</i>). <b>Must / have to</b> = obligación fuerte (<i>You must stop</i>; <i>I have to wear a uniform</i>). <b>Mustn\'t</b> = prohibición (<i>You mustn\'t take photos</i>). <b>Don\'t have to</b> = no es necesario (<i>You don\'t have to come</i>). <b>Should</b> = consejo (<i>You should rest</i>).',
+    rule: '<b>Can</b> = habilidad/permiso. <b>Must/have to</b> = obligación. <b>Mustn\'t</b> = prohibición. <b>Don\'t have to</b> = no es necesario. <b>Should</b> = consejo.',
     items: [
-      { id: 'g5q1', q: 'You ___ wear a helmet when you ride a bike. It\'s the law.', options: ['must', 'mustn\'t', 'can'], answer: 0, explain: 'Obligación (es la ley) → must.' },
-      { id: 'g5q2', q: 'You ___ take photos in the museum. It\'s not allowed.', options: ['must', 'mustn\'t', 'don\'t have to'], answer: 1, explain: 'Prohibición («It\'s not allowed») → mustn\'t.' },
-      { id: 'g5q3', q: 'I ___ swim when I was five years old.', options: ['can', 'could', 'must'], answer: 1, explain: 'Habilidad en el pasado → could.' },
-      { id: 'g5q4', q: '___ you pass me the salt, please?', options: ['Can', 'Must', 'Should'], answer: 0, explain: 'Petición educada → Can you...?' },
-      { id: 'g5q5', q: 'You look tired. You ___ go to bed earlier.', options: ['should', 'mustn\'t', 'can\'t'], answer: 0, explain: 'Consejo → should.' },
-      { id: 'g5q6', q: 'We ___ wear a uniform at our school — it\'s a rule.', options: ['have to', 'don\'t have to', 'couldn\'t'], answer: 0, explain: 'Obligación por una norma → have to.' },
-      { id: 'g5q7', q: 'It\'s a holiday tomorrow, so I ___ get up early.', options: ['mustn\'t', 'don\'t have to', 'can\'t'], answer: 1, explain: '«Don\'t have to» = no hace falta, no es necesario. «Mustn\'t» significaría que está prohibido.' },
-      { id: 'g5q8', q: 'You ___ talk loudly in the library.', options: ['mustn\'t', 'don\'t have to', 'can'], answer: 0, explain: 'Está prohibido hablar alto en la biblioteca → mustn\'t.' }
+      { id: 'g5q1', q: "You ___ wear a helmet when you ride a bike. It's the law.", options: ['must', "mustn't", 'can'], answer: 0, explain: 'Obligación -> must.' },
+      { id: 'g5q2', q: "You ___ take photos in the museum. It's not allowed.", options: ['must', "mustn't", "don't have to"], answer: 1, explain: "Prohibición -> mustn't." },
+      { id: 'g5q3', q: 'I ___ swim when I was five years old.', options: ['can', 'could', 'must'], answer: 1, explain: 'Habilidad en el pasado -> could.' },
+      { id: 'g5q4', q: '___ you pass me the salt, please?', options: ['Can', 'Must', 'Should'], answer: 0, explain: 'Petición educada -> Can you...?' },
+      { id: 'g5q5', q: 'You look tired. You ___ go to bed earlier.', options: ['should', "mustn't", "can't"], answer: 0, explain: 'Consejo -> should.' },
+      { id: 'g5q6', q: "We ___ wear a uniform at our school – it's a rule.", options: ['have to', "don't have to", "couldn't"], answer: 0, explain: 'Obligación por norma -> have to.' },
+      { id: 'g5q7', q: "It's a holiday tomorrow, so I ___ get up early.", options: ["mustn't", "don't have to", "can't"], answer: 1, explain: "No es necesario -> don't have to." },
+      { id: 'g5q8', q: "You ___ talk loudly in the library.", options: ["mustn't", "don't have to", 'can'], answer: 0, explain: "Prohibido -> mustn't." }
     ]
   },
   {
     id: 'g6', title: 'Preposiciones de tiempo y lugar', emoji: '📍',
-    rule: '<b>In</b> con meses, años, estaciones y ciudades o países (<i>in July, in Madrid</i>). <b>On</b> con días y fechas (<i>on Monday, on 3rd May</i>). <b>At</b> con horas y expresiones como <i>at home, at school, at night</i> (<i>at seven o\'clock</i>). Transporte: <b>by</b> bike/bus/car; a pie: <b>on</b> foot.',
+    rule: '<b>In</b> meses/años/estaciones/ciudades. <b>On</b> días y fechas. <b>At</b> horas y expresiones (at home, at night). Transporte: <b>by</b> bus/car; a pie: <b>on foot</b>.',
     items: [
-      { id: 'g6q1', q: 'My birthday is ___ July.', options: ['in', 'on', 'at'], answer: 0, explain: 'Con meses usamos in: in July.' },
-      { id: 'g6q2', q: 'The meeting is ___ Monday morning.', options: ['in', 'on', 'at'], answer: 1, explain: 'Con días de la semana (y partes del día concretas como Monday morning) usamos on.' },
-      { id: 'g6q3', q: 'We have dinner ___ seven o\'clock.', options: ['in', 'on', 'at'], answer: 2, explain: 'Con horas usamos at: at seven o\'clock.' },
-      { id: 'g6q4', q: 'I usually go to school ___ bike.', options: ['by', 'on', 'in'], answer: 0, explain: 'Medio de transporte: by bike, by bus, by car. A pie = on foot.' },
-      { id: 'g6q5', q: 'She lives ___ Madrid.', options: ['in', 'at', 'on'], answer: 0, explain: 'Con ciudades y países usamos in: in Madrid.' },
-      { id: 'g6q6', q: 'I\'m going ___ the cinema tonight.', options: ['to', 'at', 'in'], answer: 0, explain: 'Movimiento con dirección → to: go to the cinema.' },
-      { id: 'g6q7', q: 'The book is ___ the table.', options: ['on', 'in', 'at'], answer: 0, explain: 'Sobre una superficie → on: on the table.' },
-      { id: 'g6q8', q: 'We stayed at home ___ Sunday.', options: ['in', 'on', 'at'], answer: 1, explain: 'Con días de la semana usamos on: on Sunday.' }
+      { id: 'g6q1', q: 'My birthday is ___ July.', options: ['in', 'on', 'at'], answer: 0, explain: 'Con meses: in July.' },
+      { id: 'g6q2', q: 'The meeting is ___ Monday morning.', options: ['in', 'on', 'at'], answer: 1, explain: 'Con días: on Monday.' },
+      { id: 'g6q3', q: "We have dinner ___ seven o'clock.", options: ['in', 'on', 'at'], answer: 2, explain: 'Con horas: at seven o\'clock.' },
+      { id: 'g6q4', q: 'I usually go to school ___ bike.', options: ['by', 'on', 'in'], answer: 0, explain: 'Medio de transporte: by bike.' },
+      { id: 'g6q5', q: 'She lives ___ Madrid.', options: ['in', 'at', 'on'], answer: 0, explain: 'Con ciudades: in Madrid.' },
+      { id: 'g6q6', q: "I'm going ___ the cinema tonight.", options: ['to', 'at', 'in'], answer: 0, explain: 'Dirección/movimiento: go to.' },
+      { id: 'g6q7', q: 'The book is ___ the table.', options: ['on', 'in', 'at'], answer: 0, explain: 'Sobre una superficie: on.' },
+      { id: 'g6q8', q: 'We stayed at home ___ Sunday.', options: ['in', 'on', 'at'], answer: 1, explain: 'Con días: on Sunday.' }
     ]
   },
   {
     id: 'g7', title: 'Palabras interrogativas', emoji: '❓',
-    rule: '<b>Who</b> = persona; <b>Where</b> = lugar; <b>When</b> = tiempo; <b>What time</b> = hora; <b>Why</b> = motivo (se responde con <i>because</i>); <b>How much</b> = precio con cosas incontables; <b>How many</b> = cantidad con contables.',
+    rule: '<b>Who</b> persona; <b>Where</b> lugar; <b>When</b> tiempo; <b>What time</b> hora; <b>Why</b> motivo; <b>How much</b> precio/incontable; <b>How many</b> cantidad contable.',
     items: [
-      { id: 'g7q1', q: '___ is your favourite singer?', options: ['Who', 'Where', 'When'], answer: 0, explain: 'Preguntamos por una persona → Who.' },
-      { id: 'g7q2', q: '___ do you usually get up? — At half past seven.', options: ['Who', 'What time', 'Where'], answer: 1, explain: 'La respuesta es una hora → What time.' },
-      { id: 'g7q3', q: '___ are you going on holiday? — To Italy.', options: ['Where', 'When', 'Why'], answer: 0, explain: 'La respuesta indica un lugar → Where.' },
-      { id: 'g7q4', q: '___ are you crying? — Because I lost my phone.', options: ['When', 'Why', 'How'], answer: 1, explain: '«Because» responde a la causa → Why.' },
-      { id: 'g7q5', q: '___ much is this jacket? — Twenty pounds.', options: ['How', 'What', 'Who'], answer: 0, explain: 'Para preguntar el precio: How much is...?' },
-      { id: 'g7q6', q: '___ is your birthday? — It\'s on 12th June.', options: ['When', 'Where', 'Who'], answer: 0, explain: 'La respuesta es una fecha → When.' }
+      { id: 'g7q1', q: '___ is your favourite singer?', options: ['Who', 'Where', 'When'], answer: 0, explain: 'Persona -> Who.' },
+      { id: 'g7q2', q: '___ do you usually get up? – At half past seven.', options: ['Who', 'What time', 'Where'], answer: 1, explain: 'Hora -> What time.' },
+      { id: 'g7q3', q: '___ are you going on holiday? – To Italy.', options: ['Where', 'When', 'Why'], answer: 0, explain: 'Lugar -> Where.' },
+      { id: 'g7q4', q: '___ are you crying? – Because I lost my phone.', options: ['When', 'Why', 'How'], answer: 1, explain: 'Motivo -> Why.' },
+      { id: 'g7q5', q: '___ much is this jacket? – Twenty pounds.', options: ['How', 'What', 'Who'], answer: 0, explain: 'Precio -> How much.' },
+      { id: 'g7q6', q: "___ is your birthday? – It's on 12th June.", options: ['When', 'Where', 'Who'], answer: 0, explain: 'Fecha -> When.' }
+    ]
+  },
+  {
+    id: 'g8', title: 'Present perfect', emoji: '✅',
+    rule: '<b>Present perfect:</b> have/has + participio pasado. Experiencias (<i>ever/never</i>), acciones recientes (<i>just</i>) y resultados presentes (<i>already/yet</i>). <b>For</b> (periodo) y <b>since</b> (inicio).',
+    items: [
+      { id: 'g8q1', q: 'I have ___ finished my homework.', options: ['just', 'yet', 'ever'], answer: 0, explain: '"Just" = hace muy poco.' },
+      { id: 'g8q2', q: 'Have you ___ been to London?', options: ['ever', 'never', 'yet'], answer: 0, explain: 'Experiencia en preguntas: ever.' },
+      { id: 'g8q3', q: "She hasn't called me ___.", options: ['already', 'yet', 'just'], answer: 1, explain: '"Yet" en negativas al final.' },
+      { id: 'g8q4', q: 'We have lived here ___ 2019.', options: ['for', 'since', 'ago'], answer: 1, explain: 'Since + punto de inicio.' },
+      { id: 'g8q5', q: 'They have known each other ___ ten years.', options: ['since', 'for', 'from'], answer: 1, explain: 'For + periodo de tiempo.' },
+      { id: 'g8q6', q: 'I have ___ seen that film. It was great!', options: ['already', 'yet', 'ever'], answer: 0, explain: 'Already en afirmativas.' },
+      { id: 'g8q7', q: "He has ___ eaten sushi. He doesn't like it.", options: ['never', 'ever', 'just'], answer: 0, explain: 'Never = nunca en la vida.' },
+      { id: 'g8q8', q: 'Has the train arrived ___?', options: ['yet', 'already', 'just'], answer: 0, explain: 'En preguntas se usa normalmente yet.' }
+    ]
+  },
+  {
+    id: 'g9', title: 'Past continuous', emoji: '⏳',
+    rule: '<b>Past continuous:</b> was/were + -ing para una acción en progreso en el pasado. Contraste con past simple: acción larga interrumpida por una corta. <b>While</b> + past continuous, <b>when</b> + past simple.',
+    items: [
+      { id: 'g9q1', q: 'I ___ TV when the phone rang.', options: ['watched', 'was watching', 'am watching'], answer: 1, explain: 'Acción en progreso interrumpida: was watching.' },
+      { id: 'g9q2', q: 'They ___ football at 5 pm yesterday.', options: ['played', 'were playing', 'are playing'], answer: 1, explain: 'En progreso a una hora concreta del pasado: were playing.' },
+      { id: 'g9q3', q: 'While she ___ dinner, her brother arrived.', options: ['cooked', 'was cooking', 'cooks'], answer: 1, explain: 'While + past continuous: was cooking.' },
+      { id: 'g9q4', q: "What ___ you doing at 10 o'clock last night?", options: ['was', 'were', 'did'], answer: 1, explain: 'Pregunta: Were you doing...?' },
+      { id: 'g9q5', q: 'It ___ when we left the house.', options: ['rained', 'was raining', 'is raining'], answer: 1, explain: 'Contexto en progreso en el pasado: was raining.' },
+      { id: 'g9q6', q: 'He fell asleep while he ___ a book.', options: ['read', 'was reading', 'is reading'], answer: 1, explain: 'Acción larga con while: was reading.' },
+      { id: 'g9q7', q: 'We ___ not listening to the teacher.', options: ['was', 'were', 'did'], answer: 1, explain: 'Negativo con we: were not listening.' },
+      { id: 'g9q8', q: 'I saw an accident while I ___ to school.', options: ['walked', 'was walking', 'am walking'], answer: 1, explain: 'Acción en progreso interrumpida por saw.' }
+    ]
+  },
+  {
+    id: 'g10', title: 'Countable/uncountable & quantifiers', emoji: '🥛',
+    rule: 'Contables: apple/apples. Incontables: water, money, rice. <b>many/a few</b> con contables; <b>much/a little</b> con incontables; <b>some/any/a lot of</b> con ambos.',
+    items: [
+      { id: 'g10q1', q: 'How ___ milk do we need?', options: ['many', 'much', 'a few'], answer: 1, explain: 'Milk es incontable -> much.' },
+      { id: 'g10q2', q: 'There are ___ apples in the bowl.', options: ['a few', 'a little', 'much'], answer: 0, explain: 'Apples contable -> a few.' },
+      { id: 'g10q3', q: "We don't have ___ bread.", options: ['some', 'any', 'many'], answer: 1, explain: 'Negativa -> any.' },
+      { id: 'g10q4', q: 'I need ___ sugar for the cake.', options: ['a little', 'a few', 'many'], answer: 0, explain: 'Sugar incontable -> a little.' },
+      { id: 'g10q5', q: 'She has got ___ friends in this city.', options: ['a lot of', 'much', 'a little'], answer: 0, explain: 'A lot of vale para ambos; friends es contable.' },
+      { id: 'g10q6', q: 'Are there ___ chairs in the room?', options: ['any', 'much', 'a little'], answer: 0, explain: 'Pregunta -> any.' },
+      { id: 'g10q7', q: "There isn't ___ time left.", options: ['many', 'much', 'a few'], answer: 1, explain: 'Time incontable -> much.' },
+      { id: 'g10q8', q: 'Can I have ___ water, please?', options: ['some', 'many', 'a few'], answer: 0, explain: 'Petición -> some.' }
+    ]
+  },
+  {
+    id: 'g11', title: 'Zero and First conditional', emoji: '🔀',
+    rule: '<b>Zero conditional</b> (If + present, present): verdades generales. <b>First conditional</b> (If + present, will + infinitivo): posibilidades reales en el futuro.',
+    items: [
+      { id: 'g11q1', q: 'If you heat water to 100°C, it ___.', options: ['boils', 'will boil', 'boiled'], answer: 0, explain: 'Hecho general -> zero conditional.' },
+      { id: 'g11q2', q: 'If it rains tomorrow, we ___ at home.', options: ['stay', 'will stay', 'stayed'], answer: 1, explain: 'Futuro posible -> first conditional.' },
+      { id: 'g11q3', q: 'If you ___ hard, you will pass the exam.', options: ['study', 'will study', 'studied'], answer: 0, explain: 'En la condición usamos present simple.' },
+      { id: 'g11q4', q: 'If I wake up late, I ___ the bus.', options: ['miss', 'will miss', 'missed'], answer: 1, explain: 'Resultado futuro -> will miss.' },
+      { id: 'g11q5', q: 'If you mix red and blue, you ___ purple.', options: ['get', 'will get', 'got'], answer: 0, explain: 'Siempre verdadero -> zero conditional.' },
+      { id: 'g11q6', q: 'She will be angry if you ___ her secret.', options: ['tell', 'will tell', 'told'], answer: 0, explain: 'Después de if: present simple.' },
+      { id: 'g11q7', q: "If we don't hurry, we ___ the train.", options: ['miss', 'will miss', 'are missing'], answer: 1, explain: 'Consecuencia real futura -> will miss.' },
+      { id: 'g11q8', q: 'If babies are hungry, they ___.', options: ['cry', 'will cry', 'cried'], answer: 0, explain: 'Verdad general -> zero conditional.' }
+    ]
+  },
+  {
+    id: 'g12', title: 'Gerunds vs infinitives (-ing / to)', emoji: '🎯',
+    rule: 'Verbos + <b>-ing</b>: enjoy, love, hate, finish, avoid. Verbos + <b>to + infinitivo</b>: want, decide, need, hope, learn, would like. Tras preposición se usa -ing.',
+    items: [
+      { id: 'g12q1', q: 'I enjoy ___ in the sea.', options: ['swim', 'swimming', 'to swim'], answer: 1, explain: 'Enjoy + -ing.' },
+      { id: 'g12q2', q: 'She decided ___ a new car.', options: ['buy', 'buying', 'to buy'], answer: 2, explain: 'Decide + to + infinitivo.' },
+      { id: 'g12q3', q: 'They want ___ to the cinema tonight.', options: ['go', 'going', 'to go'], answer: 2, explain: 'Want + to + infinitivo.' },
+      { id: 'g12q4', q: 'Do you like ___ photos?', options: ['take', 'taking', 'to taking'], answer: 1, explain: 'Like + -ing para gustos generales.' },
+      { id: 'g12q5', q: 'I need ___ my homework now.', options: ['finish', 'finishing', 'to finish'], answer: 2, explain: 'Need + to + infinitivo.' },
+      { id: 'g12q6', q: 'He hates ___ up early.', options: ['get', 'getting', 'to getting'], answer: 1, explain: 'Hate + -ing.' },
+      { id: 'g12q7', q: 'Would you like ___ a coffee?', options: ['have', 'having', 'to have'], answer: 2, explain: 'Would like + to + infinitivo.' },
+      { id: 'g12q8', q: 'We finished ___ dinner at 9 pm.', options: ['eat', 'eating', 'to eat'], answer: 1, explain: 'Finish + -ing.' }
+    ]
+  },
+  {
+    id: 'g13', title: 'Pronouns & possessives', emoji: '👤',
+    rule: 'Pronombres objeto: <b>me, you, him, her, it, us, them</b>. Posesivos: <b>mine, yours, his, hers, ours, theirs</b>. Genitivo sajón <b>\'s</b> para posesión (<i>Anna\'s phone</i>).',
+    items: [
+      { id: 'g13q1', q: 'This is my book. That one is ___.', options: ['your', 'yours', 'you'], answer: 1, explain: 'Posesivo que sustituye al nombre: yours.' },
+      { id: 'g13q2', q: "I called Sarah but ___ didn't answer.", options: ['her', 'she', 'hers'], answer: 1, explain: 'Sujeto -> she.' },
+      { id: 'g13q3', q: "Can you help ___? I don't understand this.", options: ['I', 'me', 'mine'], answer: 1, explain: 'Objeto del verbo -> me.' },
+      { id: 'g13q4', q: 'That phone is ___.', options: ['Anna', "Anna's", 'Annas'], answer: 1, explain: "Posesión: Anna's." },
+      { id: 'g13q5', q: 'We saw Tom and invited ___ to the party.', options: ['he', 'him', 'his'], answer: 1, explain: 'Objeto -> him.' },
+      { id: 'g13q6', q: 'Is this bag ___?', options: ['her', 'hers', 'she'], answer: 1, explain: 'Pronombre posesivo: hers.' },
+      { id: 'g13q7', q: 'My parents love ___.', options: ['we', 'us', 'our'], answer: 1, explain: 'Objeto -> us.' },
+      { id: 'g13q8', q: 'These are the ___ keys.', options: ["children's", 'childrens', "childrens'"], answer: 0, explain: "Plural irregular + 's: children's." }
+    ]
+  },
+  {
+    id: 'g14', title: 'Adverbs: frequency, manner & degree', emoji: '📶',
+    rule: 'Frecuencia (<b>always, usually, often, sometimes, never</b>) antes del verbo principal o después de be. Modo: adjetivo + <b>-ly</b> (<i>carefully</i>), excepción <i>good -> well</i>. Grado: <b>too</b> (demasiado), <b>enough</b> (suficiente, después del adjetivo).',
+    items: [
+      { id: 'g14q1', q: 'She ___ goes to bed before 11.', options: ['always', 'is always', 'always is'], answer: 0, explain: 'Frecuencia antes del verbo principal: always goes.' },
+      { id: 'g14q2', q: 'He drives very ___.', options: ['careful', 'carefully', 'carefuly'], answer: 1, explain: 'Adverbio de modo: carefully.' },
+      { id: 'g14q3', q: 'They are ___ late for class.', options: ['never', 'ever', 'sometimes never'], answer: 0, explain: 'Con be, el adverbio va después: are never late.' },
+      { id: 'g14q4', q: 'This coffee is ___ hot to drink.', options: ['too', 'enough', 'very much'], answer: 0, explain: 'Too = demasiado.' },
+      { id: 'g14q5', q: 'She speaks English very ___.', options: ['good', 'well', 'goodly'], answer: 1, explain: 'Good -> well.' },
+      { id: 'g14q6', q: 'I ___ eat breakfast at home.', options: ['usually', 'am usually', 'usually am'], answer: 0, explain: 'Antes del verbo principal: usually eat.' },
+      { id: 'g14q7', q: "He isn't old ___ to drive a car.", options: ['too', 'enough', 'very'], answer: 1, explain: 'Enough va después del adjetivo.' },
+      { id: 'g14q8', q: 'Please listen ___.', options: ['careful', 'carefully', 'more careful'], answer: 1, explain: 'Adverbio de modo: carefully.' }
+    ]
+  },
+  {
+    id: 'g15', title: 'Basic passive (present & past)', emoji: '🔄',
+    rule: 'Pasiva = <b>be + participio pasado</b>. Presente: <i>is/are made</i>. Pasado: <i>was/were written</i>. Se usa cuando importa más el objeto/resultado que quien hace la acción.',
+    items: [
+      { id: 'g15q1', q: 'This car ___ in Japan.', options: ['makes', 'is made', 'made'], answer: 1, explain: 'Presente pasivo: is made.' },
+      { id: 'g15q2', q: 'The book ___ by J.K. Rowling.', options: ['wrote', 'was written', 'was wrote'], answer: 1, explain: 'Pasado pasivo: was written.' },
+      { id: 'g15q3', q: 'English ___ in many countries.', options: ['speaks', 'is spoken', 'is spoke'], answer: 1, explain: 'Presente pasivo: is spoken.' },
+      { id: 'g15q4', q: 'The pyramids ___ thousands of years ago.', options: ['built', 'were built', 'were build'], answer: 1, explain: 'Pasado pasivo plural: were built.' },
+      { id: 'g15q5', q: 'These shoes ___ of leather.', options: ['are made', 'make', 'are making'], answer: 0, explain: 'Material/proceso: are made of.' },
+      { id: 'g15q6', q: 'The email ___ yesterday.', options: ['sent', 'was sent', 'is sent'], answer: 1, explain: 'Pasado -> was sent.' },
+      { id: 'g15q7', q: 'A lot of coffee ___ in Brazil.', options: ['grows', 'is grown', 'is grow'], answer: 1, explain: 'Presente pasivo: is grown.' },
+      { id: 'g15q8', q: 'The window ___ last night.', options: ['broke', 'was broken', 'was broke'], answer: 1, explain: 'Pasado pasivo: was broken.' }
+    ]
+  },
+  {
+    id: 'g16', title: 'Articles, connectors & relative pronouns', emoji: '🔗',
+    rule: 'Artículos: <b>a/an</b> primera mención; <b>the</b> específico/conocido; sin artículo en general (<i>I like music</i>). Conectores: <b>and, but, so, because, although, when</b>. Relativos: <b>who</b> personas, <b>which</b> cosas, <b>that</b> ambos.',
+    items: [
+      { id: 'g16q1', q: 'I bought ___ umbrella yesterday. ___ umbrella is blue.', options: ['a / The', 'the / A', 'an / A'], answer: 0, explain: 'Primera mención a/an; segunda the.' },
+      { id: 'g16q2', q: 'I like ___ music, but ___ music in this café is too loud.', options: ['- / the', 'the / -', 'a / the'], answer: 0, explain: 'General sin artículo; específico con the.' },
+      { id: 'g16q3', q: 'She stayed at home ___ it was raining.', options: ['because', 'so', 'but'], answer: 0, explain: 'Because = causa.' },
+      { id: 'g16q4', q: 'It was cold, ___ we wore our coats.', options: ['because', 'so', 'although'], answer: 1, explain: 'So = resultado.' },
+      { id: 'g16q5', q: '___ it was late, he kept working.', options: ['Although', 'Because', 'So'], answer: 0, explain: 'Although = contraste.' },
+      { id: 'g16q6', q: "That's the woman ___ lives next door.", options: ['who', 'which', 'where'], answer: 0, explain: 'Personas -> who.' },
+      { id: 'g16q7', q: 'This is the book ___ I told you about.', options: ['who', 'which', 'where'], answer: 1, explain: 'Cosas -> which.' },
+      { id: 'g16q8', q: 'I was watching TV ___ my mum called me.', options: ['when', 'because', 'although'], answer: 0, explain: 'When une acciones en el tiempo.' }
+    ]
+  },
+  {
+    id: 'g17', title: 'Vocabulary: Travel & holidays', emoji: '✈️',
+    rule: 'Vocabulario A2 de viajes: <b>airport, ticket, passport, hotel, luggage, sightseeing, map, guide, journey, trip</b>. Colocaciones: <i>book a hotel, catch a flight, go sightseeing, pack a suitcase</i>.',
+    items: [
+      { id: 'g17q1', q: "Don't forget your ___! You need it at the airport.", options: ['passport', 'suitcase', 'ticket'], answer: 0, explain: 'Passport = pasaporte.' },
+      { id: 'g17q2', q: 'We need to ___ a hotel before we travel.', options: ['book', 'catch', 'pack'], answer: 0, explain: 'Book a hotel = reservar hotel.' },
+      { id: 'g17q3', q: "Hurry up or we'll miss the ___.", options: ['luggage', 'flight', 'guide'], answer: 1, explain: 'Miss the flight = perder el vuelo.' },
+      { id: 'g17q4', q: 'I love ___ around the city and visiting famous places.', options: ['going sightseeing', 'packing', 'booking'], answer: 0, explain: 'Go sightseeing = hacer turismo.' },
+      { id: 'g17q5', q: 'How much ___ are you taking? That bag is very big.', options: ['luggage', 'passports', 'maps'], answer: 0, explain: 'Luggage es incontable.' },
+      { id: 'g17q6', q: 'We asked the ___ for information about the museum.', options: ['journey', 'guide', 'suitcase'], answer: 1, explain: 'Guide = guía turístico.' },
+      { id: 'g17q7', q: 'The ___ from Madrid to Paris took two hours by plane.', options: ['journey', 'ticket', 'station'], answer: 0, explain: 'Journey = viaje/trayecto.' },
+      { id: 'g17q8', q: 'I need to ___ my suitcase tonight.', options: ['catch', 'pack', 'visit'], answer: 1, explain: 'Pack a suitcase = hacer la maleta.' }
+    ]
+  },
+  {
+    id: 'g18', title: 'Vocabulary: Health & body', emoji: '🩺',
+    rule: 'Vocabulario A2 de salud: <b>headache, cough, fever, cold, medicine, doctor, appointment, pharmacy, healthy</b>. Expresiones: <i>have a headache, feel sick, take medicine, make an appointment</i>.',
+    items: [
+      { id: 'g18q1', q: 'I have a terrible ___. My head hurts a lot.', options: ['headache', 'toothache', 'cold'], answer: 0, explain: 'Headache = dolor de cabeza.' },
+      { id: 'g18q2', q: 'You should see a ___ if you feel very ill.', options: ['teacher', 'doctor', 'driver'], answer: 1, explain: 'Doctor = médico.' },
+      { id: 'g18q3', q: 'I need to buy some ___ at the pharmacy.', options: ['medicine', 'menu', 'ticket'], answer: 0, explain: 'Medicine = medicamento.' },
+      { id: 'g18q4', q: 'She has a ___ and a sore throat.', options: ['cough', 'map', 'passport'], answer: 0, explain: 'Cough = tos.' },
+      { id: 'g18q5', q: "I have a ___. My temperature is 39°C.", options: ['fever', 'headache', 'rest'], answer: 0, explain: 'Fever = fiebre.' },
+      { id: 'g18q6', q: 'You should make an ___ with the dentist.', options: ['appointment', 'advice', 'exercise'], answer: 0, explain: 'Appointment = cita.' },
+      { id: 'g18q7', q: 'Eating fruit and vegetables is very ___.', options: ['healthy', 'ill', 'tired'], answer: 0, explain: 'Healthy = saludable.' },
+      { id: 'g18q8', q: "I feel ___. I think I'm going to be sick.", options: ['nauseous', 'hungry', 'ready'], answer: 0, explain: 'Feel nauseous/sick = tener náuseas.' }
+    ]
+  },
+  {
+    id: 'g19', title: 'Vocabulary: Food & shopping', emoji: '🛒',
+    rule: 'Vocabulario A2 de comida y compras: <b>supermarket, receipt, customer, price, discount, ingredients, recipe, meal</b>. Útil para Reading/Writing.',
+    items: [
+      { id: 'g19q1', q: "I bought this shirt yesterday, but it's too small. Do you have the ___?", options: ['receipt', 'recipe', 'menu'], answer: 0, explain: 'Receipt = ticket/recibo.' },
+      { id: 'g19q2', q: 'This supermarket sells fresh bread every ___.', options: ['morning', 'price', 'customer'], answer: 0, explain: 'Fresh bread every morning.' },
+      { id: 'g19q3', q: 'How much does it ___?', options: ['cost', 'pay', 'spend'], answer: 0, explain: 'How much does it cost?' },
+      { id: 'g19q4', q: 'We need some ___ to make this cake: flour, eggs and sugar.', options: ['ingredients', 'customers', 'discounts'], answer: 0, explain: 'Ingredients = ingredientes.' },
+      { id: 'g19q5', q: 'There is a 20% ___ on all jackets this week.', options: ['discount', 'receipt', 'price'], answer: 0, explain: 'Discount = descuento.' },
+      { id: 'g19q6', q: 'The ___ paid for the apples and left the shop.', options: ['customer', 'cook', 'waiter'], answer: 0, explain: 'Customer = cliente.' },
+      { id: 'g19q7', q: "This soup tastes delicious! What's the ___?", options: ['recipe', 'receipt', 'ticket'], answer: 0, explain: 'Recipe = receta.' },
+      { id: 'g19q8', q: 'Lunch is my favourite ___ of the day.', options: ['meal', 'dish', 'food'], answer: 0, explain: 'Meal = comida (breakfast/lunch/dinner).' }
+    ]
+  },
+  {
+    id: 'g20', title: 'Vocabulary: Weather, clothes & daily life', emoji: '🌦️',
+    rule: 'Clima: <b>sunny, rainy, cloudy, windy, foggy</b>. Ropa: <b>coat, jumper, trainers, swimsuit</b>. Vida diaria: <b>get up, tidy up, catch the bus, do homework</b>.',
+    items: [
+      { id: 'g20q1', q: "Take an umbrella. It's very ___ today.", options: ['rainy', 'sunny', 'windy'], answer: 0, explain: 'Rainy = lluvioso.' },
+      { id: 'g20q2', q: "It's hot and ___. Let's go to the beach!", options: ['sunny', 'foggy', 'cloudy'], answer: 0, explain: 'Sunny = soleado.' },
+      { id: 'g20q3', q: 'You should wear a warm ___ in winter.', options: ['coat', 'T-shirt', 'shorts'], answer: 0, explain: 'Coat = abrigo.' },
+      { id: 'g20q4', q: 'I put on my ___ before going for a run.', options: ['trainers', 'boots', 'sandals'], answer: 0, explain: 'Trainers = zapatillas deportivas.' },
+      { id: 'g20q5', q: "I usually ___ at 7 o'clock on school days.", options: ['get up', 'get on', 'get off'], answer: 0, explain: 'Get up = levantarse.' },
+      { id: 'g20q6', q: "Can you ___ your room, please? It's very messy.", options: ['tidy up', 'wake up', 'look up'], answer: 0, explain: 'Tidy up = ordenar.' },
+      { id: 'g20q7', q: "It was so ___ that we couldn't see the road.", options: ['foggy', 'sunny', 'hot'], answer: 0, explain: 'Foggy = con niebla.' },
+      { id: 'g20q8', q: 'I need to ___ the bus at 8:15.', options: ['catch', 'ride', 'drive'], answer: 0, explain: 'Catch the bus = tomar el autobús.' }
     ]
   }
 ];

@@ -1449,127 +1449,576 @@ DATA.speaking.parts = [
    DATOS · Grammar Lab B1 — temas 1 a 4 (8 preguntas por tema)
    ========================================================= */
 DATA.grammar.topics.push({
-  id: 'g1', emoji: '✅', title: 'Present perfect',
-  rule: '<b>Present perfect:</b> have/has + participio pasado. Se usa para experiencias de vida (sin decir cuándo), acciones recientes con resultado presente y situaciones que empezaron en el pasado y continúan. <b>for</b> + periodo (for three years), <b>since</b> + momento de inicio (since 2019), <b>yet</b> en negativas y preguntas, <b>ever/never</b> para experiencias.',
+  id: 'g1', emoji: '🧩', title: 'Present perfect',
+  rule: 'Present perfect: have/has + participio pasado. Usos: experiencias (ever/never), acciones recientes (just/already/yet), y situaciones que continúan (for/since). Present Perfect Continuous: have/has been + -ing para duración (How long have you been...?).',
   items: [
-    { id: 'g1_1', q: 'I ___ my keys. I can\'t find them anywhere.', options: ['have lost', 'lost', 'am losing'], answer: 0, explain: 'La acción reciente tiene un resultado presente (no encuentro las llaves) → present perfect: have lost. \"Lost\" (pasado simple) se usaría si dijéramos cuándo ocurrió.' },
-    { id: 'g1_2', q: 'We ___ in this town since 2019.', options: ['live', 'lived', 'have lived'], answer: 2, explain: 'Con \"since\" + momento de inicio y una situación que continúa hasta ahora se usa el present perfect: have lived.' },
-    { id: 'g1_3', q: '___ you ever been to Edinburgh?', options: ['Did', 'Have', 'Were'], answer: 1, explain: 'Para preguntar por una experiencia de vida con \"ever\" se usa present perfect: Have you ever been...?' },
-    { id: 'g1_4', q: 'She has worked here ___ five years.', options: ['since', 'from', 'for'], answer: 2, explain: '\"Five years\" es un periodo de tiempo → for. Con \"since\" diríamos \"since 2021\" o \"since she left school\".' },
-    { id: 'g1_5', q: 'I haven\'t seen Tom ___ last Friday.', options: ['for', 'since', 'ago'], answer: 1, explain: '\"Last Friday\" es el momento en que empezó el periodo → since. \"Ago\" se usa con pasado simple: I saw him three days ago.' },
-    { id: 'g1_6', q: 'They ___ their homework yet.', options: ['didn\'t finish', 'haven\'t finished', 'don\'t finish'], answer: 1, explain: '\"Yet\" en una frase negativa pide present perfect: haven\'t finished.' },
-    { id: 'g1_7', q: 'He ___ just finished his first marathon.', options: ['has', 'have', 'is'], answer: 0, explain: 'Con \"just\" se usa present perfect: has just finished. El sujeto es he, por lo que el auxiliar es has.' },
-    { id: 'g1_8', q: 'It\'s the first time I ___ sushi.', options: ['try', 'tried', 'have tried'], answer: 2, explain: 'La estructura \"It\'s the first time...\" va seguida de present perfect: It\'s the first time I have tried sushi.' }
+    { id: 'g1_1', q: 'I ___ my keys. I can\'t find them anywhere.', options: ['have lost', 'lost', 'lose'], answer: 0, explain: 'Resultado presente de una acción pasada: have lost.' },
+    { id: 'g1_2', q: 'We ___ in this town since 2019.', options: ['live', 'have lived', 'are living'], answer: 1, explain: 'Acción que empezó en el pasado y continúa: have lived + since.' },
+    { id: 'g1_3', q: '___ you ever been to Edinburgh?', options: ['Did', 'Have', 'Were'], answer: 1, explain: 'Experiencia de vida sin decir cuándo: Have you ever been...?' },
+    { id: 'g1_4', q: 'She has worked here ___ five years.', options: ['since', 'for', 'ago'], answer: 1, explain: 'For + periodo de tiempo.' },
+    { id: 'g1_5', q: 'I haven\'t seen Tom ___ last Friday.', options: ['for', 'since', 'from'], answer: 1, explain: 'Since + momento de inicio.' },
+    { id: 'g1_6', q: 'They ___ just finished their homework.', options: ['have', 'has', 'had'], answer: 0, explain: 'Acción reciente con just: have just finished.' },
+    { id: 'g1_7', q: 'I haven\'t called him ___.', options: ['already', 'yet', 'still'], answer: 1, explain: 'Yet en negativas al final: haven\'t... yet.' },
+    { id: 'g1_8', q: 'How long ___ you been learning English?', options: ['do', 'have', 'are'], answer: 1, explain: 'Present Perfect Continuous para duración: have you been learning.' }
   ]
 });
 
 DATA.grammar.topics.push({
-  id: 'g2', emoji: '⏪', title: 'Pasados y used to',
-  rule: '<b>Past simple</b> para acciones terminadas (I watched a film). <b>Past continuous</b> (was/were + -ing) para una acción en desarrollo en el pasado, a menudo interrumpida por otra en past simple (I was watching TV when the phone rang). <b>used to + infinitivo</b> para hábitos o estados del pasado que ya no son ciertos (I used to live here).',
+  id: 'g2', emoji: '⏳', title: 'Pasados y used to',
+  rule: 'Past simple para acciones terminadas. Past continuous (was/were + -ing) para una acción en progreso interrumpida por otra (while/when). Used to + infinitivo para hábitos o estados pasados que ya no ocurren (también en negativa/pregunta: didn\'t use to / Did you use to?).',
   items: [
-    { id: 'g2_1', q: 'While I ___ TV, the phone rang.', options: ['watched', 'was watching', 'have watched'], answer: 1, explain: 'La acción en desarrollo que sirve de fondo a otra acción pasada va en past continuous: was watching.' },
-    { id: 'g2_2', q: 'We ___ to the beach every summer when we were children.', options: ['used to go', 'use to go', 'were going'], answer: 0, explain: 'Hábito repetido en el pasado que ya no ocurre → used to + infinitivo: used to go.' },
-    { id: 'g2_3', q: 'She ___ her bike when she fell and hurt her leg.', options: ['rode', 'was riding', 'has ridden'], answer: 1, explain: 'Iba en bici (acción en desarrollo) cuando se cayó (acción que interrumpe): was riding.' },
-    { id: 'g2_4', q: 'Did you ___ play tennis when you were younger?', options: ['use to', 'used to', 'using to'], answer: 0, explain: 'En preguntas con did el auxiliar ya marca el pasado, así que se dice \"Did you use to...?\" (sin -d).' },
-    { id: 'g2_5', q: 'I didn\'t like coffee when I was a child, but now I ___.', options: ['used to', 'do', 'am used to'], answer: 1, explain: 'Para evitar repetir \"like coffee\" se usa el auxiliar do: now I do (= now I like it). \"Used to\" ya no serviría porque ahora sí te gusta.' },
-    { id: 'g2_6', q: 'They ___ dinner when we arrived.', options: ['had', 'were having', 'have had'], answer: 1, explain: 'La cena estaba en desarrollo cuando llegamos → past continuous: were having.' },
-    { id: 'g2_7', q: 'He ___ live in London before he moved to Spain.', options: ['use to', 'used to', 'was used to'], answer: 1, explain: 'Estado pasado que ya no es cierto → used to live. En afirmativa \"used to\" lleva -d.' },
-    { id: 'g2_8', q: 'It started to rain while we ___ for the bus.', options: ['waited', 'were waiting', 'have waited'], answer: 1, explain: 'Estábamos esperando (acción en desarrollo) cuando empezó a llover → were waiting.' }
+    { id: 'g2_1', q: 'I ___ to the gym yesterday evening.', options: ['go', 'went', 'was going'], answer: 1, explain: 'Acción terminada en el pasado: went.' },
+    { id: 'g2_2', q: 'While I ___ TV, the phone rang.', options: ['watched', 'was watching', 'am watching'], answer: 1, explain: 'Acción en progreso interrumpida: was watching.' },
+    { id: 'g2_3', q: 'We ___ to the beach every summer when we were children.', options: ['used to go', 'use to go', 'were going'], answer: 0, explain: 'Hábito pasado: used to go.' },
+    { id: 'g2_4', q: 'She ___ her homework when her friend arrived.', options: ['did', 'was doing', 'has done'], answer: 1, explain: 'Acción en progreso en el pasado: was doing.' },
+    { id: 'g2_5', q: 'Did you ___ play tennis when you were younger?', options: ['used to', 'use to', 'using to'], answer: 1, explain: 'En preguntas: Did you use to...?' },
+    { id: 'g2_6', q: 'I ___ like vegetables, but now I love them.', options: ['didn\'t use to', 'don\'t use to', 'wasn\'t used to'], answer: 0, explain: 'Hábito/estado pasado negativo: didn\'t use to.' },
+    { id: 'g2_7', q: 'They ___ the match because it was raining.', options: ['didn\'t finish', 'weren\'t finishing', 'haven\'t finished'], answer: 0, explain: 'Acción terminada (resultado): didn\'t finish.' },
+    { id: 'g2_8', q: 'What ___ you doing at 8 o\'clock last night?', options: ['were', 'did', 'have'], answer: 0, explain: 'Acción en progreso en un momento concreto: were you doing.' }
   ]
 });
 
 DATA.grammar.topics.push({
-  id: 'g3', emoji: '🔮', title: 'Futuro',
-  rule: '<b>will + infinitivo</b> para predicciones basadas en opiniones (I think, I\'m sure) y decisiones u ofertas espontáneas. <b>be going to + infinitivo</b> para intenciones planeadas y predicciones con evidencia visible (Look at those clouds!). <b>Present continuous</b> para citas y planes ya organizados (I\'m meeting Sam tomorrow). <b>Present simple</b> para horarios y programas (The train leaves at 7). Tras <b>when, as soon as, until, before</b> no se usa will.',
+  id: 'g3', emoji: '🚀', title: 'Futuro',
+  rule: 'Will + infinitivo: predicciones/opiniones (I think), decisiones espontáneas y promesas. Be going to: planes e intenciones, y predicciones con evidencia. Present continuous: planes ya confirmados. Present simple: horarios fijos.',
   items: [
-    { id: 'g3_1', q: 'Look at those clouds! It ___ rain.', options: ['is going to', 'will', 'would'], answer: 0, explain: 'Hay evidencia visible (las nubes), así que usamos be going to para una predicción basada en lo que vemos.' },
-    { id: 'g3_2', q: 'I think our team ___ the match tomorrow.', options: ['wins', 'will win', 'is winning'], answer: 1, explain: 'Predicción introducida por \"I think\" → will + infinitivo.' },
-    { id: 'g3_3', q: 'We ___ dinner with my grandparents on Sunday. We\'ve already booked the table.', options: ['are having', 'have', 'will have'], answer: 0, explain: 'Es un plan ya organizado (han reservado mesa) → present continuous con valor de futuro: are having.' },
-    { id: 'g3_4', q: 'The train ___ at 7.30 tomorrow morning.', options: ['leaves', 'left', 'has left'], answer: 0, explain: 'Los horarios y medios de transporte usan el present simple para el futuro: The train leaves at 7.30.' },
-    { id: 'g3_5', q: 'Don\'t worry, I ___ you with your bags.', options: ['am helping', 'help', 'will help'], answer: 2, explain: 'Es una oferta que surge en el momento de hablar → will help.' },
-    { id: 'g3_6', q: 'What time ___ you meeting Sam tomorrow?', options: ['are', 'do', 'will'], answer: 0, explain: 'Cita organizada con el verbo en -ing: What time are you meeting Sam? El auxiliar es are.' },
-    { id: 'g3_7', q: 'As soon as I ___ home, I\'ll call you.', options: ['get', 'will get', 'got'], answer: 0, explain: 'Después de \"as soon as\" se usa present simple aunque hable del futuro; el \"will\" solo aparece en la oración principal.' },
-    { id: 'g3_8', q: 'I\'m sure you ___ the film. It\'s really funny.', options: ['love', 'will love', 'are loving'], answer: 1, explain: 'Predicción con \"I\'m sure\" → will love.' }
+    { id: 'g3_1', q: 'I think our team ___ the match tomorrow.', options: ['wins', 'will win', 'is winning'], answer: 1, explain: 'Predicción/opinión: will win.' },
+    { id: 'g3_2', q: 'Look at those clouds! It ___ rain.', options: ['will', 'is going to', 'rains'], answer: 1, explain: 'Predicción con evidencia: is going to.' },
+    { id: 'g3_3', q: 'We ___ dinner with my grandparents on Sunday. We\'ve already booked the table.', options: ['will have', 'are having', 'have'], answer: 1, explain: 'Plan confirmado: present continuous.' },
+    { id: 'g3_4', q: 'The train ___ at 7.30 tomorrow morning.', options: ['leaves', 'will leave', 'is going to leave'], answer: 0, explain: 'Horario fijo: present simple.' },
+    { id: 'g3_5', q: 'A: This bag is heavy. B: I ___ you carry it.', options: ['will help', 'am helping', 'help'], answer: 0, explain: 'Decisión espontánea: will help.' },
+    { id: 'g3_6', q: 'I ___ study medicine when I finish school. That\'s my plan.', options: ['will', 'am going to', 'am studying'], answer: 1, explain: 'Intención/plan: am going to.' },
+    { id: 'g3_7', q: 'Don\'t worry, I ___ tell anyone your secret.', options: ['won\'t', 'am not going to', 'don\'t'], answer: 0, explain: 'Promesa: won\'t.' },
+    { id: 'g3_8', q: 'What time ___ the film start tonight?', options: ['does', 'will', 'is'], answer: 0, explain: 'Horario programado: present simple.' }
   ]
 });
 
 DATA.grammar.topics.push({
   id: 'g4', emoji: '🔀', title: 'Condicionales',
-  rule: '<b>Zero conditional</b> (If + present simple, present simple): verdades generales y consecuencias automáticas (If you heat ice, it melts). <b>First conditional</b> (If + present simple, will + infinitivo): situaciones futuras posibles (If it rains, we\'ll stay at home). <b>Second conditional</b> (If + past simple, would + infinitivo): situaciones hipotéticas o poco probables (If I had more money, I\'d travel). Con <b>unless</b> = if... not.',
+  rule: 'Zero conditional (If + present, present): verdades generales. First conditional (If + present, will): futuro posible. Second conditional (If + past simple, would + infinitivo): situaciones hipotéticas/irreales. Unless = if not. In case = por si.',
   items: [
-    { id: 'g4_1', q: 'If you heat ice, it ___.', options: ['melts', 'will melt', 'would melt'], answer: 0, explain: 'Verdad general o ley de la naturaleza → zero conditional: present simple en las dos partes.' },
-    { id: 'g4_2', q: 'If I ___ more money, I\'d travel around the world.', options: ['have', 'had', 'would have'], answer: 1, explain: 'Hipótesis poco probable sobre el presente → second conditional: If + past simple, would + infinitivo.' },
-    { id: 'g4_3', q: 'If it ___ tomorrow, we\'ll stay at home.', options: ['rains', 'will rain', 'rained'], answer: 0, explain: 'Posibilidad futura real → first conditional: present simple después de if, will en la oración principal.' },
-    { id: 'g4_4', q: 'I\'d help you if I ___ how to fix it.', options: ['know', 'knew', 'would know'], answer: 1, explain: 'Second conditional: tras if se usa past simple (knew) y en la principal would + infinitivo (I\'d help).' },
-    { id: 'g4_5', q: 'Unless you hurry, you ___ the bus.', options: ['miss', 'will miss', 'missed'], answer: 1, explain: '\"Unless\" significa \"if... not\". La oración con unless lleva present simple (you hurry) y la principal, will + infinitivo.' },
-    { id: 'g4_6', q: 'If she ___ harder, she would have passed the exam.', options: ['studied', 'would study', 'had studied'], answer: 2, explain: 'Third conditional: pasado irreal (If + past perfect, would have + participio). Aquí la principal es \"would have passed\", así que la condición es \"had studied\".' },
-    { id: 'g4_7', q: 'What ___ you do if you saw a famous actor in the street?', options: ['will', 'would', 'do'], answer: 1, explain: 'Situación hipotética (if you saw) → would + infinitivo en la pregunta: What would you do...?' },
-    { id: 'g4_8', q: 'If you press this button, the machine ___.', options: ['stops', 'would stop', 'stopped'], answer: 0, explain: 'Consecuencia automática de una acción → zero conditional: present simple en ambas partes.' }
+    { id: 'g4_1', q: 'If you heat ice, it ___.', options: ['melts', 'will melt', 'would melt'], answer: 0, explain: 'Zero conditional: verdad general.' },
+    { id: 'g4_2', q: 'If it ___ tomorrow, we\'ll stay at home.', options: ['rains', 'rained', 'will rain'], answer: 0, explain: 'First conditional: if + present simple.' },
+    { id: 'g4_3', q: 'If I ___ more money, I\'d travel around the world.', options: ['have', 'had', 'would have'], answer: 1, explain: 'Second conditional: if + past simple.' },
+    { id: 'g4_4', q: 'I would help you if I ___ how to fix it.', options: ['know', 'knew', 'would know'], answer: 1, explain: 'Second conditional: knew.' },
+    { id: 'g4_5', q: 'Unless you hurry, you ___ the bus.', options: ['miss', 'will miss', 'would miss'], answer: 1, explain: 'Unless = if not: first conditional.' },
+    { id: 'g4_6', q: 'Take an umbrella in case it ___.', options: ['rains', 'will rain', 'rained'], answer: 0, explain: 'In case + present simple.' },
+    { id: 'g4_7', q: 'What ___ you do if you won the lottery?', options: ['will', 'would', 'do'], answer: 1, explain: 'Second conditional: would you do.' },
+    { id: 'g4_8', q: 'If you press this button, the machine ___.', options: ['starts', 'will start', 'would start'], answer: 0, explain: 'Zero conditional: resultado automático.' }
   ]
 });
 
-/* =========================================================
-   DATOS · Grammar Lab B1 — temas 5 a 8 (8 preguntas por tema)
-   ========================================================= */
 DATA.grammar.topics.push({
-  id: 'g5', emoji: '🔄', title: 'Voz pasiva',
-  rule: '<b>Pasiva:</b> be (en el tiempo correspondiente) + participio pasado. El objeto de la activa pasa a ser sujeto: <i>They built the bridge</i> → <i>The bridge was built</i>. Solo se usa con verbos transitivos (que llevan objeto). El agente, si aparece, va con <b>by</b>.',
+  id: 'g5', emoji: '🧱', title: 'Voz pasiva',
+  rule: 'Pasiva: be (en el tiempo correcto) + participio pasado. Present simple passive (is/are made), past simple passive (was/were built), present perfect passive (has/have been done), future passive (will be sent). El agente se introduce con by.',
   items: [
-    { id: 'g5_1', q: 'The book ___ by thousands of people every year.', options: ['reads', 'is read', 'is reading'], answer: 1, explain: 'El libro no lee: es leído. Presente pasivo → is + participio (read).' },
-    { id: 'g5_2', q: 'This bridge ___ in 1895.', options: ['built', 'was built', 'is built'], answer: 1, explain: 'El puente fue construido en el pasado (1895) → past simple pasivo: was built.' },
-    { id: 'g5_3', q: 'Our school\'s new sports hall ___ next month.', options: ['will be opened', 'will open', 'is opening'], answer: 0, explain: 'El polideportivo será inaugurado (por alguien) el próximo mes → futuro pasivo: will be opened.' },
-    { id: 'g5_4', q: 'The emails ___ every morning at 8 o\'clock.', options: ['send', 'are sent', 'are sending'], answer: 1, explain: 'Los correos son enviados (no se envían solos) cada mañana → presente pasivo: are sent.' },
-    { id: 'g5_5', q: 'I ___ to the party by my best friend last night.', options: ['invited', 'was invited', 'have invited'], answer: 1, explain: 'Yo fui invitado por mi amiga → pasado pasivo: was invited. El agente va con by.' },
-    { id: 'g5_6', q: 'The thief ___ by the police yesterday evening.', options: ['arrested', 'was arrested', 'is arrested'], answer: 1, explain: 'El ladrón fue detenido por la policía (pasado) → was arrested.' },
-    { id: 'g5_7', q: 'English ___ in many countries around the world.', options: ['speaks', 'is speaking', 'is spoken'], answer: 2, explain: 'El inglés es hablado en muchos países → presente pasivo: is spoken.' },
-    { id: 'g5_8', q: 'The results ___ on the school website tomorrow.', options: ['will be published', 'will publish', 'are publishing'], answer: 0, explain: 'Los resultados serán publicados mañana → futuro pasivo: will be published.' }
+    { id: 'g5_1', q: 'The book ___ by thousands of people every year.', options: ['reads', 'is read', 'was read'], answer: 1, explain: 'Present simple passive: is read.' },
+    { id: 'g5_2', q: 'This bridge ___ in 1895.', options: ['built', 'was built', 'is built'], answer: 1, explain: 'Past simple passive: was built.' },
+    { id: 'g5_3', q: 'The emails ___ every morning at 8 o\'clock.', options: ['are sent', 'send', 'were sent'], answer: 0, explain: 'Present simple passive: are sent.' },
+    { id: 'g5_4', q: 'English ___ in many countries around the world.', options: ['speaks', 'is spoken', 'was spoken'], answer: 1, explain: 'Present simple passive: is spoken.' },
+    { id: 'g5_5', q: 'A new sports hall ___ next month.', options: ['will be built', 'will build', 'is building'], answer: 0, explain: 'Future passive: will be built.' },
+    { id: 'g5_6', q: 'The thief ___ by the police yesterday evening.', options: ['was caught', 'caught', 'has caught'], answer: 0, explain: 'Past simple passive: was caught.' },
+    { id: 'g5_7', q: 'The windows ___ already ___.', options: ['have / been cleaned', 'has / cleaned', 'were / cleaned'], answer: 0, explain: 'Present perfect passive: have been cleaned.' },
+    { id: 'g5_8', q: 'The results ___ on the school website tomorrow.', options: ['will be announced', 'are announcing', 'announced'], answer: 0, explain: 'Future passive: will be announced.' }
   ]
 });
 
 DATA.grammar.topics.push({
   id: 'g6', emoji: '🔗', title: 'Oraciones de relativo',
-  rule: '<b>Who</b> para personas, <b>which</b> para cosas, <b>that</b> para personas o cosas (en defining relative clauses), <b>whose</b> para posesión (cuyo/a), <b>where</b> para lugares y <b>why</b> para razones. El pronombre relativo sustituye al sujeto o al objeto y evita repetir el nombre.',
+  rule: 'Who (personas), which (cosas), that (personas/cosas en defining), whose (posesión), where (lugares). Defining: sin comas y se puede omitir who/which/that si es objeto. Non-defining: con comas, no se usa that y no se omite el pronombre.',
   items: [
-    { id: 'g6_1', q: 'That\'s the girl ___ won the art competition.', options: ['which', 'who', 'whose'], answer: 1, explain: 'Se refiere a una persona y es el sujeto del verbo \"won\" → who.' },
-    { id: 'g6_2', q: 'This is the book ___ I told you about.', options: ['who', 'whose', 'which'], answer: 2, explain: 'Se refiere a una cosa (the book) → which. \"Who\" solo se usa para personas.' },
-    { id: 'g6_3', q: 'The man ___ car was stolen called the police.', options: ['who', 'which', 'whose'], answer: 2, explain: 'Indica posesión: el coche del hombre → whose car. No se puede usar \"who car\".' },
-    { id: 'g6_4', q: 'We visited the town ___ my grandmother grew up.', options: ['which', 'where', 'who'], answer: 1, explain: 'Se habla de un lugar y la frase está completa (my grandmother grew up there) → where.' },
-    { id: 'g6_5', q: 'I can\'t find the pen ___ I bought yesterday.', options: ['who', 'where', 'that'], answer: 2, explain: 'Se refiere a una cosa y es el objeto de \"bought\" → that (o which). \"Who\" y \"where\" no encajan.' },
-    { id: 'g6_6', q: 'The café ___ we had lunch was really nice.', options: ['which', 'where', 'who'], answer: 1, explain: 'Lugar donde comimos → where. \"Which\" sería incorrecto porque la frase ya tiene objeto (lunch).' },
-    { id: 'g6_7', q: 'Do you know the woman ___ is talking to the teacher?', options: ['which', 'who', 'whose'], answer: 1, explain: 'Persona que es el sujeto de \"is talking\" → who.' },
-    { id: 'g6_8', q: 'This is the reason ___ I\'m late.', options: ['why', 'which', 'who'], answer: 0, explain: 'Para expresar la razón con \"the reason\" se usa why: the reason why I\'m late.' }
+    { id: 'g6_1', q: 'That\'s the girl ___ won the art competition.', options: ['who', 'which', 'where'], answer: 0, explain: 'Who para personas (sujeto).' },
+    { id: 'g6_2', q: 'This is the book ___ I told you about.', options: ['who', 'which', 'whose'], answer: 1, explain: 'Which/that para cosas; aquí es objeto.' },
+    { id: 'g6_3', q: 'The man ___ car was stolen called the police.', options: ['who', 'which', 'whose'], answer: 2, explain: 'Whose indica posesión.' },
+    { id: 'g6_4', q: 'We visited the town ___ my grandmother grew up.', options: ['which', 'where', 'who'], answer: 1, explain: 'Where para lugares.' },
+    { id: 'g6_5', q: 'She\'s the person ___ I admire most. (omisión posible en defining)', options: ['who', 'whose', 'where'], answer: 0, explain: 'En defining, el pronombre objeto puede omitirse; aquí who es correcto.' },
+    { id: 'g6_6', q: 'My brother, ___ lives in Madrid, is a doctor.', options: ['who', 'that', 'which'], answer: 0, explain: 'Non-defining: con comas y no se usa that.' },
+    { id: 'g6_7', q: 'This is the café ___ we had lunch.', options: ['which', 'where', 'that'], answer: 1, explain: 'Where para lugar (también in which).' },
+    { id: 'g6_8', q: 'I can\'t find the pen ___ I bought yesterday.', options: ['who', 'which', 'whose'], answer: 1, explain: 'Which para cosa (objeto en defining; se podría omitir).' }
   ]
 });
 
 DATA.grammar.topics.push({
-  id: 'g7', emoji: '🔐', title: 'Verbos modales',
-  rule: '<b>Must</b> obligación fuerte o deducción muy segura; <b>have to</b> obligación externa; <b>don\'t have to</b> / <b>needn\'t</b> ausencia de obligación; <b>mustn\'t</b> prohibición; <b>should / shouldn\'t</b> consejo; <b>can / could</b> habilidad, permiso o petición; <b>may / might / could</b> posibilidad; <b>can\'t</b> deducción de que algo es imposible. Los modales van seguidos de infinitivo sin to.',
+  id: 'g7', emoji: '🧠', title: 'Verbos modales',
+  rule: 'Obligación/prohibición: must, have to, mustn\'t, don\'t have to / needn\'t. Consejo: should, ought to. Habilidad/posibilidad: can, could, be able to. Deducción: must (seguro), might/could (posible), can\'t (imposible).',
   items: [
-    { id: 'g7_1', q: 'You ___ wear a helmet when you ride a motorbike. It\'s the law.', options: ['must', 'might', 'could'], answer: 0, explain: 'Es la ley → obligación fuerte: must.' },
-    { id: 'g7_2', q: 'I\'m not sure where Sam is. He ___ be in the garden.', options: ['must', 'might', 'should'], answer: 1, explain: 'No hay certeza; es una posibilidad → might.' },
-    { id: 'g7_3', q: 'You ___ eat so much fast food. It\'s not good for you.', options: ['shouldn\'t', 'mustn\'t', 'couldn\'t'], answer: 0, explain: 'Es un consejo sobre la salud → shouldn\'t. \"Mustn\'t\" sería una prohibición.' },
-    { id: 'g7_4', q: 'When I was five, I ___ swim very well.', options: ['can', 'could', 'must'], answer: 1, explain: 'Habilidad en el pasado → could. Para el pasado de can en otros sentidos se usa be able to.' },
-    { id: 'g7_5', q: 'You ___ bring your own lunch; the café is open all day.', options: ['mustn\'t', 'don\'t have to', 'shouldn\'t'], answer: 1, explain: 'No es necesario traer comida → don\'t have to (ausencia de obligación).' },
-    { id: 'g7_6', q: 'That ___ be Sara\'s bag. It has her name on it.', options: ['can\'t', 'must', 'might'], answer: 1, explain: 'La evidencia (su nombre escrito) hace la deducción muy segura → must (tiene que ser).' },
-    { id: 'g7_7', q: '___ you help me carry these boxes, please?', options: ['Should', 'Could', 'Must'], answer: 1, explain: 'Petición educada → Could you...? \"Must\" no se usa para peticiones y \"Should\" suena a consejo.' },
-    { id: 'g7_8', q: 'Visitors ___ take photos in the museum — it\'s against the rules.', options: ['don\'t have to', 'mustn\'t', 'needn\'t'], answer: 1, explain: 'Está prohibido (against the rules) → mustn\'t. \"Don\'t have to\" y \"needn\'t\" significan que no hay obligación.' }
+    { id: 'g7_1', q: 'You ___ wear a helmet when you ride a motorbike. It\'s the law.', options: ['must', 'shouldn\'t', 'don\'t have to'], answer: 0, explain: 'Must = obligación fuerte / norma.' },
+    { id: 'g7_2', q: 'I ___ get up early tomorrow; it\'s a holiday.', options: ['mustn\'t', 'don\'t have to', 'should'], answer: 1, explain: 'Don\'t have to = no es necesario.' },
+    { id: 'g7_3', q: 'You ___ eat so much fast food. It\'s not good for you.', options: ['shouldn\'t', 'mustn\'t to', 'don\'t have to'], answer: 0, explain: 'Shouldn\'t = consejo.' },
+    { id: 'g7_4', q: 'You ___ to be more careful with your money.', options: ['should', 'ought', 'must'], answer: 1, explain: 'Ought to = consejo (con to).' },
+    { id: 'g7_5', q: 'When I was five, I ___ swim very well.', options: ['could', 'can', 'was able'], answer: 0, explain: 'Could = habilidad en el pasado.' },
+    { id: 'g7_6', q: 'That ___ be Sara\'s bag. It has her name on it.', options: ['must', 'might', 'can\'t'], answer: 0, explain: 'Deducción muy segura: must.' },
+    { id: 'g7_7', q: 'It ___ be John. He\'s in France this week.', options: ['must', 'can\'t', 'should'], answer: 1, explain: 'Deducción de imposibilidad: can\'t.' },
+    { id: 'g7_8', q: '___ I help you carry those boxes?', options: ['Should', 'May', 'Must'], answer: 1, explain: 'May/Can para ofrecer ayuda o permiso educado.' }
   ]
 });
 
 DATA.grammar.topics.push({
-  id: 'g8', emoji: '🎯', title: 'Gerundio e infinitivo',
-  rule: 'Algunos verbos van seguidos de <b>gerundio (-ing)</b>: enjoy, avoid, mind, finish, suggest, look forward to. Otros llevan <b>to + infinitivo</b>: decide, promise, want, hope, plan, learn, need, agree. Tras preposiciones siempre va -ing (good at, interested in). Con <b>make</b> y <b>let</b> + persona se usa infinitivo sin to (let me go).',
+  id: 'g8', emoji: '🧾', title: 'Gerundio e infinitivo',
+  rule: 'Gerundio (-ing) después de: enjoy, avoid, mind, finish, suggest, look forward to, and after prepositions. Infinitivo (to + verb): decide, hope, promise, want, learn, agree, need, afford. Make/let + object + infinitivo sin to. Stop/remember/try cambian de significado.',
   items: [
-    { id: 'g8_1', q: 'I\'m really looking forward to ___ you next week.', options: ['see', 'seeing', 'seen'], answer: 1, explain: '\"Look forward to\" termina en preposición (to), así que va seguido de gerundio: seeing.' },
-    { id: 'g8_2', q: 'She decided ___ a new bike.', options: ['buy', 'buying', 'to buy'], answer: 2, explain: 'Decide va seguido de to + infinitivo: decided to buy.' },
-    { id: 'g8_3', q: 'Would you mind ___ the window?', options: ['to open', 'opening', 'open'], answer: 1, explain: 'Mind va seguido de gerundio: Would you mind opening...?' },
-    { id: 'g8_4', q: 'They promised ___ us with the project.', options: ['helping', 'to help', 'help'], answer: 1, explain: 'Promise va seguido de to + infinitivo: promised to help.' },
-    { id: 'g8_5', q: 'He enjoys ___ video games in his free time.', options: ['to play', 'playing', 'play'], answer: 1, explain: 'Enjoy va seguido de gerundio: enjoys playing.' },
-    { id: 'g8_6', q: 'You should avoid ___ too much sugar.', options: ['to eat', 'eating', 'eat'], answer: 1, explain: 'Avoid va seguido de gerundio: avoid eating.' },
-    { id: 'g8_7', q: 'It\'s important ___ for the exam every day.', options: ['studying', 'to study', 'study'], answer: 1, explain: 'En la estructura It\'s + adjetivo + to + infinitivo: It\'s important to study.' },
-    { id: 'g8_8', q: 'My parents let me ___ out with my friends on Saturdays.', options: ['to go', 'going', 'go'], answer: 2, explain: 'Let + persona + infinitivo sin to: let me go.' }
+    { id: 'g8_1', q: 'I really enjoy ___ in the sea.', options: ['swim', 'to swim', 'swimming'], answer: 2, explain: 'Enjoy + -ing.' },
+    { id: 'g8_2', q: 'She decided ___ a new bike.', options: ['buy', 'to buy', 'buying'], answer: 1, explain: 'Decide + to + infinitivo.' },
+    { id: 'g8_3', q: 'Would you mind ___ the window?', options: ['open', 'to open', 'opening'], answer: 2, explain: 'Mind + -ing.' },
+    { id: 'g8_4', q: 'I\'m looking forward to ___ you next week.', options: ['see', 'to see', 'seeing'], answer: 2, explain: 'Look forward to + -ing (to es preposición).' },
+    { id: 'g8_5', q: 'They promised ___ us with the project.', options: ['help', 'to help', 'helping'], answer: 1, explain: 'Promise + to + infinitivo.' },
+    { id: 'g8_6', q: 'He stopped ___ because he needed a rest.', options: ['to work', 'working', 'work'], answer: 1, explain: 'Stop + -ing = dejar de hacer algo.' },
+    { id: 'g8_7', q: 'I remembered ___ the door, so the house is safe.', options: ['lock', 'to lock', 'locking'], answer: 1, explain: 'Remember + to + infinitivo = acordarse de hacer algo.' },
+    { id: 'g8_8', q: 'My parents let me ___ out with my friends.', options: ['go', 'to go', 'going'], answer: 0, explain: 'Let + objeto + infinitivo sin to.' }
   ]
 });
+
+DATA.grammar.topics.push({
+  id: 'g9', emoji: '🕒', title: 'Presente simple vs. continuo (stative verbs)',
+  rule: 'Present simple para rutinas, hechos y adverbios de frecuencia (always, usually, often, sometimes, never). Present continuous (am/is/are + -ing) para acciones en curso. Los stative verbs (know, believe, belong, seem, prefer, understand, own, taste) normalmente no van en continuo.',
+  items: [
+    { id: 'g9_1', q: 'She usually ___ to work by bus.', options: ['goes', 'is going', 'go'], answer: 0, explain: 'Rutina con usually -> present simple: goes.' },
+    { id: 'g9_2', q: 'I ___ you are right.', options: ['am believing', 'believe', 'am believe'], answer: 1, explain: 'Believe es stative verb: no se usa en continuo.' },
+    { id: 'g9_3', q: 'We ___ dinner right now. Can you call later?', options: ['have', 'are having', 'has'], answer: 1, explain: 'Acción en curso -> present continuous.' },
+    { id: 'g9_4', q: 'This bag ___ to my sister.', options: ['is belonging', 'belongs', 'belong'], answer: 1, explain: 'Belong es stative verb -> present simple.' },
+    { id: 'g9_5', q: 'He ___ football every weekend.', options: ['is playing', 'plays', 'play'], answer: 1, explain: 'Rutina (every weekend) -> present simple.' },
+    { id: 'g9_6', q: 'I ___ what you mean.', options: ['don\'t understand', 'am not understanding', 'doesn\'t understand'], answer: 0, explain: 'Understand es stative verb.' },
+    { id: 'g9_7', q: 'Why ___ you ___ at me like that?', options: ['do / look', 'are / looking', 'are / look'], answer: 1, explain: 'Acción en este momento -> present continuous.' },
+    { id: 'g9_8', q: 'This soup ___ great.', options: ['is tasting', 'tastes', 'taste'], answer: 1, explain: 'Taste como verbo de estado -> present simple.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g10', emoji: '⏮️', title: 'Past Perfect',
+  rule: 'Past Perfect: had + participio pasado. Se usa para una acción que ocurrió antes de otra acción pasada. Conectores: by the time, already, after, before, when.',
+  items: [
+    { id: 'g10_1', q: 'When we arrived at the cinema, the film ___ already started.', options: ['has', 'had', 'was'], answer: 1, explain: 'La película empezó antes -> past perfect: had started.' },
+    { id: 'g10_2', q: 'She was tired because she ___ all day.', options: ['worked', 'had worked', 'has worked'], answer: 1, explain: 'Causa anterior en el pasado -> had worked.' },
+    { id: 'g10_3', q: 'By the time I got home, my parents ___ dinner.', options: ['finished', 'had finished', 'have finished'], answer: 1, explain: 'By the time + pasado: acción anterior en past perfect.' },
+    { id: 'g10_4', q: 'I didn\'t recognise him because he ___ his hair.', options: ['cut', 'had cut', 'has cut'], answer: 1, explain: 'Se cortó el pelo antes -> had cut.' },
+    { id: 'g10_5', q: 'After they ___ breakfast, they left the house.', options: ['had eaten', 'ate', 'have eaten'], answer: 0, explain: 'After + acción anterior -> had eaten.' },
+    { id: 'g10_6', q: 'The train ___ before we reached the station.', options: ['left', 'had left', 'has left'], answer: 1, explain: 'El tren salió antes -> had left.' },
+    { id: 'g10_7', q: 'He told me he ___ the email the day before.', options: ['sent', 'had sent', 'has sent'], answer: 1, explain: 'Acción anterior a otro momento pasado -> had sent.' },
+    { id: 'g10_8', q: 'I ___ never seen snow before I went to Switzerland.', options: ['have', 'had', 'was'], answer: 1, explain: 'Experiencia anterior a un momento pasado -> had never seen.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g11', emoji: '🗣️', title: 'Reported Speech',
+  rule: 'Estilo indirecto: cambio de tiempo hacia atrás (present -> past, will -> would, can -> could, have done -> had done). Say (sin objeto) / tell + persona. Preguntas indirectas: asked if/whether o asked where/what... Órdenes: told/asked me to...',
+  items: [
+    { id: 'g11_1', q: '"I am tired," she said. -> She said she ___ tired.', options: ['is', 'was', 'has been'], answer: 1, explain: 'Present simple pasa a past simple: am -> was.' },
+    { id: 'g11_2', q: '"I will help you," he said. -> He said he ___ help me.', options: ['will', 'would', 'can'], answer: 1, explain: 'Will pasa a would.' },
+    { id: 'g11_3', q: '"Can you swim?" she asked me. -> She asked me if I ___ swim.', options: ['can', 'could', 'will'], answer: 1, explain: 'Can pasa a could en preguntas indirectas.' },
+    { id: 'g11_4', q: '"Where do you live?" he asked. -> He asked me where I ___.', options: ['live', 'lived', 'did live'], answer: 1, explain: 'Pregunta indirecta: orden afirmativo y cambio de tiempo.' },
+    { id: 'g11_5', q: '"Open the window," she said to me. -> She told me ___ the window.', options: ['open', 'to open', 'opening'], answer: 1, explain: 'Órdenes en reported speech: told me to + infinitivo.' },
+    { id: 'g11_6', q: '"Don\'t be late," my teacher said. -> My teacher told us ___ late.', options: ['not be', 'don\'t be', 'not to be'], answer: 2, explain: 'Imperativo negativo: told us not to be.' },
+    { id: 'g11_7', q: '"I have finished," Tom said. -> Tom said he ___ finished.', options: ['has', 'had', 'have'], answer: 1, explain: 'Present perfect pasa a past perfect.' },
+    { id: 'g11_8', q: '"Are you coming?" they asked us. -> They asked us if we ___ coming.', options: ['are', 'were', 'was'], answer: 1, explain: 'Pregunta indirecta: are coming -> were coming.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g12', emoji: '📏', title: 'Comparativos y superlativos',
+  rule: 'Comparativos: -er/more... than; igualdad as...as / not as...as. Superlativos: the -est / the most. Irregulares: good-better-best, bad-worse-worst, far-further/farthest. Modificadores: much, a lot, far, a bit, slightly.',
+  items: [
+    { id: 'g12_1', q: 'This test is ___ than the last one.', options: ['easy', 'easier', 'easiest'], answer: 1, explain: 'Comparativo: easy -> easier.' },
+    { id: 'g12_2', q: 'She is the ___ student in the class.', options: ['more intelligent', 'most intelligent', 'intelligentest'], answer: 1, explain: 'Superlativo de adjetivo largo: the most intelligent.' },
+    { id: 'g12_3', q: 'My car isn\'t as ___ as yours.', options: ['fast', 'faster', 'fastest'], answer: 0, explain: 'Igualdad: as + adjetivo base + as.' },
+    { id: 'g12_4', q: 'This is the ___ film I have ever seen.', options: ['bad', 'worse', 'worst'], answer: 2, explain: 'Superlativo irregular: bad -> worst.' },
+    { id: 'g12_5', q: 'Today is much ___ than yesterday.', options: ['hot', 'hotter', 'hottest'], answer: 1, explain: 'Modificador much + comparativo: much hotter.' },
+    { id: 'g12_6', q: 'Your house is a bit ___ than mine.', options: ['big', 'bigger', 'biggest'], answer: 1, explain: 'Modificador a bit + comparativo.' },
+    { id: 'g12_7', q: 'He runs ___ than his brother.', options: ['more fast', 'faster', 'fastest'], answer: 1, explain: 'Adjetivo corto: faster.' },
+    { id: 'g12_8', q: 'This exercise is not as difficult ___ I thought.', options: ['than', 'as', 'like'], answer: 1, explain: 'Igualdad negativa: not as difficult as.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g13', emoji: '⚖️', title: 'So, such, too, enough',
+  rule: 'So + adjetivo/adverbio (so tired). Such + (a/an) + adjetivo + sustantivo (such a nice day). Too + adjetivo = más de lo necesario. Enough va después del adjetivo pero antes del sustantivo (old enough / enough money).',
+  items: [
+    { id: 'g13_1', q: 'It was ___ cold that we stayed inside.', options: ['such', 'so', 'too'], answer: 1, explain: 'So + adjetivo: so cold.' },
+    { id: 'g13_2', q: 'It was ___ a beautiful day that we went to the beach.', options: ['so', 'such', 'too'], answer: 1, explain: 'Such + a + adjetivo + sustantivo.' },
+    { id: 'g13_3', q: 'This bag is ___ heavy for me to carry.', options: ['enough', 'too', 'so'], answer: 1, explain: 'Too + adjetivo = demasiado.' },
+    { id: 'g13_4', q: 'She isn\'t old ___ to drive.', options: ['too', 'enough', 'so'], answer: 1, explain: 'Enough después del adjetivo: old enough.' },
+    { id: 'g13_5', q: 'We don\'t have ___ time to finish this.', options: ['too', 'enough', 'so'], answer: 1, explain: 'Enough antes del sustantivo: enough time.' },
+    { id: 'g13_6', q: 'They are ___ friendly people.', options: ['so', 'such', 'too'], answer: 1, explain: 'Such + adjetivo + sustantivo plural.' },
+    { id: 'g13_7', q: 'The exam was ___ difficult that nobody finished it.', options: ['such', 'so', 'enough'], answer: 1, explain: 'So + adjetivo + that.' },
+    { id: 'g13_8', q: 'This coffee is ___ hot. I can\'t drink it yet.', options: ['enough', 'too', 'such'], answer: 1, explain: 'Too hot = demasiado caliente.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g14', emoji: '🧮', title: 'Cuantificadores y artículos',
+  rule: 'Cuantificadores: much/many/a lot of, (a) few/(a) little, plenty of. Both, either, neither, all, none. Artículos: a/an (primera mención/general), the (específico/único/conocido), cero (plural/general/incontable).',
+  items: [
+    { id: 'g14_1', q: 'There aren\'t ___ people here today.', options: ['much', 'many', 'a little'], answer: 1, explain: 'People es contable plural -> many.' },
+    { id: 'g14_2', q: 'I have ___ money, but not enough to buy that phone.', options: ['a few', 'a little', 'many'], answer: 1, explain: 'Money es incontable -> a little.' },
+    { id: 'g14_3', q: '___ my parents are teachers.', options: ['Both', 'Either', 'Neither'], answer: 0, explain: 'Both = los dos.' },
+    { id: 'g14_4', q: 'You can have ___ tea or coffee. Which do you prefer?', options: ['both', 'either', 'none'], answer: 1, explain: 'Either = uno u otro (de dos).' },
+    { id: 'g14_5', q: '___ of the answers was correct. They were all wrong.', options: ['All', 'None', 'Both'], answer: 1, explain: 'None = ninguno.' },
+    { id: 'g14_6', q: 'She bought ___ new jacket yesterday.', options: ['a', 'an', 'the'], answer: 0, explain: 'Primera mención, sonido consonántico: a new jacket.' },
+    { id: 'g14_7', q: 'I love ___ music.', options: ['the', 'a', '- (no article)'], answer: 2, explain: 'En general, sin artículo: I love music.' },
+    { id: 'g14_8', q: 'Can you close ___ door, please?', options: ['a', 'an', 'the'], answer: 2, explain: 'Puerta específica/conocida -> the door.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g15', emoji: '🔗', title: 'Conectores (linking words)',
+  rule: 'Contraste: although/even though (+ oración), however, despite/in spite of (+ noun/-ing). Causa/efecto: because/since, so, therefore. Propósito: to, in order to, so that.',
+  items: [
+    { id: 'g15_1', q: '___ it was raining, we went for a walk.', options: ['Despite', 'Although', 'However'], answer: 1, explain: 'Although + oración.' },
+    { id: 'g15_2', q: 'We went out ___ the rain.', options: ['although', 'despite', 'because'], answer: 1, explain: 'Despite + sustantivo.' },
+    { id: 'g15_3', q: 'She was tired, ___ she finished her homework.', options: ['so', 'but', 'because'], answer: 1, explain: 'But expresa contraste.' },
+    { id: 'g15_4', q: 'He stayed at home ___ he was ill.', options: ['because', 'so', 'although'], answer: 0, explain: 'Because introduce la causa.' },
+    { id: 'g15_5', q: 'I studied hard, ___ I passed the exam.', options: ['because', 'so', 'although'], answer: 1, explain: 'So introduce el resultado.' },
+    { id: 'g15_6', q: 'I went to the shop ___ buy some milk.', options: ['so that', 'to', 'because'], answer: 1, explain: 'To + infinitivo expresa propósito.' },
+    { id: 'g15_7', q: 'She spoke quietly ___ she wouldn\'t wake the baby.', options: ['so that', 'in spite of', 'because'], answer: 0, explain: 'So that + cláusula expresa propósito.' },
+    { id: 'g15_8', q: '___ the traffic, we arrived on time.', options: ['Although', 'In spite of', 'However'], answer: 1, explain: 'In spite of + sustantivo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g16', emoji: '🧷', title: 'Preposiciones dependientes',
+  rule: 'Adjetivo + preposición: interested in, afraid of, good at, proud of, keen on, worried about. Verbo + preposición: depend on, apply for, belong to, wait for, listen to, agree with. Tiempo/lugar: in/on/at, during, until, by.',
+  items: [
+    { id: 'g16_1', q: 'She is very interested ___ music.', options: ['on', 'in', 'at'], answer: 1, explain: 'Interested in.' },
+    { id: 'g16_2', q: 'I\'m afraid ___ spiders.', options: ['from', 'of', 'about'], answer: 1, explain: 'Afraid of.' },
+    { id: 'g16_3', q: 'This book belongs ___ my brother.', options: ['to', 'for', 'with'], answer: 0, explain: 'Belong to.' },
+    { id: 'g16_4', q: 'He applied ___ a job at the bank.', options: ['to', 'for', 'at'], answer: 1, explain: 'Apply for (a job).' },
+    { id: 'g16_5', q: 'We are waiting ___ the bus.', options: ['to', 'for', 'on'], answer: 1, explain: 'Wait for.' },
+    { id: 'g16_6', q: 'She is really good ___ maths.', options: ['in', 'at', 'on'], answer: 1, explain: 'Good at.' },
+    { id: 'g16_7', q: 'I\'ll be ready ___ 8 o\'clock.', options: ['until', 'by', 'during'], answer: 1, explain: 'By = no más tarde de / para una hora límite.' },
+    { id: 'g16_8', q: 'I stayed at home ___ the weekend.', options: ['in', 'during', 'by'], answer: 1, explain: 'During + periodo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g17', emoji: '🧩', title: 'Phrasal verbs esenciales B1',
+  rule: 'Phrasal verbs frecuentes en B1: give up, look after, find out, turn on/off, run out of, get on with, take off, put off, look forward to, set up, carry on, turn down.',
+  items: [
+    { id: 'g17_1', q: 'I need to ___ why the train is late.', options: ['find out', 'give up', 'take off'], answer: 0, explain: 'Find out = averiguar.' },
+    { id: 'g17_2', q: 'Don\'t ___! You can do it.', options: ['give up', 'put off', 'run out'], answer: 0, explain: 'Give up = rendirse.' },
+    { id: 'g17_3', q: 'We have ___ milk. Can you buy some?', options: ['run out of', 'looked after', 'got on with'], answer: 0, explain: 'Run out of = quedarse sin.' },
+    { id: 'g17_4', q: 'Can you ___ the lights when you leave?', options: ['turn off', 'turn up', 'take off'], answer: 0, explain: 'Turn off = apagar.' },
+    { id: 'g17_5', q: 'I really ___ my older brother.', options: ['get on with', 'run out of', 'put off'], answer: 0, explain: 'Get on with = llevarse bien con.' },
+    { id: 'g17_6', q: 'The plane ___ late because of bad weather.', options: ['took off', 'turned down', 'looked after'], answer: 0, explain: 'Take off = despegar.' },
+    { id: 'g17_7', q: 'We had to ___ the meeting until next week.', options: ['put off', 'give up', 'find out'], answer: 0, explain: 'Put off = posponer.' },
+    { id: 'g17_8', q: 'Could you ___ my cat while I\'m on holiday?', options: ['look after', 'look for', 'look up'], answer: 0, explain: 'Look after = cuidar.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g18', emoji: '❓', title: 'Question tags, indirect questions & pronouns',
+  rule: 'Question tags: auxiliar + pronombre (isn\'t it?, don\'t they?, haven\'t you?). Preguntas indirectas corteses: Could you tell me where the station is? (orden afirmativo). Pronombres reflexivos/recíprocos: myself, yourself... / each other.',
+  items: [
+    { id: 'g18_1', q: 'She is your sister, ___?', options: ['is she', 'isn\'t she', 'doesn\'t she'], answer: 1, explain: 'Afirmativa con is -> tag negativo: isn\'t she?' },
+    { id: 'g18_2', q: 'You don\'t like coffee, ___?', options: ['do you', 'don\'t you', 'are you'], answer: 0, explain: 'Negativa con don\'t -> tag positivo: do you?' },
+    { id: 'g18_3', q: 'They have finished, ___?', options: ['haven\'t they', 'don\'t they', 'have they'], answer: 0, explain: 'Present perfect con have -> haven\'t they?' },
+    { id: 'g18_4', q: 'Could you tell me where ___?', options: ['is the station', 'the station is', 'the station was be'], answer: 1, explain: 'Pregunta indirecta: orden afirmativo.' },
+    { id: 'g18_5', q: 'Do you know what time ___?', options: ['does the film start', 'the film starts', 'starts the film'], answer: 1, explain: 'Pregunta indirecta -> orden afirmativo: the film starts.' },
+    { id: 'g18_6', q: 'I cut ___ while I was cooking.', options: ['me', 'myself', 'I'], answer: 1, explain: 'Pronombre reflexivo: myself.' },
+    { id: 'g18_7', q: 'They looked at ___ and smiled.', options: ['themselves', 'each other', 'them'], answer: 1, explain: 'Acción mutua -> each other.' },
+    { id: 'g18_8', q: 'We enjoyed ___ at the party.', options: ['us', 'ourselves', 'ourself'], answer: 1, explain: 'Reflexivo plural: ourselves.' }
+  ]
+});
+
+
+DATA.grammar.topics.push({
+  id: 'g19', emoji: '🙂', title: 'Personality & feelings',
+  rule: 'Adjetivos de personalidad y emociones B1: reliable, cheerful, jealous, stubborn, confident, sensible vs sensitive, anxious, disappointed, exhausted, delighted.',
+  items: [
+    { id: 'g19_1', q: 'You can trust Laura. She is very ___.', options: ['reliable', 'jealous', 'stubborn'], answer: 0, explain: 'Reliable = fiable, de confianza.' },
+    { id: 'g19_2', q: 'He always thinks something bad will happen. He is very ___.', options: ['cheerful', 'anxious', 'sensible'], answer: 1, explain: 'Anxious = ansioso/preocupado.' },
+    { id: 'g19_3', q: 'She was ___ when she didn\'t get the job.', options: ['disappointed', 'delighted', 'confident'], answer: 0, explain: 'Disappointed = decepcionado.' },
+    { id: 'g19_4', q: 'My brother never changes his mind. He is so ___.', options: ['stubborn', 'cheerful', 'sensible'], answer: 0, explain: 'Stubborn = terco.' },
+    { id: 'g19_5', q: 'I was ___ to hear your good news!', options: ['delighted', 'exhausted', 'jealous'], answer: 0, explain: 'Delighted = encantado.' },
+    { id: 'g19_6', q: 'After the long trip, we were completely ___.', options: ['exhausted', 'confident', 'reliable'], answer: 0, explain: 'Exhausted = agotado.' },
+    { id: 'g19_7', q: 'Be careful what you say to him. He is very ___.', options: ['sensitive', 'sensible', 'stubborn'], answer: 0, explain: 'Sensitive = sensible (emocional). Sensible = sensato.' },
+    { id: 'g19_8', q: 'She feels ___ about speaking in public and believes she can do it.', options: ['confident', 'anxious', 'disappointed'], answer: 0, explain: 'Confident = seguro de sí mismo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g20', emoji: '👕', title: 'Appearance & clothes',
+  rule: 'Apariencia y ropa B1: curly, bald, beard, slim, middle-aged; materiales/patrones: cotton, leather, wool, striped, plain, checked; verbos: fit, suit, match, try on.',
+  items: [
+    { id: 'g20_1', q: 'This jacket doesn\'t ___. It\'s too small.', options: ['fit', 'suit', 'match'], answer: 0, explain: 'Fit = quedar bien de talla.' },
+    { id: 'g20_2', q: 'That colour really ___ you.', options: ['fits', 'suits', 'matches'], answer: 1, explain: 'Suit = sentar bien (estilo/color).' },
+    { id: 'g20_3', q: 'Your shoes don\'t ___ your bag.', options: ['fit', 'suit', 'match'], answer: 2, explain: 'Match = combinar.' },
+    { id: 'g20_4', q: 'Can I ___ this dress on, please?', options: ['try', 'wear', 'put'], answer: 0, explain: 'Try on = probarse.' },
+    { id: 'g20_5', q: 'He has short ___ hair.', options: ['curly', 'bald', 'beard'], answer: 0, explain: 'Curly = rizado.' },
+    { id: 'g20_6', q: 'My grandfather is ___. He has no hair.', options: ['slim', 'bald', 'middle-aged'], answer: 1, explain: 'Bald = calvo.' },
+    { id: 'g20_7', q: 'She bought a ___ shirt with blue and white lines.', options: ['striped', 'plain', 'wool'], answer: 0, explain: 'Striped = a rayas.' },
+    { id: 'g20_8', q: 'This sweater is made of ___. It\'s very warm.', options: ['wool', 'leather', 'plain'], answer: 0, explain: 'Wool = lana.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g21', emoji: '👨‍👩‍👧', title: 'Family, friends & relationships',
+  rule: 'Familia y relaciones B1: teenager, elderly, childhood, colleague, acquaintance, flatmate, relative; verbos: get on with, fall out, make up, bring up.',
+  items: [
+    { id: 'g21_1', q: 'My ___ is someone I work with.', options: ['colleague', 'neighbour', 'relative'], answer: 0, explain: 'Colleague = compañero de trabajo.' },
+    { id: 'g21_2', q: 'I share a flat with my ___.', options: ['flatmate', 'classmate', 'acquaintance'], answer: 0, explain: 'Flatmate = compañero de piso.' },
+    { id: 'g21_3', q: 'He\'s not a close friend, just an ___.', options: ['acquaintance', 'relative', 'colleague'], answer: 0, explain: 'Acquaintance = conocido.' },
+    { id: 'g21_4', q: 'We had an argument, but later we ___.', options: ['made up', 'fell out', 'brought up'], answer: 0, explain: 'Make up = reconciliarse.' },
+    { id: 'g21_5', q: 'They ___ after a silly disagreement.', options: ['fell out', 'got on', 'grew up'], answer: 0, explain: 'Fall out = pelearse/discutir.' },
+    { id: 'g21_6', q: 'She was ___ by her grandparents.', options: ['brought up', 'grown up', 'taken up'], answer: 0, explain: 'Bring up = criar.' },
+    { id: 'g21_7', q: 'My grandmother is ___, but she\'s very active.', options: ['elderly', 'teenager', 'childhood'], answer: 0, explain: 'Elderly = mayor/anciano.' },
+    { id: 'g21_8', q: 'I really ___ my cousins. We have fun together.', options: ['get on with', 'fall out with', 'bring up'], answer: 0, explain: 'Get on with = llevarse bien con.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g22', emoji: '🏠', title: 'Home & daily life',
+  rule: 'Casa y tareas B1: detached house, cottage, balcony, furniture/appliances (washing machine, dishwasher); tareas: do the ironing, tidy up, vacuum, do the washing-up.',
+  items: [
+    { id: 'g22_1', q: 'I need to ___ the floor. It\'s very dirty.', options: ['vacuum', 'iron', 'cook'], answer: 0, explain: 'Vacuum = pasar la aspiradora.' },
+    { id: 'g22_2', q: 'Can you help me ___ up your room?', options: ['tidy', 'make', 'do'], answer: 0, explain: 'Tidy up = ordenar.' },
+    { id: 'g22_3', q: 'I put the dirty clothes in the ___.', options: ['washing machine', 'dishwasher', 'fridge'], answer: 0, explain: 'Washing machine = lavadora.' },
+    { id: 'g22_4', q: 'After dinner, I\'ll do the ___.', options: ['washing-up', 'ironing', 'shopping'], answer: 0, explain: 'Do the washing-up = fregar los platos.' },
+    { id: 'g22_5', q: 'They live in a ___ house with no neighbours attached.', options: ['detached', 'crowded', 'tiny'], answer: 0, explain: 'Detached house = casa independiente.' },
+    { id: 'g22_6', q: 'We have breakfast on the ___ when the weather is nice.', options: ['balcony', 'roof', 'entrance'], answer: 0, explain: 'Balcony = balcón.' },
+    { id: 'g22_7', q: 'I hate doing the ___. I don\'t like ironing shirts.', options: ['ironing', 'cooking', 'vacuum'], answer: 0, explain: 'Do the ironing = planchar.' },
+    { id: 'g22_8', q: 'Put the plates in the ___ after lunch.', options: ['dishwasher', 'washing machine', 'wardrobe'], answer: 0, explain: 'Dishwasher = lavavajillas.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g23', emoji: '🏙️', title: 'City, transport & directions',
+  rule: 'Ciudad y transporte B1: pedestrian crossing, roundabout, pavement, suburbs; traffic jam, rush hour, fare, delay; miss vs lose.',
+  items: [
+    { id: 'g23_1', q: 'We were late because there was a terrible ___.', options: ['traffic jam', 'rush hour', 'fare'], answer: 0, explain: 'Traffic jam = atasco.' },
+    { id: 'g23_2', q: 'It\'s hard to get a seat during the morning ___.', options: ['rush hour', 'traffic light', 'crossing'], answer: 0, explain: 'Rush hour = hora punta.' },
+    { id: 'g23_3', q: 'How much is the bus ___?', options: ['fare', 'fee', 'price'], answer: 0, explain: 'Fare = precio del transporte.' },
+    { id: 'g23_4', q: 'You must stop at the ___.', options: ['pedestrian crossing', 'pavement', 'suburb'], answer: 0, explain: 'Pedestrian crossing = paso de peatones.' },
+    { id: 'g23_5', q: 'Walk on the ___, not in the road.', options: ['pavement', 'roundabout', 'lane'], answer: 0, explain: 'Pavement = acera.' },
+    { id: 'g23_6', q: 'Go straight on at the ___.', options: ['roundabout', 'pavement', 'suburb'], answer: 0, explain: 'Roundabout = rotonda.' },
+    { id: 'g23_7', q: 'We ___ the bus because we arrived late.', options: ['missed', 'lost', 'forgot'], answer: 0, explain: 'Miss = perder (por llegar tarde).' },
+    { id: 'g23_8', q: 'I ___ my ticket and had to buy another one.', options: ['lost', 'missed', 'left'], answer: 0, explain: 'Lose = perder un objeto.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g24', emoji: '🍽️', title: 'Food, drink & restaurants',
+  rule: 'Comida B1: boiled, fried, grilled, baked, roast, raw; sabores: spicy, sour, bitter; restaurante: starter, main course, bill, tip, book a table.',
+  items: [
+    { id: 'g24_1', q: 'I\'d like to ___ a table for two for tonight.', options: ['book', 'order', 'ask'], answer: 0, explain: 'Book a table = reservar mesa.' },
+    { id: 'g24_2', q: 'Could we have the ___, please?', options: ['bill', 'receipt', 'salary'], answer: 0, explain: 'Bill = cuenta en restaurante.' },
+    { id: 'g24_3', q: 'This curry is too ___. It burns my mouth!', options: ['spicy', 'sweet', 'plain'], answer: 0, explain: 'Spicy = picante.' },
+    { id: 'g24_4', q: 'I prefer ___ chicken, not fried.', options: ['grilled', 'raw', 'sour'], answer: 0, explain: 'Grilled = a la plancha.' },
+    { id: 'g24_5', q: 'For a ___, I\'ll have soup.', options: ['starter', 'tip', 'dessert'], answer: 0, explain: 'Starter = entrante.' },
+    { id: 'g24_6', q: 'We left a ___ for the waiter because the service was great.', options: ['tip', 'bill', 'coin'], answer: 0, explain: 'Tip = propina.' },
+    { id: 'g24_7', q: 'These lemons taste very ___.', options: ['sour', 'bitter', 'spicy'], answer: 0, explain: 'Sour = ácido/agrio.' },
+    { id: 'g24_8', q: 'I don\'t like ___ fish. I prefer it cooked.', options: ['raw', 'baked', 'boiled'], answer: 0, explain: 'Raw = crudo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g25', emoji: '🛍️', title: 'Shopping & money',
+  rule: 'Compras y dinero B1: receipt, refund, discount, bargain, cash, contactless; verbos: afford, borrow vs lend, save up, waste, owe, charge.',
+  items: [
+    { id: 'g25_1', q: 'Can I pay in ___ or by card?', options: ['cash', 'receipt', 'refund'], answer: 0, explain: 'Cash = efectivo.' },
+    { id: 'g25_2', q: 'I got a 20% ___ on these shoes.', options: ['discount', 'refund', 'receipt'], answer: 0, explain: 'Discount = descuento.' },
+    { id: 'g25_3', q: 'Keep the ___ in case you want to return it.', options: ['receipt', 'bill', 'bargain'], answer: 0, explain: 'Receipt = recibo/ticket de compra.' },
+    { id: 'g25_4', q: 'I can\'t ___ a new phone right now.', options: ['afford', 'spend', 'charge'], answer: 0, explain: 'Afford = permitirse (económicamente).' },
+    { id: 'g25_5', q: 'Can you ___ me some money until tomorrow?', options: ['lend', 'borrow', 'owe'], answer: 0, explain: 'Lend = prestar (a alguien).' },
+    { id: 'g25_6', q: 'I need to ___ some money from my sister.', options: ['borrow', 'lend', 'save'], answer: 0, explain: 'Borrow = pedir prestado.' },
+    { id: 'g25_7', q: 'I\'m ___ up for a new laptop.', options: ['saving', 'paying', 'charging'], answer: 0, explain: 'Save up = ahorrar.' },
+    { id: 'g25_8', q: 'You ___ me 10 euros. Remember?', options: ['owe', 'lend', 'waste'], answer: 0, explain: 'Owe = deber (dinero).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g26', emoji: '🎓', title: 'Education & studies',
+  rule: 'Educación B1: subjects, canteen, laboratory, lecture hall, curriculum, term, degree, scholarship; exámenes: pass, fail, revise, cheat.',
+  items: [
+    { id: 'g26_1', q: 'I need to ___ for the exam tonight.', options: ['revise', 'pass', 'fail'], answer: 0, explain: 'Revise = repasar (UK).' },
+    { id: 'g26_2', q: 'If you don\'t study, you might ___ the exam.', options: ['fail', 'pass', 'revise'], answer: 0, explain: 'Fail = suspender.' },
+    { id: 'g26_3', q: 'She worked hard and managed to ___ all her exams.', options: ['pass', 'revise', 'fail'], answer: 0, explain: 'Pass = aprobar.' },
+    { id: 'g26_4', q: 'He got a ___ to study at university.', options: ['scholarship', 'degree', 'term'], answer: 0, explain: 'Scholarship = beca.' },
+    { id: 'g26_5', q: 'The school ___ includes maths, science and languages.', options: ['curriculum', 'timetable', 'subject'], answer: 0, explain: 'Curriculum = plan de estudios.' },
+    { id: 'g26_6', q: 'We have lunch in the school ___.', options: ['canteen', 'laboratory', 'library'], answer: 0, explain: 'Canteen = comedor.' },
+    { id: 'g26_7', q: 'Students must not ___ in exams.', options: ['cheat', 'revise', 'pass'], answer: 0, explain: 'Cheat = hacer trampa/copiar.' },
+    { id: 'g26_8', q: 'The autumn ___ starts in September.', options: ['term', 'degree', 'lesson'], answer: 0, explain: 'Term = trimestre/periodo académico.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g27', emoji: '💼', title: 'Work & professions',
+  rule: 'Trabajo B1: full-time, part-time, shift, salary vs wages, retire, resign; selección: CV, interview, apply for, experience, qualifications.',
+  items: [
+    { id: 'g27_1', q: 'She works ___, from 9 to 5, Monday to Friday.', options: ['full-time', 'part-time', 'shift'], answer: 0, explain: 'Full-time = a tiempo completo.' },
+    { id: 'g27_2', q: 'I only work mornings; it\'s a ___ job.', options: ['part-time', 'full-time', 'temporary'], answer: 0, explain: 'Part-time = a tiempo parcial.' },
+    { id: 'g27_3', q: 'He wants to ___ for a job as a designer.', options: ['apply', 'work', 'make'], answer: 0, explain: 'Apply for = solicitar.' },
+    { id: 'g27_4', q: 'I have a job ___ tomorrow morning.', options: ['interview', 'salary', 'degree'], answer: 0, explain: 'Job interview = entrevista de trabajo.' },
+    { id: 'g27_5', q: 'She gets a good ___ every month.', options: ['salary', 'fare', 'bill'], answer: 0, explain: 'Salary = sueldo mensual.' },
+    { id: 'g27_6', q: 'He decided to ___ because he didn\'t like his boss.', options: ['resign', 'retire', 'apply'], answer: 0, explain: 'Resign = dimitir.' },
+    { id: 'g27_7', q: 'My grandfather will ___ next year at 65.', options: ['retire', 'resign', 'quit'], answer: 0, explain: 'Retire = jubilarse.' },
+    { id: 'g27_8', q: 'You need the right ___ for this position.', options: ['qualifications', 'timetables', 'subjects'], answer: 0, explain: 'Qualifications = cualificaciones.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g28', emoji: '✈️', title: 'Travel & holidays',
+  rule: 'Viajes B1: campsite, youth hostel, full board; aeropuerto: boarding pass, customs, luggage, departure lounge, delay; sightseeing, souvenir, abroad.',
+  items: [
+    { id: 'g28_1', q: 'Show your ___ before you get on the plane.', options: ['boarding pass', 'receipt', 'ticket office'], answer: 0, explain: 'Boarding pass = tarjeta de embarque.' },
+    { id: 'g28_2', q: 'We had to wait in the ___ before the flight.', options: ['departure lounge', 'customs', 'platform'], answer: 0, explain: 'Departure lounge = sala de embarque.' },
+    { id: 'g28_3', q: 'Our flight had a two-hour ___.', options: ['delay', 'fare', 'journey'], answer: 0, explain: 'Delay = retraso.' },
+    { id: 'g28_4', q: 'They checked our bags at ___.', options: ['customs', 'boarding', 'luggage'], answer: 0, explain: 'Customs = aduana.' },
+    { id: 'g28_5', q: 'We stayed at a ___ because it was cheap for young travellers.', options: ['youth hostel', 'cottage', 'resort'], answer: 0, explain: 'Youth hostel = albergue juvenil.' },
+    { id: 'g28_6', q: 'The hotel price includes ___: breakfast, lunch and dinner.', options: ['full board', 'half board', 'single room'], answer: 0, explain: 'Full board = pensión completa.' },
+    { id: 'g28_7', q: 'We went ___ around the city and visited famous places.', options: ['sightseeing', 'abroad', 'camping'], answer: 0, explain: 'Sightseeing = hacer turismo.' },
+    { id: 'g28_8', q: 'I bought a small ___ to remember my trip.', options: ['souvenir', 'luggage', 'passport'], answer: 0, explain: 'Souvenir = recuerdo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g29', emoji: '🏅', title: 'Sports & free time',
+  rule: 'Deportes y ocio B1: court, pitch, track, racket, helmet; verbos play/go/do; win vs beat, score, train; hobbies: photography, board games, DIY.',
+  items: [
+    { id: 'g29_1', q: 'We play tennis on a ___.', options: ['court', 'pitch', 'track'], answer: 0, explain: 'Court = cancha (tenis/baloncesto).' },
+    { id: 'g29_2', q: 'The football match was on the ___.', options: ['pitch', 'court', 'pool'], answer: 0, explain: 'Pitch = campo (fútbol/rugby).' },
+    { id: 'g29_3', q: 'You need a ___ to play tennis.', options: ['racket', 'bat', 'helmet'], answer: 0, explain: 'Racket = raqueta.' },
+    { id: 'g29_4', q: 'She ___ swimming twice a week.', options: ['goes', 'plays', 'does'], answer: 0, explain: 'Go + deporte/actividad -ing: go swimming.' },
+    { id: 'g29_5', q: 'He ___ football every Saturday.', options: ['plays', 'goes', 'does'], answer: 0, explain: 'Play + deportes de equipo/pelota.' },
+    { id: 'g29_6', q: 'I ___ yoga to relax.', options: ['do', 'play', 'go'], answer: 0, explain: 'Do + actividades (yoga, karate, exercise).' },
+    { id: 'g29_7', q: 'Our team ___ the match 2-1.', options: ['won', 'beat', 'scored'], answer: 0, explain: 'Win = ganar (un partido/cosa). Beat = ganar a alguien.' },
+    { id: 'g29_8', q: 'She ___ a goal in the last minute.', options: ['scored', 'won', 'beat'], answer: 0, explain: 'Score = marcar (un gol/punto).' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g30', emoji: '🎬', title: 'Entertainment, cinema & music',
+  rule: 'Entretenimiento B1: cast, plot, soundtrack, audience, performance, review; música: band, lyrics, concert, instrument; novela, author, chapter.',
+  items: [
+    { id: 'g30_1', q: 'The film has an amazing ___. All the actors were great.', options: ['cast', 'plot', 'scene'], answer: 0, explain: 'Cast = reparto.' },
+    { id: 'g30_2', q: 'The ___ was exciting, but the ending was weak.', options: ['plot', 'soundtrack', 'audience'], answer: 0, explain: 'Plot = trama.' },
+    { id: 'g30_3', q: 'The ___ of the film was written by a famous composer.', options: ['soundtrack', 'lyrics', 'script'], answer: 0, explain: 'Soundtrack = banda sonora.' },
+    { id: 'g30_4', q: 'The ___ clapped loudly at the end of the show.', options: ['audience', 'cast', 'band'], answer: 0, explain: 'Audience = público.' },
+    { id: 'g30_5', q: 'I read a ___ of the new film before watching it.', options: ['review', 'chapter', 'headline'], answer: 0, explain: 'Review = reseña/crítica.' },
+    { id: 'g30_6', q: 'The singer forgot the ___ during the song.', options: ['lyrics', 'plot', 'instruments'], answer: 0, explain: 'Lyrics = letra de una canción.' },
+    { id: 'g30_7', q: 'We went to a live ___ last night.', options: ['concert', 'channel', 'broadcast'], answer: 0, explain: 'Concert = concierto.' },
+    { id: 'g30_8', q: 'The book has twelve ___.', options: ['chapters', 'novels', 'authors'], answer: 0, explain: 'Chapter = capítulo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g31', emoji: '📱', title: 'Technology & communication',
+  rule: 'Tecnología B1: upload, download, attachment, password, social media, wireless, link, crash; comunicación: keep in touch, text, chat.',
+  items: [
+    { id: 'g31_1', q: 'I can\'t open the ___. Can you send it again?', options: ['attachment', 'password', 'headline'], answer: 0, explain: 'Attachment = archivo adjunto.' },
+    { id: 'g31_2', q: 'You need a ___ to log in.', options: ['password', 'link', 'channel'], answer: 0, explain: 'Password = contraseña.' },
+    { id: 'g31_3', q: 'I\'m going to ___ this photo to Instagram.', options: ['upload', 'download', 'crash'], answer: 0, explain: 'Upload = subir.' },
+    { id: 'g31_4', q: 'Click on this ___ to visit the website.', options: ['link', 'attachment', 'screen'], answer: 0, explain: 'Link = enlace.' },
+    { id: 'g31_5', q: 'My computer ___ and I lost my work.', options: ['crashed', 'uploaded', 'downloaded'], answer: 0, explain: 'Crash = fallar/bloquearse.' },
+    { id: 'g31_6', q: 'We use ___ to keep in touch with friends.', options: ['social media', 'headlines', 'attachments'], answer: 0, explain: 'Social media = redes sociales.' },
+    { id: 'g31_7', q: 'You can ___ the app for free.', options: ['download', 'upload', 'crash'], answer: 0, explain: 'Download = descargar.' },
+    { id: 'g31_8', q: 'I\'ll ___ you the address by message.', options: ['text', 'upload', 'broadcast'], answer: 0, explain: 'Text = enviar mensaje de texto.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g32', emoji: '📰', title: 'Media & the news',
+  rule: 'Medios B1: headline, journalist, broadcast, documentary, commercial, channel, current affairs, article.',
+  items: [
+    { id: 'g32_1', q: 'The ___ of the article was very shocking.', options: ['headline', 'journalist', 'broadcast'], answer: 0, explain: 'Headline = titular.' },
+    { id: 'g32_2', q: 'A ___ writes news stories for newspapers.', options: ['journalist', 'presenter', 'actor'], answer: 0, explain: 'Journalist = periodista.' },
+    { id: 'g32_3', q: 'The match will be ___ live on TV.', options: ['broadcast', 'printed', 'uploaded'], answer: 0, explain: 'Broadcast = emitir/transmitir.' },
+    { id: 'g32_4', q: 'I watched a ___ about climate change.', options: ['documentary', 'commercial', 'cartoon'], answer: 0, explain: 'Documentary = documental.' },
+    { id: 'g32_5', q: 'There are too many ___ during this TV show.', options: ['commercials', 'channels', 'articles'], answer: 0, explain: 'Commercial = anuncio publicitario.' },
+    { id: 'g32_6', q: 'Which ___ is the news on?', options: ['channel', 'headline', 'journalist'], answer: 0, explain: 'Channel = canal.' },
+    { id: 'g32_7', q: 'I\'m interested in ___ like politics and the economy.', options: ['current affairs', 'cartoons', 'lyrics'], answer: 0, explain: 'Current affairs = actualidad.' },
+    { id: 'g32_8', q: 'She wrote an interesting ___ about healthy eating.', options: ['article', 'headline', 'broadcast'], answer: 0, explain: 'Article = artículo.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g33', emoji: '🩺', title: 'Health, body & medicine',
+  rule: 'Salud B1: sore throat, cough, headache, flu, fever; lesiones: sprain, bruise, bleed; atención: prescription, treatment, chemist\'s, recover, injury vs wound.',
+  items: [
+    { id: 'g33_1', q: 'I have a ___ and I can\'t stop coughing.', options: ['sore throat', 'bruise', 'prescription'], answer: 0, explain: 'Sore throat = dolor de garganta.' },
+    { id: 'g33_2', q: 'The doctor gave me a ___ for antibiotics.', options: ['prescription', 'receipt', 'appointment'], answer: 0, explain: 'Prescription = receta médica.' },
+    { id: 'g33_3', q: 'It took her two weeks to ___ from the flu.', options: ['recover', 'hurt', 'bleed'], answer: 0, explain: 'Recover = recuperarse.' },
+    { id: 'g33_4', q: 'He has a high ___ and feels very hot.', options: ['fever', 'bruise', 'wound'], answer: 0, explain: 'Fever = fiebre.' },
+    { id: 'g33_5', q: 'She fell and got a big ___ on her leg.', options: ['bruise', 'cough', 'fever'], answer: 0, explain: 'Bruise = moratón.' },
+    { id: 'g33_6', q: 'I twisted my ankle and I think I ___ it.', options: ['sprained', 'bruised', 'prescribed'], answer: 0, explain: 'Sprain = torcerse/esguince.' },
+    { id: 'g33_7', q: 'You can buy painkillers at the ___.', options: ['chemist\'s', 'surgery', 'gym'], answer: 0, explain: 'Chemist\'s = farmacia (UK).' },
+    { id: 'g33_8', q: 'It was a serious ___, but the wound was small.', options: ['injury', 'illness', 'fever'], answer: 0, explain: 'Injury = lesión (por accidente). Wound = herida/corte.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g34', emoji: '🌦️', title: 'Weather, seasons & disasters',
+  rule: 'Clima B1: fog, thunder, lightning, gale, heatwave, flood, drought, forecast; temperatura: freezing, mild, humid.',
+  items: [
+    { id: 'g34_1', q: 'The weather ___ says it will rain tomorrow.', options: ['forecast', 'report', 'news'], answer: 0, explain: 'Forecast = pronóstico.' },
+    { id: 'g34_2', q: 'We couldn\'t see the road because of the thick ___.', options: ['fog', 'heat', 'wind'], answer: 0, explain: 'Fog = niebla.' },
+    { id: 'g34_3', q: 'There was ___ and lightning during the storm.', options: ['thunder', 'flood', 'breeze'], answer: 0, explain: 'Thunder = trueno.' },
+    { id: 'g34_4', q: 'The ___ destroyed several houses near the river.', options: ['flood', 'drought', 'fog'], answer: 0, explain: 'Flood = inundación.' },
+    { id: 'g34_5', q: 'There has been no rain for months; it\'s a ___.', options: ['drought', 'heatwave', 'gale'], answer: 0, explain: 'Drought = sequía.' },
+    { id: 'g34_6', q: 'It was ___ cold last night, below zero.', options: ['freezing', 'mild', 'humid'], answer: 0, explain: 'Freezing = helado.' },
+    { id: 'g34_7', q: 'The weather is warm but not hot; it\'s ___.', options: ['mild', 'freezing', 'foggy'], answer: 0, explain: 'Mild = templado/suave.' },
+    { id: 'g34_8', q: 'A ___ is a period of very hot weather.', options: ['heatwave', 'gale', 'flood'], answer: 0, explain: 'Heatwave = ola de calor.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g35', emoji: '🌿', title: 'Nature & environment',
+  rule: 'Naturaleza y medio ambiente B1: cliff, valley, coast, rainforest, waterfall; pollution, global warming, recycle, endangered species, renewable energy.',
+  items: [
+    { id: 'g35_1', q: 'They walked along the ___ and enjoyed the sea view.', options: ['coast', 'valley', 'cliff'], answer: 0, explain: 'Coast = costa.' },
+    { id: 'g35_2', q: 'The river runs through a beautiful ___.', options: ['valley', 'cliff', 'desert'], answer: 0, explain: 'Valley = valle.' },
+    { id: 'g35_3', q: 'We should ___ paper and plastic.', options: ['recycle', 'pollute', 'waste'], answer: 0, explain: 'Recycle = reciclar.' },
+    { id: 'g35_4', q: 'Air ___ is a serious problem in big cities.', options: ['pollution', 'recycling', 'nature'], answer: 0, explain: 'Pollution = contaminación.' },
+    { id: 'g35_5', q: 'Tigers are an ___ species.', options: ['endangered', 'dangerous', 'wildly'], answer: 0, explain: 'Endangered species = especie en peligro de extinción.' },
+    { id: 'g35_6', q: '___ is causing temperatures to rise.', options: ['Global warming', 'A forecast', 'A flood'], answer: 0, explain: 'Global warming = calentamiento global.' },
+    { id: 'g35_7', q: 'Solar power is a type of ___ energy.', options: ['renewable', 'polluted', 'endangered'], answer: 0, explain: 'Renewable energy = energía renovable.' },
+    { id: 'g35_8', q: 'We saw a beautiful ___ falling down the rocks.', options: ['waterfall', 'cliff', 'coast'], answer: 0, explain: 'Waterfall = cascada.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g36', emoji: '🏛️', title: 'Services, laws & society',
+  rule: 'Servicios y sociedad B1: post office, town hall, bank account; crimen básico: thief, burglary, witness, fine, steal vs rob; normas: allowed, banned, permission.',
+  items: [
+    { id: 'g36_1', q: 'I need to go to the ___ to send this parcel.', options: ['post office', 'town hall', 'bank'], answer: 0, explain: 'Post office = oficina de correos.' },
+    { id: 'g36_2', q: 'You can get information at the ___.', options: ['town hall', 'chemist\'s', 'post office'], answer: 0, explain: 'Town hall = ayuntamiento.' },
+    { id: 'g36_3', q: 'Someone broke into the house. It was a ___.', options: ['burglary', 'fine', 'permission'], answer: 0, explain: 'Burglary = robo en una casa (allanamiento).' },
+    { id: 'g36_4', q: 'The police spoke to a ___ who saw the accident.', options: ['witness', 'thief', 'judge'], answer: 0, explain: 'Witness = testigo.' },
+    { id: 'g36_5', q: 'He had to pay a ___ for parking illegally.', options: ['fine', 'fee', 'fare'], answer: 0, explain: 'Fine = multa.' },
+    { id: 'g36_6', q: 'Someone ___ my bike yesterday. (took my thing)', options: ['stole', 'robbed', 'broke'], answer: 0, explain: 'Steal = robar una cosa. Rob = robar a un lugar/persona.' },
+    { id: 'g36_7', q: 'The bank was ___ last night. (robbery)', options: ['robbed', 'stolen', 'fined'], answer: 0, explain: 'Rob = robar (un banco/persona/lugar).' },
+    { id: 'g36_8', q: 'Smoking is ___ in this building.', options: ['banned', 'allowed', 'permitted'], answer: 0, explain: 'Banned = prohibido.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g37', emoji: '🧱', title: 'Collocations: make, do, take, get',
+  rule: 'Collocations esenciales B1: make a mistake/decision/effort; do homework/research/a favour; take part/place/care; get lost/better/married.',
+  items: [
+    { id: 'g37_1', q: 'I made a ___ on the test.', options: ['mistake', 'homework', 'favour'], answer: 0, explain: 'Make a mistake = cometer un error.' },
+    { id: 'g37_2', q: 'Can you do me a ___?', options: ['favour', 'part', 'care'], answer: 0, explain: 'Do someone a favour = hacer un favor.' },
+    { id: 'g37_3', q: 'She wants to take ___ in the competition.', options: ['part', 'care', 'place'], answer: 0, explain: 'Take part in = participar.' },
+    { id: 'g37_4', q: 'We got ___ in the city centre.', options: ['lost', 'better', 'married'], answer: 0, explain: 'Get lost = perderse.' },
+    { id: 'g37_5', q: 'I need to do some ___ before buying a car.', options: ['research', 'decision', 'effort'], answer: 0, explain: 'Do research = investigar.' },
+    { id: 'g37_6', q: 'He made a big ___ to finish on time.', options: ['effort', 'homework', 'part'], answer: 0, explain: 'Make an effort = hacer un esfuerzo.' },
+    { id: 'g37_7', q: 'Take ___ when you cross the road.', options: ['care', 'part', 'place'], answer: 0, explain: 'Take care = tener cuidado.' },
+    { id: 'g37_8', q: 'She got ___ last summer. The wedding was beautiful.', options: ['married', 'lost', 'worse'], answer: 0, explain: 'Get married = casarse.' }
+  ]
+});
+
+DATA.grammar.topics.push({
+  id: 'g38', emoji: '🔤', title: 'Word formation (prefixes & suffixes)',
+  rule: 'Formación de palabras B1: sustantivos (-ment, -tion, -ness, -ity), adjetivos (-ful, -less, -ous, -able, -ed/-ing), opuestos (un-, im-, in-, dis-, il-).',
+  items: [
+    { id: 'g38_1', q: 'The film was very ___. I really enjoyed it.', options: ['enjoyable', 'enjoyment', 'enjoyful'], answer: 0, explain: '-able forma adjetivo: enjoyable.' },
+    { id: 'g38_2', q: 'His ___ made everyone laugh. (kind)', options: ['kindness', 'kindful', 'unkindness'], answer: 0, explain: '-ness forma sustantivo: kindness.' },
+    { id: 'g38_3', q: 'It\'s ___ to drive without a seatbelt.', options: ['dangerous', 'danger', 'endanger'], answer: 0, explain: '-ous forma adjetivo: dangerous.' },
+    { id: 'g38_4', q: 'I think this answer is ___. (correct)', options: ['incorrect', 'uncorrect', 'discorrect'], answer: 0, explain: 'Prefijo negativo: incorrect.' },
+    { id: 'g38_5', q: 'She was very ___ when she lost her phone. (happy)', options: ['unhappy', 'inhappy', 'dishappy'], answer: 0, explain: 'Prefijo negativo: unhappy.' },
+    { id: 'g38_6', q: 'The ___ of this book is famous. (invent)', options: ['inventor', 'invention', 'inventive'], answer: 0, explain: '-ion/-or: invention (cosa) / inventor (persona). Aquí elige la forma correcta según contexto: The invention of...' },
+    { id: 'g38_7', q: 'This exercise is ___. I can\'t do it. (possible)', options: ['impossible', 'unpossible', 'dispossible'], answer: 0, explain: 'Prefijo negativo: impossible.' },
+    { id: 'g38_8', q: 'He gave me a very ___ present. (use)', options: ['useful', 'useless', 'used'], answer: 0, explain: '-ful = con cualidad: useful.' }
+  ]
+});
+
 
 /* =========================================================
    METADATOS, RÚBRICAS Y PUNTUACIÓN · B1 Preliminary

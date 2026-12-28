@@ -558,6 +558,9 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const KEYS = { history: 'b2first_history_v1', draft: 'b2first_draft_v1', prefs: 'b2first_prefs_v1' };
+const GRADE_SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbydjdYRxBBMitU2AK1Z9xQ_sozAYv6pZ9epP2vGe0NmsQQqaAHwyoS-4B8PeX7C5kwg5Q/exec';
+let gradeIdentity = null;
+let gradeSubmissionQueue = Promise.resolve();
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 function esc(v) {
@@ -2601,6 +2604,8 @@ function renderExamSection() {
   $('#btnSubmitSection').textContent = out.submit;
   const content = $('#examContent');
   content.innerHTML = out.html;
+  content.insertAdjacentHTML('beforeend', '<div class="btn-row no-print" style="justify-content:center;margin:28px 0;padding:16px;border-top:1px solid var(--border)"><button type="button" class="btn primary lg" id="btnFinishAtEnd">' + esc(out.submit) + '</button></div>');
+  $('#btnFinishAtEnd', content).addEventListener('click', () => submitCurrentSection(false));
   $$('textarea[data-writing]', content).forEach(t => updateWordCount(t.dataset.writing));
   renderPalette();
   refreshAudioButtons();
@@ -2701,7 +2706,15 @@ function warnUnload(e) {
   }
 }
 function quitExam() {
+  const attempt = state.attempt;
   if (!leaveExamIfNeeded()) return;
+  if (attempt) {
+    if (attempt.kind === 'full' && attempt.section) {
+      const ids = Array.isArray(state.renderedIds) ? state.renderedIds : [];
+      if (ids.length && countUnanswered(ids) < ids.length) markCompletedExamSection(attempt, attempt.section);
+    }
+    sendGradeProgress(attempt, true);
+  }
   goHome();
 }
 
@@ -2712,6 +2725,9 @@ function submitCurrentSection(auto) {
     let un = (a.section === 'reading' || a.section === 'listening') ? countUnanswered(state.renderedIds) : 0;
     if (a.section === 'reading') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Reading. ¿Entregar?' : '¿Entregar Reading & Use of English?')) return;
+      Timer.stop();
+      markCompletedExamSection(a, 'reading');
+      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'listening';
       a.remainingMs = null;
@@ -2720,6 +2736,9 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else if (a.section === 'listening') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Listening. ¿Entregar?' : '¿Entregar Listening?')) return;
+      Timer.stop();
+      markCompletedExamSection(a, 'listening');
+      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'speaking';
       a.remainingMs = null;
@@ -2728,6 +2747,7 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else {
       if (!auto && !confirm('¿Finalizar el examen y ver resultados?')) return;
+      markCompletedExamSection(a, 'speaking');
       finishFullExam(a, auto);
     }
   } else if (a.kind === 'practice') {
@@ -2743,6 +2763,7 @@ function finishFullExam(a, auto) {
   a.section = null;
   a.deadline = null;
   a.date = a.date || new Date().toISOString();
+  sendGradeProgress(a, !auto);
   state.attempt = null;
   state.target = null;
   clearDraft();
@@ -2750,7 +2771,7 @@ function finishFullExam(a, auto) {
   upsertHistory(a);
   window.removeEventListener('beforeunload', warnUnload);
   state.submitting = false;
-  showResults(a);
+  showResults(a, true);
   if (auto) toast('Se acabó el tiempo: la sección se ha entregado automáticamente.', 3800);
 }
 function finishPractice(a) {
@@ -2760,12 +2781,13 @@ function finishPractice(a) {
   Timer.stop();
   a.done = true;
   a.date = new Date().toISOString();
+  sendGradeProgress(a, true);
   state.attempt = null;
   state.target = null;
   Rec.reset();
   upsertHistory(a);
   state.submitting = false;
-  showResults(a);
+  showResults(a, true);
 }
 function countUnanswered(ids) {
   const t = state.target;
@@ -3032,7 +3054,7 @@ function grammarReviewHTML(attempt) {
   return html;
 }
 
-function showResults(attempt) {
+function showResults(attempt, allowGradeRegistration = false) {
   stopAllAudio();
   Timer.stop();
   Rec.reset();
@@ -3040,14 +3062,27 @@ function showResults(attempt) {
   state.target = null;
   const a = normalizeAttempt(attempt) || attempt;
   state.resultsAttempt = a;
-  renderResults(a);
+  renderResults(a, allowGradeRegistration);
 }
-function renderResults(attempt) {
+function renderResults(attempt, allowGradeRegistration = false) {
   const s = computeSummary(attempt);
   attempt.summary = s;
   const body = $('#resultsBody');
   if (!body) return;
-  let html = '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
+  let html = '';
+  if (allowGradeRegistration) {
+    const identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : { name: '', email: '' };
+    html += '<form id="gradeRegistrationForm" class="res-block no-print" style="margin-bottom:16px">'
+      + '<h3>Guardar o actualizar avance en Google Sheets</h3>'
+      + '<p class="muted small" style="margin:8px 0 12px">El nombre es obligatorio y el correo es opcional. Los avances de este intento se actualizan en una sola fila.</p>'
+      + '<label for="gradeStudentName">Nombre</label>'
+      + '<input id="gradeStudentName" name="name" type="text" autocomplete="name" maxlength="100" required value="' + esc(identity.name) + '" style="display:block;width:min(100%,420px);margin:6px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
+      + '<label for="gradeStudentEmail">Correo electrónico (opcional)</label>'
+      + '<input id="gradeStudentEmail" name="email" type="email" autocomplete="email" value="' + esc(identity.email) + '" style="display:block;width:min(100%,420px);margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
+      + '<div class="btn-row"><button type="submit" class="btn primary" id="btnRegisterGrade">Guardar / actualizar</button>'
+      + '<span id="gradeSubmitStatus" class="fineprint" role="status" aria-live="polite"></span></div></form>';
+  }
+  html += '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
   html += '<div class="btn-row no-print" style="margin:0 0 16px">'
     + '<button type="button" class="btn primary" id="btnPrintReport">🖨️ Imprimir informe</button>'
     + '<button type="button" class="btn" id="btnResultsHome">Volver al inicio</button>'
@@ -3075,6 +3110,7 @@ function renderResults(attempt) {
   body.innerHTML = html;
   showView('results');
   bindResultsButtons(attempt);
+  if (allowGradeRegistration) bindGradeRegistration(attempt);
 }
 function bindResultsButtons(attempt) {
   const p = $('#btnPrintReport');
@@ -3083,6 +3119,141 @@ function bindResultsButtons(attempt) {
   if (h) h.addEventListener('click', goHome);
   const hi = $('#btnResultsHistory');
   if (hi) hi.addEventListener('click', openHistory);
+}
+function bindGradeRegistration(attempt) {
+  const form = $('#gradeRegistrationForm');
+  if (!form) return;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const nameField = $('#gradeStudentName', form);
+    const emailField = $('#gradeStudentEmail', form);
+    const name = nameField.value.trim();
+    nameField.setCustomValidity(name ? '' : 'Escribe el nombre del estudiante.');
+    emailField.value = emailField.value.trim();
+    if (!form.reportValidity()) return;
+    gradeIdentity = { attemptId: attempt.id, name, email: emailField.value };
+    sendGradePayload(attempt, gradeIdentity, $('#btnRegisterGrade', form), $('#gradeSubmitStatus', form));
+  });
+}
+function markCompletedExamSection(attempt, section) {
+  const sections = ['reading', 'listening', 'speaking'];
+  const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
+  const index = sections.indexOf(section);
+  if (index >= 0) sections.slice(0, index).forEach(name => completed.add(name));
+  completed.add(section);
+  attempt.completedSections = sections.filter(name => completed.has(name));
+}
+function gradeProgressPayload(attempt, identity) {
+  const summary = computeSummary(attempt);
+  const areas = [];
+  let stateLabel, note, score = '', percentage = '';
+
+  if (attempt.kind === 'full') {
+    const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
+    const parts = [
+      ['reading', 'Reading', summary.reading],
+      ['listening', 'Listening', summary.listening],
+      ['writing', 'Writing', summary.writing],
+      ['speaking', 'Speaking', summary.speaking]
+    ];
+    parts.forEach(([key, label, result]) => {
+      const evaluated = key === 'writing' || key === 'speaking'
+        ? result && result.complete
+        : completed.has(key);
+      if (evaluated && result && Number.isFinite(result.pct)) areas.push({ label, result });
+    });
+
+    if (summary.complete) {
+      percentage = Math.round(summary.overallPct);
+      score = summary.overallScale;
+      note = summary.grade ? summary.grade.label + ' · ' + summary.overallScale + '/190' : summary.badge;
+      stateLabel = attempt.done ? 'Completo' : 'En progreso';
+    } else {
+      percentage = areas.length
+        ? Math.round(areas.reduce((total, area) => total + area.result.pct, 0) / areas.length)
+        : '';
+      score = percentage === '' ? '' : percentage + '% parcial';
+      note = percentage === '' ? 'Sin nota evaluada todavía' : 'Parcial · ' + percentage + '% de las áreas evaluadas';
+      stateLabel = attempt.done ? 'Incompleto al finalizar' : 'En progreso';
+    }
+  } else {
+    const hasScore = summary.complete && Number.isFinite(summary.pct);
+    percentage = hasScore ? Math.round(summary.pct) : '';
+    score = hasScore && summary.raw != null && summary.max
+      ? summary.raw + '/' + summary.max
+      : (percentage === '' ? '' : percentage + '%');
+    note = summary.badge || 'Sin nota evaluada todavía';
+    stateLabel = attempt.done && summary.complete ? 'Completo' : attempt.done ? 'Incompleto al finalizar' : 'En progreso';
+    areas.push({
+      label: attempt.label || attempt.practiceKey || attempt.kind,
+      result: hasScore ? { raw: summary.raw, max: summary.max, pct: percentage } : null
+    });
+  }
+
+  const type = attempt.label || (attempt.kind === 'full' ? 'Examen completo' : attempt.kind === 'grammar' ? 'Grammar Lab' : 'Práctica');
+  const detail = areas.map(area => area.result
+    ? area.label + ': ' + (area.result.raw != null && area.result.max ? area.result.raw + '/' + area.result.max + ' · ' : '') + Math.round(area.result.pct) + '%'
+    : area.label + ': rúbrica pendiente').join('; ');
+  return {
+    estudiante: identity.name,
+    correo: identity.email,
+    tipo: 'B2 First · ' + type,
+    estado: stateLabel,
+    nota: note,
+    puntaje: score,
+    porcentaje: percentage,
+    avance: detail,
+    intentoId: attempt.id
+  };
+}
+function sendGradePayload(attempt, identity, button, status) {
+  if (button) {
+    button.disabled = true;
+    status.textContent = 'Enviando actualización…';
+  }
+  const payload = gradeProgressPayload(attempt, identity);
+  gradeSubmissionQueue = gradeSubmissionQueue.catch(() => {}).then(() => fetch(GRADE_SUBMISSION_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }));
+  gradeSubmissionQueue.then(() => {
+    if (button) {
+      button.textContent = 'Actualización enviada';
+      status.textContent = 'Confirma que la fila de este intento se actualizó en la pestaña NOTAS B2.';
+    } else {
+      toast('Se solicitó actualizar el avance en Google Sheets; verifica la fila en NOTAS B2.', 4200);
+    }
+  }).catch(() => {
+    if (button) {
+      button.disabled = false;
+      status.textContent = 'No se pudo enviar. Revisa Apps Script e inténtalo otra vez.';
+    } else {
+      toast('No se pudo enviar el avance. Revisa Apps Script.', 4200);
+    }
+  });
+}
+function sendGradeProgress(attempt, requestIdentity) {
+  let identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : null;
+  if (!identity && requestIdentity) {
+    const name = window.prompt('Para registrar el avance, escribe el nombre del estudiante. Si lo cancelas, podrás continuar sin registrar esta sección.');
+    if (name === null || !name.trim()) {
+      toast('Este avance no se registró porque falta el nombre; puedes continuar.');
+      return false;
+    }
+    let email = window.prompt('Correo electrónico opcional. Déjalo vacío si no deseas compartirlo.', '') || '';
+    email = email.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      email = '';
+      toast('El correo no parece válido; se enviará el avance sin correo.');
+    }
+    identity = { attemptId: attempt.id, name: name.trim(), email };
+    gradeIdentity = identity;
+  }
+  if (!identity) return false;
+  sendGradePayload(attempt, identity, null, null);
+  return true;
 }
 
 function ensureGrammarState() {
@@ -3098,7 +3269,7 @@ function renderGrammarHome() {
   if (!gb) return;
   const selected = new Set(g.topicIds);
   let html = '<h2 class="section-title" style="margin-top:2px">Grammar Lab B2</h2>'
-    + '<p class="muted" style="margin-bottom:14px">Selecciona los temas avanzados que deseas practicar (' + grammarCount + ' preguntas en total).</p>'
+    + '<p class="muted" style="margin-bottom:14px">Selecciona los temas avanzados que deseas practicar (' + grammarCount() + ' preguntas en total).</p>'
     + '<div class="topic-chips">' + DATA.grammar.topics.map(t =>
       '<button type="button" class="topic-chip' + (selected.has(t.id) ? ' on' : '') + '" data-topic="' + t.id + '">'
       + '<span class="tick">' + (selected.has(t.id) ? '✓' : '') + '</span><span><b>' + t.emoji + ' ' + esc(t.title) + '</b><small>' + t.items.length + ' preguntas</small></span></button>').join('')
@@ -3159,7 +3330,8 @@ function submitGrammar() {
   g.active = false;
   state.target = null;
   upsertHistory(a);
-  showResults(a);
+  sendGradeProgress(a, true);
+  showResults(a, true);
 }
 
 function openHistory() {

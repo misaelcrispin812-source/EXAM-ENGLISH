@@ -420,7 +420,7 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
           <div class="mini-stat"><b>80 min</b><span>Writing<br>2 tareas avanzadas</span></div>
           <div class="mini-stat"><b>≈ 40 min</b><span>Listening<br>4 partes · 30 preguntas</span></div>
           <div class="mini-stat"><b>≈ 14 min</b><span>Speaking<br>4 partes</span></div>
-          <div class="mini-stat accent" style="grid-column:1 / -1"><b id="statGrammar">64</b><span>Grammar Lab · preguntas avanzadas</span></div>
+          <div class="mini-stat accent" style="grid-column:1 / -1"><b id="statGrammar">448</b><span>Grammar Lab · preguntas avanzadas</span></div>
         </div>
       </div>
       <div id="resumeBanner" class="resume-banner hidden" role="status"></div>
@@ -455,8 +455,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>Gramática y vocabulario avanzado C2, con énfasis en precisión léxica, colocaciones y uso de palabras según el contexto.</p>
-          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
+          <p>8 temas avanzados C2 (inversión, condicionales mixtas, pasiva avanzada, causativos, estructuras enfáticas, gerundios/infinitivos complejos, conectores y modales de deducción).</p>
+          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -557,9 +557,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
 'use strict';
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-const KEYS = { history: 'b2first_history_v1', draft: 'b2first_draft_v1', prefs: 'b2first_prefs_v1' };
+const KEYS = { history: 'c2proficiency_history_v1', draft: 'c2proficiency_draft_v1', prefs: 'c2proficiency_prefs_v1' };
 const GRADE_SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbydjdYRxBBMitU2AK1Z9xQ_sozAYv6pZ9epP2vGe0NmsQQqaAHwyoS-4B8PeX7C5kwg5Q/exec';
-let gradeIdentity = null;
 let gradeSubmissionQueue = Promise.resolve();
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -1799,21 +1798,46 @@ DATA.grammar.topics.push({
   ]
 });
 
-DATA.grammar.topics.push({
-  id: 'g37', emoji: '🎯', title: 'Lexical Precision in Context',
-  rule: 'C2 requiere elegir palabras por significado, colocación y contexto, no solo por traducción. Fíjate en el registro, las restricciones gramaticales y las asociaciones habituales de cada palabra.',
-  items: [
-    { id: 'g37_1', q: 'The inquiry found no evidence to ___ the witness\'s account; the footage contradicted it.', options: ['corroborate', 'undermine', 'mitigate'], answer: 0, explain: 'Corroborate = confirmar o respaldar con pruebas.' },
-    { id: 'g37_2', q: 'The new measures are intended to ___ the effects of the crisis, not eliminate it entirely.', options: ['mitigate', 'scrutinise', 'corroborate'], answer: 0, explain: 'Mitigate = reducir la gravedad o el impacto.' },
-    { id: 'g37_3', q: 'The committee will ___ every clause before approving the contract.', options: ['scrutinise', 'alleviate', 'concede'], answer: 0, explain: 'Scrutinise = examinar con mucho cuidado.' },
-    { id: 'g37_4', q: 'By omitting the results, the report may ___ the credibility of the entire study.', options: ['undermine', 'corroborate', 'alleviate'], answer: 0, explain: 'Undermine credibility = debilitar la credibilidad.' },
-    { id: 'g37_5', q: 'The policy was ___ designed as a temporary measure, yet it remained in place for decades.', options: ['ostensibly', 'unequivocally', 'sporadically'], answer: 0, explain: 'Ostensibly indica lo que se afirma o parece ser, con posible contraste con la realidad.' },
-    { id: 'g37_6', q: 'Refusing to disclose the data is ___ obstructing the investigation.', options: ['tantamount to', 'on behalf of', 'in keeping with'], answer: 0, explain: 'Be tantamount to + sustantivo/-ing = equivaler prácticamente a.' },
-    { id: 'g37_7', q: 'The ruling marked a ___ moment in the history of privacy law; the approach changed permanently.', options: ['watershed', 'fleeting', 'incidental'], answer: 0, explain: 'A watershed moment = un punto de inflexión decisivo.' },
-    { id: 'g37_8', q: 'The proposal was workable, ___ expensive.', options: ['albeit', 'whereby', 'lest'], answer: 0, explain: 'Albeit = aunque; introduce una concesión breve: workable, albeit expensive.' }
-  ]
-});
 
+DATA.grammar.topics.push({"id": "c2_208", "emoji": "📍", "title": "208. Inversión locativa y direccional tras adverbios/preposiciones de lugar (Here comes..., Out rushed..., On the hill stood...)", "rule": "<b>Inversión locativa/direccional</b>: cuando una expresión de lugar o dirección (<i>Here, There, Out, In, Up, Down, On the hill, Under the tree...</i>) encabeza la oración, el verbo va antes del sujeto si este es un <b>sustantivo</b>: <i>Here <b>comes the bus</b>. / Out <b>rushed the children</b>. / On the hill <b>stood an old castle</b>.</i><br>Si el sujeto es un <b>pronombre</b>, no hay inversión: <i>Here <b>it comes</b>. / Out <b>they rushed</b>.</i>", "items": [{"id": "c2_208_1", "q": "Here ____ the bus!", "options": ["comes", "come", "coming"], "answer": 0, "explain": "Inversión locativa con sujeto sustantivo: Here comes the bus."}, {"id": "c2_208_2", "q": "Out ____ the children when the bell rang.", "options": ["rushed", "did rush", "were rushing"], "answer": 0, "explain": "Dirección al inicio + sujeto sustantivo: verbo antes del sujeto (Out rushed the children)."}, {"id": "c2_208_3", "q": "On the hill ____ an ancient castle.", "options": ["stood", "did stood", "was stand"], "answer": 0, "explain": "Inversión locativa: On the hill stood an ancient castle."}, {"id": "c2_208_4", "q": "Here ____ comes!", "options": ["it", "comes it", "does it"], "answer": 0, "explain": "Con sujeto pronombre no se invierte: Here it comes!"}, {"id": "c2_208_5", "q": "Under the tree ____ a group of tourists.", "options": ["sat", "did sit", "was sit"], "answer": 0, "explain": "Locativo al inicio: verbo + sujeto (sat a group of tourists)."}, {"id": "c2_208_6", "q": "Up ____ into the sky.", "options": ["flew the balloon", "the balloon flew", "did flew the balloon"], "answer": 0, "explain": "Inversión direccional con sujeto sustantivo: Up flew the balloon."}, {"id": "c2_208_7", "q": "There ____ the bell — we're late!", "options": ["goes", "go", "going"], "answer": 0, "explain": "There goes the bell = ya sonó el timbre (verbo + sujeto sustantivo)."}, {"id": "c2_208_8", "q": "Into the room ____ two police officers.", "options": ["walked", "did walked", "was walking"], "answer": 0, "explain": "Dirección al inicio: Into the room walked two police officers."}]});
+
+DATA.grammar.topics.push({"id": "c2_209", "emoji": "📌", "title": "209. Inversión tras participios y adjetivos al inicio de oración (Gone are the days..., Attached is...)", "rule": "Cuando un <b>participio</b> o un <b>adjetivo</b> enfático abre la oración, el verbo <i>be</i> (u otro) va antes del sujeto: <i><b>Gone are</b> the days when... / <b>Attached is</b> a copy of my CV. / <b>Enclosed are</b> the documents. / So successful <b>was</b> the launch that...</i><br>El verbo concuerda con el sujeto que sigue.", "items": [{"id": "c2_209_1", "q": "Gone ____ the days when we had to queue for hours.", "options": ["are", "is", "was"], "answer": 0, "explain": "Participio al inicio: Gone are the days... (sujeto plural: are)."}, {"id": "c2_209_2", "q": "Attached ____ a copy of my CV for your consideration.", "options": ["is", "are", "be"], "answer": 0, "explain": "Participio al inicio + sujeto singular: Attached is a copy..."}, {"id": "c2_209_3", "q": "Enclosed ____ the documents you requested.", "options": ["are", "is", "be"], "answer": 0, "explain": "Sujeto plural (the documents): Enclosed are the documents."}, {"id": "c2_209_4", "q": "So successful ____ the launch that the product sold out in hours.", "options": ["was", "it was", "were"], "answer": 0, "explain": "Adjetivo enfático al inicio: So successful was the launch that..."}, {"id": "c2_209_5", "q": "Present at the meeting ____ the chairman and two directors.", "options": ["were", "was", "are"], "answer": 0, "explain": "Adjetivo al inicio + sujeto compuesto plural: were."}, {"id": "c2_209_6", "q": "Gone ____ the days of cheap flights.", "options": ["are", "is", "was"], "answer": 0, "explain": "The days es plural: Gone are the days."}, {"id": "c2_209_7", "q": "Listed below ____ the names of the successful candidates.", "options": ["are", "is", "be"], "answer": 0, "explain": "Sujeto plural (the names): Listed below are..."}, {"id": "c2_209_8", "q": "Included in the price ____ breakfast and dinner.", "options": ["are", "is", "be"], "answer": 0, "explain": "Sujeto compuesto (breakfast and dinner): are."}]});
+
+DATA.grammar.topics.push({"id": "c2_210", "emoji": "🔥", "title": "210. Inversión enfática tras 'So' y 'Such' (So intense was the heat..., Such was his anger...)", "rule": "Con <b>So + adjetivo/adverbio</b> o <b>Such + (adjetivo +) sustantivo</b> al inicio de la oración se invierte <b>verbo + sujeto</b>:<br><b>So intense was the heat that</b> we stayed indoors. / <b>Such was his anger that</b> he couldn't speak. / <b>So quickly did he leave that</b> nobody understood.<br>La cláusula de consecuencia va introducida por <i>that</i>.", "items": [{"id": "c2_210_1", "q": "So intense ____ the heat that we stayed indoors.", "options": ["was", "it was", "were"], "answer": 0, "explain": "So + adjetivo + was + sujeto (the heat)."}, {"id": "c2_210_2", "q": "Such ____ his anger that he couldn't speak.", "options": ["was", "it was", "were"], "answer": 0, "explain": "Such + was + sujeto (his anger)."}, {"id": "c2_210_3", "q": "So ____ was the storm that all flights were cancelled.", "options": ["severe", "severely", "severity"], "answer": 0, "explain": "So + adjetivo (severe) + was + sujeto."}, {"id": "c2_210_4", "q": "Such ____ her talent that she was offered a scholarship.", "options": ["was", "it was", "were"], "answer": 0, "explain": "Such was + sujeto singular (her talent)."}, {"id": "c2_210_5", "q": "So quickly ____ that nobody understood what had happened.", "options": ["did he leave", "he left", "he did leave"], "answer": 0, "explain": "So + adverbio + auxiliar + sujeto + verbo: So quickly did he leave..."}, {"id": "c2_210_6", "q": "So successful ____ the launch that the product sold out in hours.", "options": ["was", "it was", "were"], "answer": 0, "explain": "So + adjetivo + was + sujeto (the launch)."}, {"id": "c2_210_7", "q": "Such ____ the demand for tickets that the website crashed.", "options": ["was", "it was", "were"], "answer": 0, "explain": "Such was + sujeto (the demand)."}, {"id": "c2_210_8", "q": "So beautifully ____ that the audience rose to its feet.", "options": ["did she sing", "she sang", "she did sing"], "answer": 0, "explain": "So + adverbio (beautifully) + did + sujeto + verbo base."}]});
+
+DATA.grammar.topics.push({"id": "c2_211", "emoji": "🧱", "title": "211. Cláusulas de concesión invertidas con 'as' y 'though' (Try as he might..., Difficult though it was...)", "rule": "<b>Concesión invertida</b>: <i>adjetivo/adverbio/verbo + as/though + sujeto + verbo</i> = aunque...<br>Ej.: <b>Try as he might</b>, he couldn't open the jar. / <b>Difficult though it was</b>, we managed to finish. / <b>Exhausted as he was</b>, he refused to give up.<br>Con <i>as</i> el orden es fijo; con <i>though</i> también se puede usar la estructura normal (<i>Although it was difficult...</i>).", "items": [{"id": "c2_211_1", "q": "Try ____ he might, he couldn't open the jar.", "options": ["as", "although", "despite"], "answer": 0, "explain": "Concesión invertida: Try as he might = por mucho que lo intentara."}, {"id": "c2_211_2", "q": "Difficult ____ it was, we managed to finish on time.", "options": ["though", "although", "despite"], "answer": 0, "explain": "Adjetivo + though + sujeto + verbo: Difficult though it was."}, {"id": "c2_211_3", "q": "____ as he was, he refused to give up.", "options": ["Exhausted", "Exhausting", "Exhaust"], "answer": 0, "explain": "Participio/adjetivo + as + sujeto + verbo: Exhausted as he was..."}, {"id": "c2_211_4", "q": "Much ____ I respect your opinion, I cannot agree.", "options": ["as", "although", "despite"], "answer": 0, "explain": "Much as I respect... = aunque respeto mucho..."}, {"id": "c2_211_5", "q": "____ though she is, she never boasts about her success.", "options": ["Talented", "Talent", "Talents"], "answer": 0, "explain": "Adjetivo + though + sujeto + verbo: Talented though she is."}, {"id": "c2_211_6", "q": "____ as it may seem, the story is completely true.", "options": ["Strange", "Strangely", "Strangeness"], "answer": 0, "explain": "Strange as it may seem = por extraño que parezca."}, {"id": "c2_211_7", "q": "Try ____ you will, you'll never convince her.", "options": ["as", "although", "despite"], "answer": 0, "explain": "Try as you will = por mucho que lo intentes."}, {"id": "c2_211_8", "q": "____ though the task was, they completed it ahead of schedule.", "options": ["Difficult", "Difficulty", "Difficultly"], "answer": 0, "explain": "Adjetivo + though + sujeto + verbo (the task was)."}]});
+
+DATA.grammar.topics.push({"id": "c2_212", "emoji": "🌀", "title": "212. Construcciones concesivas con 'However + adj/adv' y 'No matter how/what/who'", "rule": "<b>However + adjetivo/adverbio + sujeto + verbo</b> = por muy... que.<br><b>No matter how/what/who/where/when + cláusula</b> = no importa cómo/qué/quién/dónde/cuándo...<br>Ej.: <b>However hard he tried</b>, he couldn't solve the puzzle. / <b>No matter what happens</b>, I'll support you. / <b>No matter who calls</b>, don't open the door.", "items": [{"id": "c2_212_1", "q": "____ hard he tried, he couldn't solve the puzzle.", "options": ["However", "Whatever", "No matter"], "answer": 0, "explain": "However + adverbio (hard) + sujeto + verbo = por mucho que."}, {"id": "c2_212_2", "q": "No matter ____ happens, I'll always support you.", "options": ["what", "how", "who"], "answer": 0, "explain": "No matter what happens = pase lo que pase."}, {"id": "c2_212_3", "q": "____ expensive the car is, he's determined to buy it.", "options": ["However", "Whatever", "Who"], "answer": 0, "explain": "However + adjetivo (expensive) + sujeto + verbo = por caro que sea."}, {"id": "c2_212_4", "q": "No matter how ____ you are, you can't lift that box alone.", "options": ["strong", "strongly", "strength"], "answer": 0, "explain": "How + adjetivo (strong) tras no matter: por fuerte que seas."}, {"id": "c2_212_5", "q": "____ well she sings, she never performs in public.", "options": ["However", "Whatever", "Who"], "answer": 0, "explain": "However + adverbio (well) + sujeto + verbo."}, {"id": "c2_212_6", "q": "No matter ____ calls, don't open the door.", "options": ["who", "how", "what"], "answer": 0, "explain": "No matter who calls = no importa quién llame."}, {"id": "c2_212_7", "q": "____ much he earns, he always spends it all.", "options": ["However", "Whatever", "Who"], "answer": 0, "explain": "However much = por mucho que (cantidad)."}, {"id": "c2_212_8", "q": "No matter how ____ the instructions are, he never reads them.", "options": ["clear", "clearly", "clarity"], "answer": 0, "explain": "How + adjetivo (clear) + be: por claras que sean las instrucciones."}]});
+
+DATA.grammar.topics.push({"id": "c2_213", "emoji": "📊", "title": "213. Estructuras de doble comparativo proporcional (The more..., the less...)", "rule": "Estructura <b>The + comparativo ..., the + comparativo ...</b> = cuanto más/menos..., más/menos...<br>Ej.: <b>The more</b> you practise, <b>the better</b> you become. / <b>The less</b> you eat, <b>the hungrier</b> you will feel. / <b>The sooner</b> you leave, <b>the earlier</b> you will arrive.<br>Ambas cláusulas llevan artículo <i>the</i> + comparativo.", "items": [{"id": "c2_213_1", "q": "The more you practise, ____ you become.", "options": ["the better", "better", "the best"], "answer": 0, "explain": "Doble comparativo: the more..., the better..."}, {"id": "c2_213_2", "q": "____ you study, the more you learn.", "options": ["The more", "More", "The most"], "answer": 0, "explain": "Primera cláusula con the + comparativo: The more you study..."}, {"id": "c2_213_3", "q": "The less you eat, ____ you will feel.", "options": ["the hungrier", "hungrier", "the hungriest"], "answer": 0, "explain": "The less..., the hungrier... (comparativo con the)."}, {"id": "c2_213_4", "q": "The higher we climbed, ____ the air became.", "options": ["the colder", "colder", "the coldest"], "answer": 0, "explain": "Paralelismo comparativo: the higher..., the colder..."}, {"id": "c2_213_5", "q": "The more she thought about it, ____ she became.", "options": ["the more worried", "more worried", "the most worried"], "answer": 0, "explain": "Comparativo de more + adjetivo con the: the more worried."}, {"id": "c2_213_6", "q": "The sooner you leave, ____ you will arrive.", "options": ["the earlier", "earlier", "the earliest"], "answer": 0, "explain": "The sooner..., the earlier..."}, {"id": "c2_213_7", "q": "The harder he worked, ____ he earned.", "options": ["the more", "more", "the most"], "answer": 0, "explain": "The harder..., the more... (cantidad)."}, {"id": "c2_213_8", "q": "The fewer mistakes you make, ____ your score will be.", "options": ["the higher", "higher", "the highest"], "answer": 0, "explain": "The fewer..., the higher... (comparativos con the)."}]});
+
+DATA.grammar.topics.push({"id": "c2_214", "emoji": "🏛️", "title": "214. Nominalización de verbos y adjetivos para densidad académica y jurídica", "rule": "La <b>nominalización</b> convierte verbos y adjetivos en sustantivos para dar densidad y registro académico/jurídico: <i>implement → implementation, fail → failure, refuse → refusal, analyse → analysis, introduce → introduction, construct → construction, attend → attention, reliable → reliability, deep → depth, succeed → success</i>.<br>Ej.: <b>The implementation of</b> the plan took several weeks. (en lugar de <i>They implemented the plan...</i>)", "items": [{"id": "c2_214_1", "q": "The ____ of the plan took several weeks. (implement)", "options": ["implementation", "implementing", "implemented"], "answer": 0, "explain": "Sustantivo de implement: implementation."}, {"id": "c2_214_2", "q": "The company's ____ was due to poor management. (fail)", "options": ["failure", "failing", "failed"], "answer": 0, "explain": "Sustantivo de fail: failure."}, {"id": "c2_214_3", "q": "His ____ to accept the offer surprised us. (refuse)", "options": ["refusal", "refusing", "refused"], "answer": 0, "explain": "Sustantivo de refuse: refusal."}, {"id": "c2_214_4", "q": "The ____ of the results will take place next week. (analyse)", "options": ["analysis", "analysing", "analytical"], "answer": 0, "explain": "Sustantivo de analyse: analysis."}, {"id": "c2_214_5", "q": "The ____ of the new law caused a lot of controversy. (introduce)", "options": ["introduction", "introducing", "introduced"], "answer": 0, "explain": "Sustantivo de introduce: introduction."}, {"id": "c2_214_6", "q": "The ____ of the building was completed in May. (construct)", "options": ["construction", "constructing", "constructed"], "answer": 0, "explain": "Sustantivo de construct: construction."}, {"id": "c2_214_7", "q": "Her ____ to detail is remarkable. (attend)", "options": ["attention", "attending", "attentive"], "answer": 0, "explain": "Sustantivo de attend: attention (attention to detail)."}, {"id": "c2_214_8", "q": "The ____ of the evidence was questioned by the defence. (reliable)", "options": ["reliability", "reliable", "reliably"], "answer": 0, "explain": "Sustantivo de reliable: reliability."}]});
+
+DATA.grammar.topics.push({"id": "c2_215", "emoji": "📚", "title": "215. Sustitución de cláusulas finitas por grupos nominales complejos", "rule": "En registro formal, una cláusula con verbo conjugado (<i>They announced that... / When they discovered the failure...</i>) se sustituye por un <b>grupo nominal complejo</b>: <i>The announcement of... / The discovery of the company's failure...</i><br>Ej.: <b>The rejection of</b> the suspect's alibi weakened the case. (= After they rejected the suspect's alibi...)<br>Esto reduce la subordinación y aumenta la densidad léxica.", "items": [{"id": "c2_215_1", "q": "The ____ of the new regulations has been postponed. (apply)", "options": ["application", "applying", "applicable"], "answer": 0, "explain": "Grupo nominal: the application of the new regulations."}, {"id": "c2_215_2", "q": "The ____ of the committee's decision was immediate. (announce)", "options": ["announcement", "announcing", "announced"], "answer": 0, "explain": "Sustantivo de announce: announcement."}, {"id": "c2_215_3", "q": "The ____ of a solution to the problem is urgently needed. (find)", "options": ["finding", "found", "founds"], "answer": 0, "explain": "Sustantivo de find: finding (the finding of a solution)."}, {"id": "c2_215_4", "q": "The ____ of the project depends on adequate funding. (succeed)", "options": ["success", "successful", "successfully"], "answer": 0, "explain": "Sustantivo de succeed: success."}, {"id": "c2_215_5", "q": "The ____ of the company's failure alarmed the investors. (discover)", "options": ["discovery", "discovering", "discovered"], "answer": 0, "explain": "Sustantivo de discover: discovery."}, {"id": "c2_215_6", "q": "The ____ of the suspect's alibi weakened the prosecution's case. (reject)", "options": ["rejection", "rejecting", "rejected"], "answer": 0, "explain": "Sustantivo de reject: rejection."}, {"id": "c2_215_7", "q": "The ____ of the data took longer than expected. (collect)", "options": ["collection", "collecting", "collected"], "answer": 0, "explain": "Sustantivo de collect: collection."}, {"id": "c2_215_8", "q": "The ____ of the new system to reduce costs was clear. (able)", "options": ["ability", "able", "ably"], "answer": 0, "explain": "Sustantivo de able: ability (the ability of the system to reduce costs)."}]});
+
+DATA.grammar.topics.push({"id": "c2_216", "emoji": "🌤️", "title": "216. Cláusulas absolutas de nominativo con participio (Weather permitting..., All things considered...)", "rule": "Una <b>cláusula absoluta</b> tiene su propio sujeto (nominal) y un participio en lugar de verbo conjugado; funciona como circunstancial:<br><b>Weather permitting</b>, we'll have a picnic. (= If the weather permits)<br><b>All things considered</b>, it was a success. / <b>The weather being bad</b>, we stayed at home. / <b>That said</b>, ...", "items": [{"id": "c2_216_1", "q": "Weather ____, we'll have the picnic tomorrow.", "options": ["permitting", "permitted", "permits"], "answer": 0, "explain": "Cláusula absoluta: Weather permitting = si el tiempo lo permite."}, {"id": "c2_216_2", "q": "All things ____, it was a successful trip.", "options": ["considered", "considering", "consider"], "answer": 0, "explain": "All things considered = bien mirado / considerándolo todo."}, {"id": "c2_216_3", "q": "Time ____, we'll visit the museum as well.", "options": ["permitting", "permitted", "permits"], "answer": 0, "explain": "Time permitting = si el tiempo lo permite."}, {"id": "c2_216_4", "q": "The weather ____ bad, we decided to stay at home.", "options": ["being", "was", "be"], "answer": 0, "explain": "Cláusula absoluta con participio: The weather being bad = como el tiempo era malo."}, {"id": "c2_216_5", "q": "All things ____, the decision seems reasonable.", "options": ["considered", "considering", "consider"], "answer": 0, "explain": "All things considered = considerándolo todo."}, {"id": "c2_216_6", "q": "That ____, there are still some issues we need to discuss.", "options": ["said", "saying", "says"], "answer": 0, "explain": "That said = dicho esto."}, {"id": "c2_216_7", "q": "His work ____, he can finally relax.", "options": ["finished", "finishing", "finishes"], "answer": 0, "explain": "His work finished = una vez terminado su trabajo."}, {"id": "c2_216_8", "q": "Other things ____ equal, the cheaper option is the better one.", "options": ["being", "been", "be"], "answer": 0, "explain": "Other things being equal = si las demás cosas permanecen iguales."}]});
+
+DATA.grammar.topics.push({"id": "c2_217", "emoji": "🚶", "title": "217. Cláusulas absolutas sin verbo / con frase preposicional (Hands in pockets, he walked away)", "rule": "Existen cláusulas absolutas <b>sin verbo</b>: un sustantivo (a menudo parte del cuerpo) + frase preposicional, que describen cómo o con qué se realiza la acción principal.<br>Ej.: <b>Hands in pockets</b>, he walked away. / <b>Camera in hand</b>, he walked through the city. / She sat by the window, <b>a letter in her hands</b>.", "items": [{"id": "c2_217_1", "q": "Hands in pockets, he ____ away without saying a word.", "options": ["walked", "did walk", "walking"], "answer": 0, "explain": "Cláusula absoluta sin verbo + oración principal con verbo conjugado (walked)."}, {"id": "c2_217_2", "q": "____ in hand, she went to the interview.", "options": ["File", "Files", "Filing"], "answer": 0, "explain": "Cláusula absoluta sin verbo: File in hand = con el expediente en la mano."}, {"id": "c2_217_3", "q": "He stood there, ____ in his pockets.", "options": ["hands", "hand", "handed"], "answer": 0, "explain": "Hands in his pockets = con las manos en los bolsillos."}, {"id": "c2_217_4", "q": "The teacher walked in, book ____ hand.", "options": ["in", "on", "at"], "answer": 0, "explain": "Book in hand = con el libro en la mano."}, {"id": "c2_217_5", "q": "Head ____, he walked past me without stopping.", "options": ["down", "under", "over"], "answer": 0, "explain": "Cláusula absoluta sin verbo: Head down = con la cabeza agachada."}, {"id": "c2_217_6", "q": "____ in hand, the firefighter rushed into the building.", "options": ["Axe", "Axes", "Axing"], "answer": 0, "explain": "Cláusula absoluta: Axe in hand = con el hacha en la mano."}, {"id": "c2_217_7", "q": "She sat by the window, ____ in her hands.", "options": ["a letter", "a letters", "lettering"], "answer": 0, "explain": "Cláusula absoluta: a letter in her hands."}, {"id": "c2_217_8", "q": "Camera ____, he walked through the city.", "options": ["in hand", "on hand", "at hand"], "answer": 0, "explain": "Camera in hand = con la cámara en la mano."}]});
+
+DATA.grammar.topics.push({"id": "c2_218", "emoji": "🧾", "title": "218. Cláusulas de infinitivo con sujeto explícito introducido por 'for' (For him to admit that was rare)", "rule": "El sujeto de un infinitivo se introduce con <b>for</b>: <i><b>For him to admit</b> that was rare. / It was unusual <b>for her to lose</b> her temper.</i><br>Con adjetivos que describen <b>cualidades personales</b> (kind, nice, rude, generous, clever) se usa <b>of + persona + to + infinitivo</b>: <i>It was very kind <b>of you to help</b> us.</i>", "items": [{"id": "c2_218_1", "q": "____ him to admit that he was wrong was rare.", "options": ["For", "To", "Of"], "answer": 0, "explain": "For + sujeto + infinitivo: For him to admit... (sujeto de la cláusula)."}, {"id": "c2_218_2", "q": "It was unusual ____ her to lose her temper.", "options": ["for", "of", "to"], "answer": 0, "explain": "For + persona + to + infinitivo con adjetivos que describen la acción (unusual)."}, {"id": "c2_218_3", "q": "It was very kind ____ you to help us.", "options": ["of", "for", "to"], "answer": 0, "explain": "Con adjetivos de cualidad personal (kind, nice, rude): of + persona + to + infinitivo."}, {"id": "c2_218_4", "q": "The plan was ____ us to finish by Friday.", "options": ["for", "of", "to"], "answer": 0, "explain": "For + sujeto + infinitivo: the plan was for us to finish."}, {"id": "c2_218_5", "q": "What I want is ____ you to be happy.", "options": ["for", "of", "to"], "answer": 0, "explain": "For + sujeto + infinitivo como complemento: for you to be happy."}, {"id": "c2_218_6", "q": "It is essential ____ everyone to attend the meeting.", "options": ["for", "of", "to"], "answer": 0, "explain": "For + sujeto + infinitivo: It is essential for everyone to attend."}, {"id": "c2_218_7", "q": "There is no need ____ you to worry about it.", "options": ["for", "of", "to"], "answer": 0, "explain": "For + sujeto + infinitivo: no need for you to worry."}, {"id": "c2_218_8", "q": "It was generous ____ him to donate the prize money.", "options": ["of", "for", "to"], "answer": 0, "explain": "Cualidad personal (generous): of + persona + to + infinitivo."}]});
+
+DATA.grammar.topics.push({"id": "c2_219", "emoji": "🧷", "title": "219. Cláusulas de gerundio con sujeto en genitivo o acusativo (I appreciate your/you helping us)", "rule": "El sujeto de un gerundio puede ser un <b>posesivo</b> (genitivo: <i>your, his, my, their</i>) o un <b>pronombre acusativo</b> (<i>you, him, me, them</i>): <i>I appreciate <b>your helping</b> us. / I don't mind <b>him coming</b> with us.</i><br>En registro formal se prefiere el posesivo: <i>Excuse <b>my being</b> late. / We objected to <b>their being</b> treated like children.</i>", "items": [{"id": "c2_219_1", "q": "I appreciate ____ helping us.", "options": ["your", "you", "yours"], "answer": 0, "explain": "Gerundio con sujeto posesivo (formal): your helping us."}, {"id": "c2_219_2", "q": "I don't mind ____ coming with us.", "options": ["him", "his", "he"], "answer": 0, "explain": "Sujeto del gerundio en acusativo: him coming."}, {"id": "c2_219_3", "q": "Excuse ____ being late.", "options": ["my", "me", "I"], "answer": 0, "explain": "Fórmula formal: Excuse my being late (posesivo + gerundio)."}, {"id": "c2_219_4", "q": "We were surprised by ____ making such a good decision.", "options": ["his", "him", "he"], "answer": 0, "explain": "Tras preposición + gerundio, posesivo formal: his making."}, {"id": "c2_219_5", "q": "Do you mind ____ opening the window?", "options": ["my", "me", "I"], "answer": 0, "explain": "Forma formal: posesivo + gerundio (my opening)."}, {"id": "c2_219_6", "q": "I appreciate ____ taking the time to meet me.", "options": ["your", "you", "yours"], "answer": 0, "explain": "Posesivo + gerundio: your taking the time."}, {"id": "c2_219_7", "q": "We objected to ____ being treated like children.", "options": ["their", "them", "they"], "answer": 0, "explain": "Tras preposición to + gerundio pasivo: their being treated."}, {"id": "c2_219_8", "q": "She insisted on ____ paying for the meal.", "options": ["his", "him", "he"], "answer": 0, "explain": "Tras preposición on + gerundio: his paying."}]});
+
+DATA.grammar.topics.push({"id": "c2_220", "emoji": "📜", "title": "220. Fórmulas fijas de subjuntivo arcaico y idiomático (Be that as it may, Suffice it to say, Come what may)", "rule": "Fórmulas fosilizadas con subjuntivo, propias del registro formal o literario:<br><b>Be that as it may</b> = sea como fuere / aun así.<br><b>Suffice it to say (that)...</b> = baste decir / huelga decir.<br><b>Come what may</b> = pase lo que pase.<br><b>Be what it may</b> = sea lo que sea.<br>Ej.: There were some errors; <b>be that as it may</b>, the report was well received.", "items": [{"id": "c2_220_1", "q": "____, I still believe we made the right decision.", "options": ["Be that as it may", "As it may be", "May it be"], "answer": 0, "explain": "Be that as it may = sea como fuere / aun así."}, {"id": "c2_220_2", "q": "____, the company has never looked back.", "options": ["Suffice it to say", "Suffice to say it", "It suffices that"], "answer": 0, "explain": "Suffice it to say = baste decir / huelga decir."}, {"id": "c2_220_3", "q": "____, we will support you.", "options": ["Come what may", "What may come", "May what come"], "answer": 0, "explain": "Come what may = pase lo que pase."}, {"id": "c2_220_4", "q": "____, we will defend our position.", "options": ["Come what may", "Be that as it may", "Suffice it to say"], "answer": 0, "explain": "Come what may = pase lo que pase."}, {"id": "c2_220_5", "q": "There were some errors; ____, the report was well received.", "options": ["be that as it may", "come what may", "suffice it to say"], "answer": 0, "explain": "Be that as it may = aun así / sea como fuere."}, {"id": "c2_220_6", "q": "He was very rich; ____, he was not happy.", "options": ["be that as it may", "come what may", "suffice it to say"], "answer": 0, "explain": "Be that as it may = aun así."}, {"id": "c2_220_7", "q": "____, the task was far more difficult than expected.", "options": ["Suffice it to say", "Be that as it may", "Come what may"], "answer": 0, "explain": "Suffice it to say = baste decir."}, {"id": "c2_220_8", "q": "____, she refused to give up.", "options": ["Come what may", "Be that as it may", "Suffice it to say"], "answer": 0, "explain": "Come what may = pase lo que pase."}]});
+
+DATA.grammar.topics.push({"id": "c2_221", "emoji": "🙏", "title": "221. Expresiones optativas y exclamativas con subjuntivo (Far be it from me to..., Heaven forbid)", "rule": "Fórmulas optativas/exclamativas con subjuntivo:<br><b>Far be it from me to...</b> = Dios me libre de / ni se me ocurriría...<br><b>Heaven forbid (that)...</b> = Dios no lo quiera.<br><b>Long live...</b> = ¡Viva...!<br><b>Should the truth be told</b> = si hemos de decir la verdad.<br><b>Try as he may</b> = por mucho que lo intente.", "items": [{"id": "c2_221_1", "q": "____ to criticise your decision, but I have some concerns.", "options": ["Far be it from me", "Far it be from me", "Be it far from me"], "answer": 0, "explain": "Far be it from me to... = ni se me ocurriría / Dios me libre de..."}, {"id": "c2_221_2", "q": "____ that anything should happen to her!", "options": ["Heaven forbid", "Heaven forbids", "Forbid heaven"], "answer": 0, "explain": "Heaven forbid that... = Dios no lo quiera."}, {"id": "c2_221_3", "q": "____ the truth be told, nobody expected him to win.", "options": ["Should", "Would", "Were"], "answer": 0, "explain": "Should the truth be told = si hemos de decir la verdad."}, {"id": "c2_221_4", "q": "Long ____ the Queen!", "options": ["live", "lives", "lived"], "answer": 0, "explain": "Fórmula optativa con subjuntivo: Long live the Queen!"}, {"id": "c2_221_5", "q": "____ it not for her support, I would have given up.", "options": ["Were", "Had", "Was"], "answer": 0, "explain": "Were it not for... = si no fuera por..."}, {"id": "c2_221_6", "q": "____ what it may, I'm going to apply for the job.", "options": ["Be", "Is", "Was"], "answer": 0, "explain": "Be what it may = sea lo que sea."}, {"id": "c2_221_7", "q": "____ that we should ever meet again!", "options": ["God forbid", "God forbids", "Forbid God"], "answer": 0, "explain": "God forbid that... = Dios no lo quiera."}, {"id": "c2_221_8", "q": "____ as he may, he cannot change the past.", "options": ["Try", "Tries", "Tried"], "answer": 0, "explain": "Fórmula concesiva con subjuntivo: Try as he may = por mucho que lo intente."}]});
+
+DATA.grammar.topics.push({"id": "c2_222", "emoji": "🤔", "title": "222. Atenuación epistémica y retórica (Hedging: might well, may well, could conceivably)", "rule": "El <b>hedging</b> atenúa la fuerza de una afirmación para no comprometerse del todo:<br><b>may/might well</b> = es muy posible que / bien pudiera ser que.<br><b>could conceivably</b> = posiblemente / cabe concebir que.<br><b>It could be argued that...</b> = se podría argumentar que...<br>Ej.: She <b>may well have forgotten</b> about the meeting. / The results <b>could conceivably be</b> affected by the weather.", "items": [{"id": "c2_222_1", "q": "She ____ well have forgotten about the meeting.", "options": ["may", "must", "can"], "answer": 0, "explain": "May well = es muy posible que (atenuación)."}, {"id": "c2_222_2", "q": "The results ____ conceivably be affected by the weather.", "options": ["could", "must", "should"], "answer": 0, "explain": "Could conceivably = posiblemente (con cautela)."}, {"id": "c2_222_3", "q": "It ____ well be that the company is considering a merger.", "options": ["might", "must", "need"], "answer": 0, "explain": "Might well be = bien pudiera ser que."}, {"id": "c2_222_4", "q": "I think there ____ some truth in what he says, though I'm not certain.", "options": ["may be", "must be", "is being"], "answer": 0, "explain": "Hedging: may be = puede que haya."}, {"id": "c2_222_5", "q": "He ____ well have missed the train, given the traffic.", "options": ["may", "can", "need"], "answer": 0, "explain": "May well have missed = es muy posible que haya perdido el tren."}, {"id": "c2_222_6", "q": "The delay ____ conceivably have been caused by a technical fault.", "options": ["could", "must", "should"], "answer": 0, "explain": "Could conceivably have been = cabe la posibilidad de que haya sido."}, {"id": "c2_222_7", "q": "The figures ____ well be inaccurate.", "options": ["may", "can", "must"], "answer": 0, "explain": "May well be = bien pudieran ser inexactas."}, {"id": "c2_222_8", "q": "It ____ be argued that the policy has failed.", "options": ["could", "must", "should"], "answer": 0, "explain": "It could be argued that... = se podría argumentar que..."}]});
+
+DATA.grammar.topics.push({"id": "c2_223", "emoji": "🎭", "title": "223. Usos idiomáticos avanzados de modales (might as well, would have thought, should happen to, will/would para insistencia)", "rule": "Usos idiomáticos:<br><b>might/may as well</b> = más vale / mejor (no hay razón en contra).<br><b>would have thought</b> = habría pensado / esperaba.<br><b>should happen to</b> = si por casualidad.<br><b>will / would</b> para <b>insistencia</b> o hábito molesto: <i>He <b>will</b> keep interrupting!</i><br>Ej.: We <b>might as well</b> walk. / If you <b>should happen to</b> see him, tell him I called.", "items": [{"id": "c2_223_1", "q": "We ____ as well walk — the station isn't far.", "options": ["might", "must", "should"], "answer": 0, "explain": "Might as well = más vale / mejor."}, {"id": "c2_223_2", "q": "I ____ have thought you'd apologise after what happened.", "options": ["would", "should", "must"], "answer": 0, "explain": "Would have thought = habría pensado / esperaba."}, {"id": "c2_223_3", "q": "If you ____ happen to see him, tell him I called.", "options": ["should", "must", "might"], "answer": 0, "explain": "Should happen to = si por casualidad."}, {"id": "c2_223_4", "q": "He ____ keep interrupting me — it's so annoying!", "options": ["will", "shall", "must"], "answer": 0, "explain": "Will para insistencia/hábito molesto: He will keep interrupting."}, {"id": "c2_223_5", "q": "You ____ as well stay for dinner since it's late.", "options": ["might", "must", "can"], "answer": 0, "explain": "Might as well = más vale / mejor."}, {"id": "c2_223_6", "q": "She ____ have thought we'd forgotten her birthday.", "options": ["would", "should", "can"], "answer": 0, "explain": "Would have thought = habría pensado."}, {"id": "c2_223_7", "q": "They ____ always leave the door open!", "options": ["will", "shall", "are"], "answer": 0, "explain": "Will para insistencia (queja): siempre dejan la puerta abierta."}, {"id": "c2_223_8", "q": "If you ____ happen to pass a pharmacy, could you get me some aspirin?", "options": ["should", "would", "must"], "answer": 0, "explain": "Should happen to = si por casualidad."}]});
+
+DATA.grammar.topics.push({"id": "c2_224", "emoji": "🎩", "title": "224. Preposiciones pospuestas vs. antepuestas (Pied-piping vs. Stranding) en registro culto", "rule": "<b>Pied-piping</b>: la preposición se antepone al pronombre relativo/interrogativo, típico del registro culto: <i>the person <b>to whom</b> I spoke; <b>To whom</b> should I address my complaint?; the house <b>in which</b> I was born.</i><br><b>Stranding</b>: la preposición queda pospuesta, más informal: <i>the person <b>who</b> I spoke <b>to</b>; <b>Who</b> should I address my complaint <b>to</b>?</i>", "items": [{"id": "c2_224_1", "q": "The person to ____ I spoke was very helpful.", "options": ["whom", "who", "which"], "answer": 0, "explain": "Pied-piping formal: to whom (preposición + whom)."}, {"id": "c2_224_2", "q": "This is the house ____ I was born.", "options": ["in which", "which in", "where in"], "answer": 0, "explain": "In which = where (registro formal con preposición antepuesta)."}, {"id": "c2_224_3", "q": "The colleague ____ I share my office is on holiday.", "options": ["with whom", "with who", "whom with"], "answer": 0, "explain": "Share an office with someone → with whom."}, {"id": "c2_224_4", "q": "The topic ____ we were discussing is now closed.", "options": ["about which", "which about", "about that"], "answer": 0, "explain": "Discuss about → about which (pied-piping)."}, {"id": "c2_224_5", "q": "¿Cuál es la oración más formal?", "options": ["To whom should I address my complaint?", "Who should I address my complaint to?", "Who should I address my complaint?"], "answer": 0, "explain": "Registro culto: preposición antepuesta (To whom...?)."}, {"id": "c2_224_6", "q": "The company for ____ he worked went bankrupt.", "options": ["which", "that", "whom"], "answer": 0, "explain": "Work for a company → for which (cosa)."}, {"id": "c2_224_7", "q": "The issues ____ which we are concerned are complex.", "options": ["with", "for", "of"], "answer": 0, "explain": "Be concerned with = estar relacionado con: with which."}, {"id": "c2_224_8", "q": "The candidate ____ whom the offer was made has accepted.", "options": ["to", "for", "at"], "answer": 0, "explain": "The offer was made to the candidate → to whom."}]});
+
+DATA.grammar.topics.push({"id": "c2_225", "emoji": "💬", "title": "225. Elipsis conversacional situacional (omisión de sujetos y auxiliares iniciales)", "rule": "En el inglés conversacional se omiten el <b>sujeto</b> y el <b>auxiliar</b> iniciales cuando el contexto los deja claros: <i>(Are you) <b>Coming to the party?</b> / (Have you) <b>Finished?</b> / (I have) <b>No idea.</b> / (I would) <b>Love one.</b></i><br>Ej.: — Would you like a coffee? — <b>Love one</b>, thanks. / (I'm) <b>Sorry, can't.</b>", "items": [{"id": "c2_225_1", "q": "¿Cuál es la versión elíptica correcta de la pregunta 'Are you coming to the party?'", "options": ["Coming to the party?", "You coming to the party?", "Are coming to the party?"], "answer": 0, "explain": "Elipsis situacional: se omiten sujeto + auxiliar inicial (Are you)."}, {"id": "c2_225_2", "q": "¿Cuál es la versión elíptica de 'Have you finished?'", "options": ["Finished?", "You finished?", "Have finished?"], "answer": 0, "explain": "Se omite Have you: Finished?"}, {"id": "c2_225_3", "q": "— Have you seen my keys? — ____.", "options": ["No idea.", "No I idea.", "Not idea."], "answer": 0, "explain": "Elipsis de 'I have no idea'."}, {"id": "c2_225_4", "q": "— Are you hungry? — ____.", "options": ["Not really.", "Not real.", "No really."], "answer": 0, "explain": "Elipsis de 'I'm not really hungry'."}, {"id": "c2_225_5", "q": "— Would you like a coffee? — ____, thanks.", "options": ["Love one.", "I love one.", "Loving one."], "answer": 0, "explain": "Elipsis de 'I would love one'."}, {"id": "c2_225_6", "q": "— Where are you going? — ____.", "options": ["Home.", "To home.", "At home."], "answer": 0, "explain": "Elipsis de 'I'm going home'."}, {"id": "c2_225_7", "q": "¿Cuál es la versión elíptica de 'I will see you tomorrow'?", "options": ["See you tomorrow.", "Will see you tomorrow.", "You tomorrow."], "answer": 0, "explain": "Elipsis de sujeto + auxiliar inicial: (I will) See you tomorrow."}, {"id": "c2_225_8", "q": "— Sorry, ____ I borrow your pen? — Sure.", "options": ["can", "could I to", "am"], "answer": 0, "explain": "Pregunta directa sin fórmulas completas: Sorry, can I...?"}]});
+
+DATA.grammar.topics.push({"id": "c2_226", "emoji": "🪶", "title": "226. Anáfora, catáfora y paralelismo sintáctico en prosa literaria y argumentativa", "rule": "<b>Anáfora</b>: un pronombre remite a un elemento ya mencionado (<i>I met Sarah. <b>She</b> was wearing a red coat.</i>).<br><b>Catáfora</b>: el pronombre anticipa un elemento que aparece después (<i><b>It</b> was a cold morning. The streets...</i> → 'It' anticipa 'a cold winter morning').<br><b>Paralelismo</b>: estructuras gramaticales idénticas coordinadas (<i>to cut taxes, to reduce bureaucracy and <b>to improve</b> services; reducing..., improving... and <b>shortening</b>...</i>).", "items": [{"id": "c2_226_1", "q": "____ was a cold winter morning. The streets were empty and a thick fog covered the city.", "options": ["It", "There", "That"], "answer": 0, "explain": "Catáfora: 'It' anticipa 'a cold winter morning'."}, {"id": "c2_226_2", "q": "When I met Sarah, ____ was wearing a red coat.", "options": ["she", "her", "hers"], "answer": 0, "explain": "Anáfora: 'she' se refiere a Sarah, ya mencionada."}, {"id": "c2_226_3", "q": "We hold these truths to be self-evident: that all men are created equal, that they are endowed with certain rights. 'they' refers to ____.", "options": ["all men", "truths", "rights"], "answer": 0, "explain": "Anáfora: 'they' remite a 'all men'."}, {"id": "c2_226_4", "q": "The candidate promised to cut taxes, to reduce bureaucracy and ____ public services.", "options": ["to improve", "improving", "improve"], "answer": 0, "explain": "Paralelismo sintáctico: to cut..., to reduce..., to improve..."}, {"id": "c2_226_5", "q": "She came, she saw, she ____.", "options": ["conquered", "was conquering", "to conquer"], "answer": 0, "explain": "Paralelismo: tres cláusulas paralelas en pasado simple."}, {"id": "c2_226_6", "q": "The new policy aims at reducing costs, improving efficiency and ____ waiting times.", "options": ["shortening", "shorten", "to shorten"], "answer": 0, "explain": "Paralelismo con gerundios: reducing..., improving..., shortening..."}, {"id": "c2_226_7", "q": "The report is both informative and ____.", "options": ["well written", "it is well written", "writing well"], "answer": 0, "explain": "Paralelismo con 'both... and': both informative and well written."}, {"id": "c2_226_8", "q": "'The old man sat in the corner. He was reading a newspaper.' The pronoun 'He' is an example of ____.", "options": ["anaphora", "cataphora", "ellipsis"], "answer": 0, "explain": "Anáfora: el pronombre remite a un elemento ya mencionado (the old man)."}]});
+
+DATA.grammar.topics.push({"id": "c2_227", "emoji": "🧲", "title": "227. Phrasal-prepositional verbs de tres palabras y sus restricciones sintácticas (put up with, face up to, come down with)", "rule": "Los <b>phrasal-prepositional verbs</b> constan de verbo + partícula + preposición y son <b>inseparables</b> (el objeto va siempre después de la preposición): <b>put up with</b> (soportar), <b>face up to</b> (afrontar), <b>come down with</b> (caer enfermo de), <b>run out of</b> (quedarse sin), <b>look forward to</b> (esperar con ganas), <b>get on with</b> (llevarse bien con), <b>do away with</b> (eliminar), <b>look up to</b> (admirar).", "items": [{"id": "c2_227_1", "q": "I can't put up ____ the noise any longer.", "options": ["with", "for", "of"], "answer": 0, "explain": "Put up with = soportar."}, {"id": "c2_227_2", "q": "She has to face up ____ her responsibilities.", "options": ["to", "with", "for"], "answer": 0, "explain": "Face up to = afrontar."}, {"id": "c2_227_3", "q": "He came down ____ the flu last week.", "options": ["with", "of", "from"], "answer": 0, "explain": "Come down with = contagiarse de / caer enfermo."}, {"id": "c2_227_4", "q": "We've run out ____ milk again.", "options": ["of", "from", "off"], "answer": 0, "explain": "Run out of = quedarse sin."}, {"id": "c2_227_5", "q": "I'm looking forward ____ hearing from you.", "options": ["to", "for", "at"], "answer": 0, "explain": "Look forward to + verbo-ing."}, {"id": "c2_227_6", "q": "How do you get on ____ your new colleagues?", "options": ["with", "to", "for"], "answer": 0, "explain": "Get on with = llevarse bien con."}, {"id": "c2_227_7", "q": "The local council decided to do away ____ the parking fee.", "options": ["with", "of", "from"], "answer": 0, "explain": "Do away with = eliminar / suprimir."}, {"id": "c2_227_8", "q": "Many young players look up ____ her as a role model.", "options": ["to", "at", "on"], "answer": 0, "explain": "Look up to = admirar / respetar."}]});
 
 const PRACTICE = {
   r1: { section: 'reading', partId: 'r1', label: 'Reading · Part 1 (Multiple-choice cloze)', btn: 'Part 1' },
@@ -2525,8 +2549,6 @@ function renderExamSection() {
   $('#btnSubmitSection').textContent = out.submit;
   const content = $('#examContent');
   content.innerHTML = out.html;
-  content.insertAdjacentHTML('beforeend', '<div class="btn-row no-print" style="justify-content:center;margin:28px 0;padding:16px;border-top:1px solid var(--border)"><button type="button" class="btn primary lg" id="btnFinishAtEnd">' + esc(out.submit) + '</button></div>');
-  $('#btnFinishAtEnd', content).addEventListener('click', () => submitCurrentSection(false));
   $$('textarea[data-writing]', content).forEach(t => updateWordCount(t.dataset.writing));
   renderPalette();
   refreshAudioButtons();
@@ -2627,15 +2649,7 @@ function warnUnload(e) {
   }
 }
 function quitExam() {
-  const attempt = state.attempt;
   if (!leaveExamIfNeeded()) return;
-  if (attempt) {
-    if (attempt.kind === 'full' && attempt.section) {
-      const ids = Array.isArray(state.renderedIds) ? state.renderedIds : [];
-      if (ids.length && countUnanswered(ids) < ids.length) markCompletedExamSection(attempt, attempt.section);
-    }
-    sendGradeProgress(attempt, true);
-  }
   goHome();
 }
 
@@ -2646,9 +2660,6 @@ function submitCurrentSection(auto) {
     let un = (a.section === 'reading' || a.section === 'listening') ? countUnanswered(state.renderedIds) : 0;
     if (a.section === 'reading') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Reading. ¿Entregar?' : '¿Entregar Reading & Use of English?')) return;
-      Timer.stop();
-      markCompletedExamSection(a, 'reading');
-      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'listening';
       a.remainingMs = null;
@@ -2657,9 +2668,6 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else if (a.section === 'listening') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Listening. ¿Entregar?' : '¿Entregar Listening?')) return;
-      Timer.stop();
-      markCompletedExamSection(a, 'listening');
-      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'speaking';
       a.remainingMs = null;
@@ -2668,7 +2676,6 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else {
       if (!auto && !confirm('¿Finalizar el examen y ver resultados?')) return;
-      markCompletedExamSection(a, 'speaking');
       finishFullExam(a, auto);
     }
   } else if (a.kind === 'practice') {
@@ -2684,7 +2691,6 @@ function finishFullExam(a, auto) {
   a.section = null;
   a.deadline = null;
   a.date = a.date || new Date().toISOString();
-  sendGradeProgress(a, !auto);
   state.attempt = null;
   state.target = null;
   clearDraft();
@@ -2692,7 +2698,7 @@ function finishFullExam(a, auto) {
   upsertHistory(a);
   window.removeEventListener('beforeunload', warnUnload);
   state.submitting = false;
-  showResults(a, true);
+  showResults(a);
   if (auto) toast('Se acabó el tiempo: la sección se ha entregado automáticamente.', 3800);
 }
 function finishPractice(a) {
@@ -2702,13 +2708,12 @@ function finishPractice(a) {
   Timer.stop();
   a.done = true;
   a.date = new Date().toISOString();
-  sendGradeProgress(a, true);
   state.attempt = null;
   state.target = null;
   Rec.reset();
   upsertHistory(a);
   state.submitting = false;
-  showResults(a, true);
+  showResults(a);
 }
 function countUnanswered(ids) {
   const t = state.target;
@@ -2975,7 +2980,7 @@ function grammarReviewHTML(attempt) {
   return html;
 }
 
-function showResults(attempt, allowGradeRegistration = false) {
+function showResults(attempt) {
   stopAllAudio();
   Timer.stop();
   Rec.reset();
@@ -2983,27 +2988,14 @@ function showResults(attempt, allowGradeRegistration = false) {
   state.target = null;
   const a = normalizeAttempt(attempt) || attempt;
   state.resultsAttempt = a;
-  renderResults(a, allowGradeRegistration);
+  renderResults(a);
 }
-function renderResults(attempt, allowGradeRegistration = false) {
+function renderResults(attempt) {
   const s = computeSummary(attempt);
   attempt.summary = s;
   const body = $('#resultsBody');
   if (!body) return;
-  let html = '';
-  if (allowGradeRegistration) {
-    const identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : { name: '', email: '' };
-    html += '<form id="gradeRegistrationForm" class="res-block no-print" style="margin-bottom:16px">'
-      + '<h3>Guardar o actualizar avance en Google Sheets</h3>'
-      + '<p class="muted small" style="margin:8px 0 12px">El nombre es obligatorio y el correo es opcional. Los avances de este intento se actualizan en una sola fila.</p>'
-      + '<label for="gradeStudentName">Nombre</label>'
-      + '<input id="gradeStudentName" name="name" type="text" autocomplete="name" maxlength="100" required value="' + esc(identity.name) + '" style="display:block;width:min(100%,420px);margin:6px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
-      + '<label for="gradeStudentEmail">Correo electrónico (opcional)</label>'
-      + '<input id="gradeStudentEmail" name="email" type="email" autocomplete="email" value="' + esc(identity.email) + '" style="display:block;width:min(100%,420px);margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
-      + '<div class="btn-row"><button type="submit" class="btn primary" id="btnRegisterGrade">Guardar / actualizar</button>'
-      + '<span id="gradeSubmitStatus" class="fineprint" role="status" aria-live="polite"></span></div></form>';
-  }
-  html += '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
+  let html = '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
   html += '<div class="btn-row no-print" style="margin:0 0 16px">'
     + '<button type="button" class="btn primary" id="btnPrintReport">🖨️ Imprimir informe</button>'
     + '<button type="button" class="btn" id="btnResultsHome">Volver al inicio</button>'
@@ -3031,7 +3023,6 @@ function renderResults(attempt, allowGradeRegistration = false) {
   body.innerHTML = html;
   showView('results');
   bindResultsButtons(attempt);
-  if (allowGradeRegistration) bindGradeRegistration(attempt);
 }
 function bindResultsButtons(attempt) {
   const p = $('#btnPrintReport');
@@ -3040,143 +3031,6 @@ function bindResultsButtons(attempt) {
   if (h) h.addEventListener('click', goHome);
   const hi = $('#btnResultsHistory');
   if (hi) hi.addEventListener('click', openHistory);
-}
-function bindGradeRegistration(attempt) {
-  const form = $('#gradeRegistrationForm');
-  if (!form) return;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const nameField = $('#gradeStudentName', form);
-    const emailField = $('#gradeStudentEmail', form);
-    const name = nameField.value.trim();
-    nameField.setCustomValidity(name ? '' : 'Escribe el nombre del estudiante.');
-    emailField.value = emailField.value.trim();
-    if (!form.reportValidity()) return;
-
-    const email = emailField.value;
-    gradeIdentity = { attemptId: attempt.id, name, email };
-    sendGradePayload(attempt, gradeIdentity, $('#btnRegisterGrade', form), $('#gradeSubmitStatus', form));
-  });
-}
-function markCompletedExamSection(attempt, section) {
-  const sections = ['reading', 'listening', 'speaking'];
-  const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
-  const index = sections.indexOf(section);
-  if (index >= 0) sections.slice(0, index).forEach(name => completed.add(name));
-  completed.add(section);
-  attempt.completedSections = sections.filter(name => completed.has(name));
-}
-function gradeProgressPayload(attempt, identity) {
-  const summary = computeSummary(attempt);
-  const full = attempt.kind === 'full';
-  const areas = [];
-  let stateLabel, note, score = '', percentage = '';
-
-  if (full) {
-    const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
-    const parts = [
-      ['reading', 'Reading', summary.reading],
-      ['listening', 'Listening', summary.listening],
-      ['writing', 'Writing', summary.writing],
-      ['speaking', 'Speaking', summary.speaking]
-    ];
-    parts.forEach(([key, label, result]) => {
-      const evaluated = key === 'writing' || key === 'speaking'
-        ? result && result.complete
-        : completed.has(key);
-      if (evaluated && result && Number.isFinite(result.pct)) {
-        areas.push({ label, result });
-      }
-    });
-
-    if (summary.complete) {
-      percentage = Math.round(summary.overallPct);
-      score = summary.overallScale;
-      note = summary.grade ? summary.grade.label + ' · ' + summary.overallScale + '/230' : summary.badge;
-      stateLabel = attempt.done ? 'Completo' : 'En progreso';
-    } else {
-      percentage = areas.length
-        ? Math.round(areas.reduce((total, area) => total + area.result.pct, 0) / areas.length)
-        : '';
-      score = percentage === '' ? '' : percentage + '% parcial';
-      note = percentage === '' ? 'Sin nota evaluada todavía' : 'Parcial · ' + percentage + '% de las áreas evaluadas';
-      stateLabel = attempt.done ? 'Incompleto al finalizar' : 'En progreso';
-    }
-  } else {
-    const hasScore = Number.isFinite(summary.pct);
-    percentage = hasScore ? Math.round(summary.pct) : '';
-    score = summary.raw != null && summary.max ? summary.raw + '/' + summary.max : (percentage === '' ? '' : percentage + '%');
-    note = summary.badge || 'Sin nota evaluada todavía';
-    stateLabel = attempt.done && summary.complete ? 'Completo' : attempt.done ? 'Incompleto al finalizar' : 'En progreso';
-    if (hasScore) areas.push({ label: attempt.label || attempt.practiceKey || attempt.kind, result: { raw: summary.raw, max: summary.max, pct: percentage } });
-    else areas.push({ label: attempt.label || attempt.practiceKey || attempt.kind, result: null });
-  }
-
-  const level = 'C2 Proficiency';
-  const type = attempt.label || (attempt.kind === 'full' ? 'Examen completo' : attempt.kind === 'grammar' ? 'Grammar Lab' : 'Práctica');
-  const detail = areas.map(area => area.result
-    ? area.label + ': ' + (area.result.raw != null && area.result.max ? area.result.raw + '/' + area.result.max + ' · ' : '') + Math.round(area.result.pct) + '%'
-    : area.label + ': rúbrica pendiente').join('; ');
-  return {
-    estudiante: identity.name,
-    correo: identity.email,
-    tipo: level + ' · ' + type,
-    estado: stateLabel,
-    nota: note,
-    puntaje: score,
-    porcentaje: percentage,
-    avance: detail,
-    intentoId: attempt.id
-  };
-}
-function sendGradePayload(attempt, identity, button, status) {
-  if (button) {
-    button.disabled = true;
-    status.textContent = 'Enviando actualización…';
-  }
-  const payload = gradeProgressPayload(attempt, identity);
-  gradeSubmissionQueue = gradeSubmissionQueue.catch(() => {}).then(() => fetch(GRADE_SUBMISSION_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  }));
-  gradeSubmissionQueue.then(() => {
-    if (button) {
-      button.textContent = 'Actualización enviada';
-      status.textContent = 'Confirma que la fila de este intento se actualizó en la pestaña Notas.';
-    } else {
-      toast('Se solicitó actualizar el avance en Google Sheets; verifica la fila en Notas.', 4200);
-    }
-  }).catch(() => {
-    if (button) {
-      button.disabled = false;
-      status.textContent = 'No se pudo enviar. Revisa Apps Script e inténtalo otra vez.';
-    } else {
-      toast('No se pudo enviar el avance. Revisa Apps Script.', 4200);
-    }
-  });
-}
-function sendGradeProgress(attempt, requestIdentity) {
-  let identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : null;
-  if (!identity && requestIdentity) {
-    const name = window.prompt('Para registrar el avance, escribe el nombre del estudiante. Si lo cancelas, podrás continuar sin registrar esta sección.');
-    if (name === null || !name.trim()) {
-      toast('Este avance no se registró porque falta el nombre; puedes continuar.');
-      return false;
-    }
-    let email = window.prompt('Correo electrónico opcional. Déjalo vacío si no deseas compartirlo.', '') || '';
-    email = email.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      email = '';
-      toast('El correo no parece válido; se enviará el avance sin correo.');
-    }
-    identity = { attemptId: attempt.id, name: name.trim(), email };
-    gradeIdentity = identity;
-  }
-  if (!identity) return false;
-  sendGradePayload(attempt, identity, null, null);
-  return true;
 }
 
 function ensureGrammarState() {
@@ -3253,8 +3107,7 @@ function submitGrammar() {
   g.active = false;
   state.target = null;
   upsertHistory(a);
-  sendGradeProgress(a, true);
-  showResults(a, true);
+  showResults(a);
 }
 
 function openHistory() {
@@ -3416,13 +3269,8 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
-  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarTotal);
-  const sgTopicsHome = $('#statGrammarTopicsHome');
-  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
-  const sgCountHome = $('#statGrammarCountHome');
-  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
+  if (sg) sg.textContent = String(grammarCount());
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();

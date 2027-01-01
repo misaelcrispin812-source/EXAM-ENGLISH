@@ -420,7 +420,7 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
           <div class="mini-stat"><b>80 min</b><span>Writing<br>2 tareas avanzadas</span></div>
           <div class="mini-stat"><b>≈ 40 min</b><span>Listening<br>4 partes · 30 preguntas</span></div>
           <div class="mini-stat"><b>≈ 14 min</b><span>Speaking<br>4 partes</span></div>
-          <div class="mini-stat accent" style="grid-column:1 / -1"><b id="statGrammar">64</b><span>Grammar Lab · preguntas avanzadas</span></div>
+          <div class="mini-stat accent" style="grid-column:1 / -1"><b id="statGrammar">528</b><span>Grammar Lab · preguntas avanzadas</span></div>
         </div>
       </div>
       <div id="resumeBanner" class="resume-banner hidden" role="status"></div>
@@ -455,8 +455,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
         <article class="exam-card">
           <div class="exam-card-top"><span class="exam-ico">🧩</span><span class="badge">Extra</span></div>
           <h3>Grammar Lab</h3>
-          <p>Gramática avanzada y vocabulario académico C1, con práctica de registro formal e informal, tono y adecuación al contexto.</p>
-          <div class="exam-meta"><span id="statGrammarTopicsHome">Temas</span><span id="statGrammarCountHome">Preguntas</span><span>Sin límite</span></div>
+          <p>8 temas avanzados C1 (inversión, condicionales mixtas, pasiva avanzada, causativos, estructuras enfáticas, gerundios/infinitivos complejos, conectores y modales de deducción).</p>
+          <div class="exam-meta"><span>8 temas</span><span>64 preguntas</span><span>Sin límite</span></div>
         </article>
       </div>
 
@@ -557,9 +557,8 @@ details.transcript summary,details.sample summary,details.descr summary{cursor:p
 'use strict';
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-const KEYS = { history: 'b2first_history_v1', draft: 'b2first_draft_v1', prefs: 'b2first_prefs_v1' };
+const KEYS = { history: 'c1advanced_history_v1', draft: 'c1advanced_draft_v1', prefs: 'c1advanced_prefs_v1' };
 const GRADE_SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbydjdYRxBBMitU2AK1Z9xQ_sozAYv6pZ9epP2vGe0NmsQQqaAHwyoS-4B8PeX7C5kwg5Q/exec';
-let gradeIdentity = null;
 let gradeSubmissionQueue = Promise.resolve();
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -1799,21 +1798,66 @@ DATA.grammar.topics.push({
   ]
 });
 
-DATA.grammar.topics.push({
-  id: 'g37', emoji: '🎙️', title: 'Register, Tone & Formal vs. Informal English',
-  rule: 'En C1, elige el registro según el propósito y el destinatario. El inglés formal suele preferir formas completas, peticiones indirectas y léxico preciso; el informal admite contracciones, phrasal verbs y expresiones conversacionales.',
-  items: [
-    { id: 'g37_1', q: 'In a formal email, which opening is most appropriate?', options: ['Dear Ms Patel,', 'Hey,', 'Hiya!'], answer: 0, explain: 'Dear + tratamiento/nombre es apropiado en correspondencia formal.' },
-    { id: 'g37_2', q: 'Please ___ the attached report at your earliest convenience.', options: ['review', 'check it out', 'have a look-see at'], answer: 0, explain: 'Review es más preciso y formal que check it out.' },
-    { id: 'g37_3', q: 'Which request sounds most tactful in a professional context?', options: ['Would you mind sending the figures by Friday?', 'Send me the figures by Friday.', 'You have to send the figures Friday.'], answer: 0, explain: 'Would you mind... formula una petición indirecta y cortés.' },
-    { id: 'g37_4', q: 'Choose the more formal alternative to: The plan was put off.', options: ['The plan was postponed.', 'The plan got pushed back.', 'The plan was put on hold kinda.'], answer: 0, explain: 'Postpone es una alternativa formal a put off.' },
-    { id: 'g37_5', q: 'A report should normally avoid which expression?', options: ['kids', 'children', 'young people'], answer: 0, explain: 'Kids es informal; children es más neutral/formal.' },
-    { id: 'g37_6', q: 'Which sentence is suitably cautious for an academic discussion?', options: ['The results appear to suggest a gradual change.', 'The results prove everything changed.', 'The results are, like, a huge deal.'], answer: 0, explain: 'Appear to suggest expresa cautela y evita una afirmación excesiva.' },
-    { id: 'g37_7', q: 'Choose the appropriate formal disagreement.', options: ['I am not entirely convinced by this argument.', 'That idea is rubbish.', 'Nah, I don\'t buy it.'], answer: 0, explain: 'I am not entirely convinced suaviza el desacuerdo sin perder claridad.' },
-    { id: 'g37_8', q: 'Which phrase is best suited to a friendly message to a close colleague?', options: ['Let\'s catch up over coffee.', 'I would be grateful if you could attend.', 'Please accept the assurances of my highest consideration.'], answer: 0, explain: 'Catch up over coffee es conversacional e informal.' }
-  ]
-});
 
+DATA.grammar.topics.push({"id": "c1_178", "emoji": "🔄", "title": "178. Inversión negativa tras adverbios de frecuencia (Never, Seldom, Rarely, Hardly ever)", "rule": "<b>Inversión negativa</b>: cuando <i>Never, Seldom, Rarely, Hardly ever, Little</i> van al inicio de la oración (registro formal o énfasis), se invierte el orden <b>auxiliar + sujeto + verbo</b>.<br>Ej.: <b>Never have I seen</b> such a view. / <b>Seldom does she arrive</b> late.<br>Sin inversión: <i>She seldom arrives late.</i>", "items": [{"id": "c1_178_1", "q": "Never ____ such a breathtaking view.", "options": ["have I seen", "I have seen", "I saw"], "answer": 0, "explain": "Never al inicio exige inversión: auxiliar (have) + sujeto (I) + verbo (seen)."}, {"id": "c1_178_2", "q": "Seldom ____ so early.", "options": ["does she arrive", "she arrives", "she does arrive"], "answer": 0, "explain": "Seldom al inicio: auxiliar (does) + sujeto (she) + verbo base (arrive)."}, {"id": "c1_178_3", "q": "Rarely ____ such dedication in a young athlete.", "options": ["do we see", "we see", "we do see"], "answer": 0, "explain": "Rarely al inicio: do + sujeto + verbo base."}, {"id": "c1_178_4", "q": "Hardly ever ____ late for work.", "options": ["is he", "he is", "he be"], "answer": 0, "explain": "Hardly ever al inicio: verbo be + sujeto (is he)."}, {"id": "c1_178_5", "q": "Never before ____ anything like it.", "options": ["had they experienced", "they had experienced", "they experienced"], "answer": 0, "explain": "Never before + had + sujeto + participio."}, {"id": "c1_178_6", "q": "Seldom ____ a more moving performance.", "options": ["have I heard", "I have heard", "I heard"], "answer": 0, "explain": "Seldom al inicio: inversión have + I + heard."}, {"id": "c1_178_7", "q": "Rarely ____ what the consequences would be.", "options": ["did they consider", "they considered", "they did consider"], "answer": 0, "explain": "Rarely al inicio: did + sujeto + verbo base (consider)."}, {"id": "c1_178_8", "q": "Never ____ that he would become famous.", "options": ["did she imagine", "she imagined", "she did imagine"], "answer": 0, "explain": "Never al inicio: inversión did + she + imagine."}]});
+
+DATA.grammar.topics.push({"id": "c1_179", "emoji": "🔑", "title": "179. Inversión tras expresiones con 'Only' (Only after, Only when, Only by, Not only... but also)", "rule": "Cuando una expresión con <b>Only</b> (<i>Only after, Only when, Only by, Only then, Only in, Only if</i>) o <b>Not only</b> encabeza la oración, la cláusula principal invierte <b>auxiliar + sujeto</b>.<br>Ej.: <b>Only after</b> the meeting <b>did we learn</b> the truth. / <b>Not only did she pass</b>, but she also got the highest mark.<br>Ojo: la inversión se produce en la cláusula principal, no dentro de la cláusula introducida por <i>only</i>.", "items": [{"id": "c1_179_1", "q": "Only after the meeting ____ the truth.", "options": ["did we learn", "we learned", "we did learn"], "answer": 0, "explain": "Only after + cláusula, y luego inversión en la principal: did we learn."}, {"id": "c1_179_2", "q": "Only when you listen carefully ____ understand the instructions.", "options": ["will you", "you will", "do you"], "answer": 0, "explain": "Inversión en la cláusula principal: will you understand."}, {"id": "c1_179_3", "q": "Only by working harder ____ your goals.", "options": ["can you achieve", "you can achieve", "achieve you"], "answer": 0, "explain": "Only by + verbo-ing: inversión con can + sujeto + verbo base."}, {"id": "c1_179_4", "q": "Not only ____ the exam, but she also got the highest mark.", "options": ["did she pass", "she passed", "she did pass"], "answer": 0, "explain": "Not only al inicio: did + sujeto + verbo base."}, {"id": "c1_179_5", "q": "Only in extreme circumstances ____ the emergency exit.", "options": ["should you use", "you should use", "you use"], "answer": 0, "explain": "Only in + sustantivo: inversión should + you + use."}, {"id": "c1_179_6", "q": "Only then ____ how much he had meant to her.", "options": ["did she realise", "she realised", "she did realise"], "answer": 0, "explain": "Only then al inicio: inversión did she realise."}, {"id": "c1_179_7", "q": "Only by chance ____ the missing letter.", "options": ["did they find", "they found", "they did find"], "answer": 0, "explain": "Only by chance: inversión en la principal (did they find)."}, {"id": "c1_179_8", "q": "Not only ____ the cost, but it also saves time.", "options": ["does this method reduce", "this method reduces", "this method does reduce"], "answer": 0, "explain": "Not only + auxiliar (does) + sujeto (this method) + verbo base (reduce)."}]});
+
+DATA.grammar.topics.push({"id": "c1_180", "emoji": "🚫", "title": "180. Inversión tras expresiones negativas (Under no circumstances, On no account, In no way)", "rule": "Expresiones negativas enfáticas al inicio (<b>Under no circumstances, On no account, In no way, At no time, In no case, Not under any circumstances</b>) exigen inversión <b>auxiliar/modal + sujeto + verbo</b>.<br>Ej.: <b>Under no circumstances should you</b> leave the door open. / <b>In no way was he</b> responsible.", "items": [{"id": "c1_180_1", "q": "Under no circumstances ____ the building unattended.", "options": ["should you leave", "you should leave", "you leave"], "answer": 0, "explain": "Under no circumstances + should + sujeto + verbo base."}, {"id": "c1_180_2", "q": "On no account ____ the red button.", "options": ["must passengers press", "passengers must press", "passengers press"], "answer": 0, "explain": "On no account al inicio: must + sujeto + verbo base."}, {"id": "c1_180_3", "q": "In no way ____ responsible for the accident.", "options": ["was he", "he was", "he is"], "answer": 0, "explain": "In no way + be + sujeto (was he)."}, {"id": "c1_180_4", "q": "At no time ____ aware of the risk.", "options": ["were they", "they were", "they did"], "answer": 0, "explain": "At no time al inicio: inversión were + they."}, {"id": "c1_180_5", "q": "In no case ____ refunds be given after the deadline.", "options": ["will", "are", "do"], "answer": 0, "explain": "In no case + will + sujeto (refunds) + verbo base (be given)."}, {"id": "c1_180_6", "q": "Under no circumstances ____ shared with third parties.", "options": ["will your data be", "your data will be", "your data be"], "answer": 0, "explain": "Inversión con will: will + sujeto (your data) + be + participio."}, {"id": "c1_180_7", "q": "On no account ____ anyone leave the room.", "options": ["should", "must", "is"], "answer": 0, "explain": "On no account should anyone leave: modal + sujeto + verbo base."}, {"id": "c1_180_8", "q": "In no way ____ the outcome of the election.", "options": ["did this change", "this changed", "this did change"], "answer": 0, "explain": "In no way + did + sujeto + verbo base."}]});
+
+DATA.grammar.topics.push({"id": "c1_181", "emoji": "⏱️", "title": "181. Inversión con correlativos temporales (Hardly/Scarcely... when, No sooner... than)", "rule": "Con <b>Hardly / Scarcely ... when</b> y <b>No sooner ... than</b> la primera cláusula usa pasado perfecto con inversión (<i>Hardly <b>had</b> + sujeto + participio</i>) y significa 'apenas... cuando' / 'en cuanto...'.<br>Ej.: <b>Hardly had we sat down when</b> the phone rang. / <b>No sooner had she left than</b> it started to rain.<br>Ojo con la pareja: <i>Hardly/Scarcely ... when</i>; <i>No sooner ... than</i>.", "items": [{"id": "c1_181_1", "q": "Hardly had we sat down ____ the phone rang.", "options": ["when", "than", "then"], "answer": 0, "explain": "Hardly ... when (no 'than')."}, {"id": "c1_181_2", "q": "No sooner had she left ____ it started to rain.", "options": ["than", "when", "then"], "answer": 0, "explain": "No sooner ... than (no 'when')."}, {"id": "c1_181_3", "q": "Scarcely had the film begun ____ the power went out.", "options": ["when", "than", "that"], "answer": 0, "explain": "Scarcely ... when."}, {"id": "c1_181_4", "q": "No sooner ____ the door than the dog ran out.", "options": ["had he opened", "he had opened", "he opened"], "answer": 0, "explain": "No sooner + had + sujeto + participio: inversión."}, {"id": "c1_181_5", "q": "Hardly ____ the station when the train pulled away.", "options": ["had I reached", "I had reached", "did I reach"], "answer": 0, "explain": "Hardly + had + sujeto + participio."}, {"id": "c1_181_6", "q": "No sooner had the concert ended ____ the crowd rushed to the exit.", "options": ["than", "when", "then"], "answer": 0, "explain": "Correlación No sooner ... than."}, {"id": "c1_181_7", "q": "Scarcely had she finished speaking ____ the audience burst into applause.", "options": ["when", "than", "then"], "answer": 0, "explain": "Correlación Scarcely ... when."}, {"id": "c1_181_8", "q": "Hardly ____ asleep when the alarm went off.", "options": ["had he fallen", "he had fallen", "he fell"], "answer": 0, "explain": "Hardly + had + sujeto + participio (fallen) ... when."}]});
+
+DATA.grammar.topics.push({"id": "c1_182", "emoji": "🎯", "title": "182. Oraciones hendidas con 'It' (It-clefts: It was Sarah who...)", "rule": "Las <b>it-clefts</b> destacan un elemento de la oración con la estructura <i>It + be + elemento enfatizado + who/that + resto</i>.<br>Ej.: <b>It was Sarah who</b> broke the news. / <b>It was in Paris that</b> they first met.<br>Se usa <i>who</i> para personas y <i>that</i> para cosas, lugares o tiempos (no <i>when/which</i> en la hendida).", "items": [{"id": "c1_182_1", "q": "It was Sarah ____ broke the news to us.", "options": ["who", "which", "what"], "answer": 0, "explain": "It-cleft con persona: It was Sarah who..."}, {"id": "c1_182_2", "q": "It was in Paris ____ they first met.", "options": ["that", "which", "what"], "answer": 0, "explain": "It-cleft para lugar: It was in Paris that..."}, {"id": "c1_182_3", "q": "It was yesterday ____ I received your letter.", "options": ["that", "when", "which"], "answer": 0, "explain": "It-cleft para tiempo: It was yesterday that... (no 'when')."}, {"id": "c1_182_4", "q": "It was his attitude ____ impressed me most.", "options": ["that", "what", "whose"], "answer": 0, "explain": "It-cleft para cosa: It was his attitude that..."}, {"id": "c1_182_5", "q": "It was my brother who ____ for the tickets.", "options": ["paid", "pays", "paying"], "answer": 0, "explain": "It-cleft: It was + elemento enfatizado + who + verbo conjugado (paid)."}, {"id": "c1_182_6", "q": "It was not until midnight ____ he finally arrived.", "options": ["that", "when", "which"], "answer": 0, "explain": "Fórmula enfática: It was not until ... that..."}, {"id": "c1_182_7", "q": "It is the manager ____ you need to speak to.", "options": ["who", "which", "what"], "answer": 0, "explain": "Persona en it-cleft: who."}, {"id": "c1_182_8", "q": "It was the noise ____ woke everyone up.", "options": ["that", "who", "what"], "answer": 0, "explain": "Cosa en it-cleft: that."}]});
+
+DATA.grammar.topics.push({"id": "c1_183", "emoji": "💡", "title": "183. Oraciones hendidas con 'What' (Wh-clefts: What I really need is...)", "rule": "Las <b>wh-clefts</b> (o pseudo-clefts) destacan una acción o idea con <i>What + sujeto + verbo + be + elemento enfatizado</i>.<br>Ej.: <b>What I really need is</b> a good holiday. / <b>What she said</b> surprised everyone.<br>Si el verbo tras <i>be</i> es una acción, se usa el infinitivo sin <i>to</i>: <i>What he did was <b>hide</b> the truth.</i>", "items": [{"id": "c1_183_1", "q": "What I really need ____ a good holiday.", "options": ["is", "are", "be"], "answer": 0, "explain": "Wh-cleft: What + sujeto + verbo + is + complemento."}, {"id": "c1_183_2", "q": "____ she said surprised everyone.", "options": ["What", "That", "Which"], "answer": 0, "explain": "What = 'lo que' introduce la cláusula hendida."}, {"id": "c1_183_3", "q": "What he did was ____ the truth from us.", "options": ["hide", "hiding", "hidden"], "answer": 0, "explain": "Wh-cleft con acción: What he did was + infinitivo sin to (hide)."}, {"id": "c1_183_4", "q": "What matters most ____ that we stay calm.", "options": ["is", "are", "be"], "answer": 0, "explain": "What matters most is that... (verbo be en singular)."}, {"id": "c1_183_5", "q": "What I don't understand ____ why she left so early.", "options": ["is", "are", "be"], "answer": 0, "explain": "Wh-cleft: What I don't understand is why..."}, {"id": "c1_183_6", "q": "____ we need is more time, not more money.", "options": ["What", "That", "Which"], "answer": 0, "explain": "What we need is... = lo que necesitamos es..."}, {"id": "c1_183_7", "q": "What she wants is ____ left alone.", "options": ["to be", "be", "been"], "answer": 0, "explain": "Tras is, infinitivo pasivo: to be left alone."}, {"id": "c1_183_8", "q": "What he really meant was ____ he disagreed with the plan.", "options": ["that", "what", "which"], "answer": 0, "explain": "Tras was se introduce una cláusula con that."}]});
+
+DATA.grammar.topics.push({"id": "c1_184", "emoji": "🧩", "title": "184. Oraciones hendidas con 'All' y 'The reason why / The place where'", "rule": "Variantes de hendidas: <i><b>All</b> + sujeto + verbo + be + complemento</i> (<b>All I want is</b>...); <i><b>The reason why</b> + cláusula + be + ...</i>; <i><b>The place where</b> + cláusula + be + ...</i>.<br>Ej.: <b>All she wanted was</b> some peace. / <b>The reason why he left is</b> still a mystery.", "items": [{"id": "c1_184_1", "q": "____ I want is a cup of tea.", "options": ["All", "That", "It"], "answer": 0, "explain": "All-cleft: All I want is..."}, {"id": "c1_184_2", "q": "All he could do ____ wait.", "options": ["was", "were", "is"], "answer": 0, "explain": "All + sujeto + could do + was + verbo base."}, {"id": "c1_184_3", "q": "The reason ____ he left is still a mystery.", "options": ["why", "what", "which"], "answer": 0, "explain": "The reason why... = la razón por la que..."}, {"id": "c1_184_4", "q": "The place ____ we stayed was a small hotel.", "options": ["where", "which", "what"], "answer": 0, "explain": "The place where... = el lugar donde..."}, {"id": "c1_184_5", "q": "All ____ glitters is not gold.", "options": ["that", "what", "which"], "answer": 0, "explain": "Refrán: All that glitters is not gold (that, no what)."}, {"id": "c1_184_6", "q": "The reason why she was late ____ the traffic.", "options": ["was", "were", "is"], "answer": 0, "explain": "The reason why ... was + complemento."}, {"id": "c1_184_7", "q": "That's the place ____ I told you about.", "options": ["which", "where", "what"], "answer": 0, "explain": "The place which I told you about (objeto de 'about')."}, {"id": "c1_184_8", "q": "____ she wanted was some peace and quiet.", "options": ["All", "That", "It"], "answer": 0, "explain": "All she wanted was... = lo único que quería era..."}]});
+
+DATA.grammar.topics.push({"id": "c1_185", "emoji": "❗", "title": "185. Énfasis con auxiliar 'do / does / did' en oraciones afirmativas", "rule": "En oraciones afirmativas, el auxiliar <b>do / does / did</b> puede usarse para dar <b>énfasis</b> al verbo (afirmar con fuerza, contradecir o insistir).<br>Ej.: I <b>do hope</b> you feel better. / She <b>does look</b> lovely. / He <b>did apologise</b>, but it was too late.<br>El verbo principal vuelve a su forma base.", "items": [{"id": "c1_185_1", "q": "I ____ hope you feel better soon.", "options": ["do", "does", "did"], "answer": 0, "explain": "Do enfático con I en presente afirmativo: I do hope."}, {"id": "c1_185_2", "q": "She ____ look lovely in that dress.", "options": ["does", "do", "did"], "answer": 0, "explain": "Does enfático con she + verbo base (look)."}, {"id": "c1_185_3", "q": "He ____ apologise after the argument, but it was too late.", "options": ["did", "does", "do"], "answer": 0, "explain": "Did enfático en pasado + verbo base (apologise)."}, {"id": "c1_185_4", "q": "I ____ enjoyed the concert — it was fantastic.", "options": ["did", "do", "does"], "answer": 0, "explain": "Did enfático con I en pasado + verbo base (enjoyed)."}, {"id": "c1_185_5", "q": "We ____ need to book the tickets today.", "options": ["do", "does", "did"], "answer": 0, "explain": "Do enfático con we en presente: we do need."}, {"id": "c1_185_6", "q": "— Why didn't you tell me? — I ____ tell you, but you weren't listening.", "options": ["did", "do", "does"], "answer": 0, "explain": "Did enfático para insistir/contradecir en pasado: I did tell you."}, {"id": "c1_185_7", "q": "It ____ make a difference — every small contribution helps.", "options": ["does", "do", "did"], "answer": 0, "explain": "Does enfático con it + verbo base (make)."}, {"id": "c1_185_8", "q": "They ____ want to help, but they didn't know how.", "options": ["did", "do", "does"], "answer": 0, "explain": "Did enfático en pasado con they + verbo base (want)."}]});
+
+DATA.grammar.topics.push({"id": "c1_186", "emoji": "☂️", "title": "186. Inversión en primer condicional (Should you require further assistance...)", "rule": "En el <b>primer condicional</b> formal, <b>If + sujeto</b> puede sustituirse por <b>Should + sujeto + verbo base</b> (= si ...). Es habitual en cartas, avisos y correos formales.<br>Ej.: <b>Should you require</b> further assistance, please contact us. (= If you require...)<br>También: <b>Should there be</b> any problems... (= If there are any problems...)", "items": [{"id": "c1_186_1", "q": "Should you ____ further assistance, please contact us.", "options": ["require", "requires", "required"], "answer": 0, "explain": "Should + sujeto + verbo base: Should you require... (= If you require)."}, {"id": "c1_186_2", "q": "Should he ____ late, tell him to wait.", "options": ["arrive", "arrives", "arrived"], "answer": 0, "explain": "Verbo base tras should + sujeto: Should he arrive late."}, {"id": "c1_186_3", "q": "Should the weather ____ worse, the event will be cancelled.", "options": ["get", "gets", "got"], "answer": 0, "explain": "Should + sujeto + verbo base (get)."}, {"id": "c1_186_4", "q": "____ you need anything, just call me.", "options": ["Should", "Would", "Were"], "answer": 0, "explain": "Inversión condicional de primer tipo: Should you need... (= If you need)."}, {"id": "c1_186_5", "q": "Should there ____ any problems, please let me know.", "options": ["be", "is", "are"], "answer": 0, "explain": "Should there be... = If there are... (be sin conjugar)."}, {"id": "c1_186_6", "q": "Should you ____ to change your booking, there will be a small fee.", "options": ["wish", "wishes", "wished"], "answer": 0, "explain": "Should you wish to... = Si desea... (verbo base)."}, {"id": "c1_186_7", "q": "Should the train be delayed, we ____ miss our connection.", "options": ["will", "would", "did"], "answer": 0, "explain": "Primer condicional real: cláusula con Should + cláusula principal con will."}, {"id": "c1_186_8", "q": "____ you require a receipt, ask at the desk.", "options": ["Should", "Were", "Had"], "answer": 0, "explain": "Should you require = If you require (condicional formal con inversión)."}]});
+
+DATA.grammar.topics.push({"id": "c1_187", "emoji": "🤝", "title": "187. Inversión en segundo condicional (Were I in your position... / Were they to agree...)", "rule": "En el <b>segundo condicional</b> formal se invierte <b>Were + sujeto</b> en lugar de <i>If + sujeto + were</i>: <b>Were I you...</b> (= If I were you...).<br>También <b>Were + sujeto + to + infinitivo</b>: <b>Were they to agree</b>, we would sign. (= If they agreed...)<br>Y <b>Were it not for</b> + sustantivo = si no fuera por...", "items": [{"id": "c1_187_1", "q": "Were I in your position, I ____ accept the offer.", "options": ["would", "will", "did"], "answer": 0, "explain": "Segundo condicional con inversión: Were I... I would + verbo base."}, {"id": "c1_187_2", "q": "Were they ____ agree to the terms, we would sign the contract.", "options": ["to", "for", "that"], "answer": 0, "explain": "Were + sujeto + to + infinitivo: Were they to agree..."}, {"id": "c1_187_3", "q": "____ you richer, you could travel the world.", "options": ["Were", "Was", "Had"], "answer": 0, "explain": "Inversión de segundo condicional: Were you richer (= If you were richer)."}, {"id": "c1_187_4", "q": "Were it not ____ your help, we would have failed.", "options": ["for", "of", "to"], "answer": 0, "explain": "Were it not for + sustantivo = si no fuera por..."}, {"id": "c1_187_5", "q": "Were she ____ the truth, she would be furious.", "options": ["to know", "knows", "knew"], "answer": 0, "explain": "Were + sujeto + to + infinitivo (to know)."}, {"id": "c1_187_6", "q": "Were I ____ decide, I would choose the red option.", "options": ["to", "for", "that"], "answer": 0, "explain": "Were I to decide = If I decided (inversión formal)."}, {"id": "c1_187_7", "q": "Were I you, I ____ apologise immediately.", "options": ["would", "will", "did"], "answer": 0, "explain": "Were I you = If I were you; resultado con would."}, {"id": "c1_187_8", "q": "Were the company ____ expand, it would need more staff.", "options": ["to", "for", "that"], "answer": 0, "explain": "Were + sujeto + to + infinitivo: Were the company to expand..."}]});
+
+DATA.grammar.topics.push({"id": "c1_188", "emoji": "⏪", "title": "188. Inversión en tercer condicional (Had I known earlier...)", "rule": "En el <b>tercer condicional</b> se omite <i>if</i> e se invierte el auxiliar <b>Had</b>: <b>Had I known earlier</b>, I would have booked... (= If I had known...).<br>Negativa: <b>Had I not followed</b> your advice... (= If I hadn't followed...).", "items": [{"id": "c1_188_1", "q": "Had I ____ earlier, I would have booked better seats.", "options": ["known", "knew", "know"], "answer": 0, "explain": "Had + sujeto + participio: Had I known (= If I had known)."}, {"id": "c1_188_2", "q": "Had she ____ about the traffic, she would have left sooner.", "options": ["known", "knew", "knows"], "answer": 0, "explain": "Tercer condicional con inversión: Had she known..."}, {"id": "c1_188_3", "q": "Had we ____ the map, we wouldn't have got lost.", "options": ["taken", "took", "take"], "answer": 0, "explain": "Had + sujeto + participio (taken)."}, {"id": "c1_188_4", "q": "Had he ____ harder, he would have passed the exam.", "options": ["studied", "study", "studying"], "answer": 0, "explain": "Had he studied = If he had studied."}, {"id": "c1_188_5", "q": "Had they ____ the invitation, they would have come.", "options": ["accepted", "accept", "accepting"], "answer": 0, "explain": "Had + sujeto + participio (accepted)."}, {"id": "c1_188_6", "q": "Had I not ____ your advice, I would have made a huge mistake.", "options": ["followed", "follow", "following"], "answer": 0, "explain": "Negativa con inversión: Had I not followed..."}, {"id": "c1_188_7", "q": "____ we known about the strike, we would have stayed at home.", "options": ["Had", "Have", "Were"], "answer": 0, "explain": "Had we known = If we had known."}, {"id": "c1_188_8", "q": "Had the weather ____ better, we would have gone hiking.", "options": ["been", "be", "was"], "answer": 0, "explain": "Had + sujeto + participio (been)."}]});
+
+DATA.grammar.topics.push({"id": "c1_189", "emoji": "📨", "title": "189. Modo subjuntivo presente tras verbos de exigencia/sugerencia (demand, insist, propose, recommend)", "rule": "Tras verbos de <b>exigencia, sugerencia, propuesta, recomendación, petición u orden</b> (demand, insist, propose, recommend, suggest, request, order, advise) se usa el <b>subjuntivo presente</b>: <i>that + sujeto + verbo base</i> (sea cual sea el sujeto, también he/she).<br>Ej.: The manager <b>demanded that the report be</b> submitted by Friday. / She <b>insisted that he tell</b> the truth.<br>Negativo: <i>that he <b>not tell</b>...</i>", "items": [{"id": "c1_189_1", "q": "The manager demanded that the report ____ submitted by Friday.", "options": ["be", "is", "was"], "answer": 0, "explain": "Demand that + subjuntivo (be): forma base para todos los sujetos."}, {"id": "c1_189_2", "q": "She insisted that he ____ the truth.", "options": ["tell", "tells", "told"], "answer": 0, "explain": "Insist that + subjuntivo presente (tell, sin -s)."}, {"id": "c1_189_3", "q": "They recommended that we ____ a specialist.", "options": ["consult", "consults", "consulting"], "answer": 0, "explain": "Recommend that + verbo base (consult)."}, {"id": "c1_189_4", "q": "I suggest that she ____ for the position.", "options": ["apply", "applies", "applying"], "answer": 0, "explain": "Suggest that + subjuntivo (apply, sin -ies)."}, {"id": "c1_189_5", "q": "The committee proposed that the meeting ____ postponed.", "options": ["be", "is", "was"], "answer": 0, "explain": "Propose that + subjuntivo pasivo (be postponed)."}, {"id": "c1_189_6", "q": "The judge ordered that the prisoner ____ released.", "options": ["be", "is", "was"], "answer": 0, "explain": "Order that + subjuntivo (be released)."}, {"id": "c1_189_7", "q": "The doctor advised that he ____ less coffee.", "options": ["drink", "drinks", "drinking"], "answer": 0, "explain": "Advise that + subjuntivo presente (drink)."}, {"id": "c1_189_8", "q": "They requested that all guests ____ their passports.", "options": ["show", "shows", "showing"], "answer": 0, "explain": "Request that + verbo base (show)."}]});
+
+DATA.grammar.topics.push({"id": "c1_190", "emoji": "⚠️", "title": "190. Modo subjuntivo tras adjetivos de importancia (essential, vital, imperative, crucial)", "rule": "Tras estructuras <i>It is + adjetivo de importancia/necesidad</i> (<b>essential, vital, imperative, crucial, necessary, important, advisable, recommended</b>) + <b>that</b>, se usa el <b>subjuntivo presente</b> (<i>verbo base</i>).<br>Ej.: It is <b>essential that every student be</b> on time. / It is <b>vital that she read</b> the instructions.", "items": [{"id": "c1_190_1", "q": "It is essential that every student ____ on time.", "options": ["be", "is", "was"], "answer": 0, "explain": "It is essential that + subjuntivo (be)."}, {"id": "c1_190_2", "q": "It is vital that she ____ the instructions carefully.", "options": ["read", "reads", "reading"], "answer": 0, "explain": "It is vital that + verbo base (read, sin -s)."}, {"id": "c1_190_3", "q": "It is imperative that he ____ informed immediately.", "options": ["be", "is", "was"], "answer": 0, "explain": "It is imperative that + subjuntivo pasivo (be informed)."}, {"id": "c1_190_4", "q": "It is crucial that we ____ the deadline.", "options": ["meet", "meets", "meeting"], "answer": 0, "explain": "It is crucial that + verbo base (meet)."}, {"id": "c1_190_5", "q": "It is important that everyone ____ the rules.", "options": ["follow", "follows", "following"], "answer": 0, "explain": "It is important that + subjuntivo (follow)."}, {"id": "c1_190_6", "q": "It is necessary that you ____ present at the meeting.", "options": ["be", "are", "were"], "answer": 0, "explain": "It is necessary that + subjuntivo (be)."}, {"id": "c1_190_7", "q": "It is recommended that applicants ____ a CV with their letter.", "options": ["enclose", "encloses", "enclosing"], "answer": 0, "explain": "It is recommended that + verbo base (enclose)."}, {"id": "c1_190_8", "q": "It is vital that the medication ____ kept out of reach of children.", "options": ["be", "is", "was"], "answer": 0, "explain": "It is vital that + subjuntivo pasivo (be kept)."}]});
+
+DATA.grammar.topics.push({"id": "c1_191", "emoji": "🇬🇧", "title": "191. Uso de 'should' como alternativa británica al subjuntivo formal", "rule": "En inglés británico, tras verbos y adjetivos de exigencia/sugerencia se usa a menudo <b>should + verbo base</b> como alternativa al subjuntivo presente.<br>Ej.: The manager insisted that the report <b>should be</b> submitted. (= ...that the report be submitted.)<br>It is essential that he <b>should be</b> informed. / I recommend that she <b>should apply</b>.", "items": [{"id": "c1_191_1", "q": "The manager insisted that the report ____ be submitted by Friday.", "options": ["should", "would", "will"], "answer": 0, "explain": "Alternativa británica al subjuntivo: should + verbo base (should be submitted)."}, {"id": "c1_191_2", "q": "It is essential that he ____ be informed immediately.", "options": ["should", "would", "will"], "answer": 0, "explain": "It is essential that ... should be informed."}, {"id": "c1_191_3", "q": "I recommend that she ____ apply for the scholarship.", "options": ["should", "would", "will"], "answer": 0, "explain": "Recommend that ... should apply."}, {"id": "c1_191_4", "q": "The judge ordered that the prisoner ____ released.", "options": ["should be", "should", "would be"], "answer": 0, "explain": "Ordered that ... should be released."}, {"id": "c1_191_5", "q": "It is important that everyone ____ follow the safety rules.", "options": ["should", "would", "will"], "answer": 0, "explain": "It is important that ... should follow."}, {"id": "c1_191_6", "q": "They suggested that the meeting ____ be postponed.", "options": ["should", "would", "will"], "answer": 0, "explain": "Suggest that ... should be postponed."}, {"id": "c1_191_7", "q": "It is crucial that the documents ____ be signed before Friday.", "options": ["should", "would", "will"], "answer": 0, "explain": "It is crucial that ... should be signed."}, {"id": "c1_191_8", "q": "The doctor recommended that he ____ more exercise.", "options": ["should take", "should takes", "would take"], "answer": 0, "explain": "Should + verbo base (take), sin -s."}]});
+
+DATA.grammar.topics.push({"id": "c1_192", "emoji": "🌀", "title": "192. Construcciones con 'lest' + subjuntivo / should", "rule": "<b>Lest</b> es una conjunción formal que significa 'por miedo a que / para que no' y va seguida del <b>subjuntivo</b> (<i>lest he <b>forget</b></i>) o de <b>should</b> (<i>lest he <b>should forget</b></i>).<br>Ej.: Take an umbrella <b>lest it rain</b>. / She spoke quietly <b>lest she should wake</b> the baby.", "items": [{"id": "c1_192_1", "q": "Take an umbrella ____ it rain.", "options": ["lest", "unless", "in case"], "answer": 0, "explain": "Lest = por miedo a que / para que no (+ subjuntivo)."}, {"id": "c1_192_2", "q": "She spoke quietly ____ she should wake the baby.", "options": ["lest", "unless", "so that"], "answer": 0, "explain": "Lest + sujeto + should + verbo base."}, {"id": "c1_192_3", "q": "He wrote down the address ____ he forget it.", "options": ["lest", "unless", "although"], "answer": 0, "explain": "Lest + sujeto + subjuntivo (forget)."}, {"id": "c1_192_4", "q": "____ the guard should hear them, they tiptoed past the room.", "options": ["Lest", "Unless", "Although"], "answer": 0, "explain": "Lest al inicio: por miedo a que el guardia los oyera."}, {"id": "c1_192_5", "q": "He refused to sign the contract, ____ he should lose his rights.", "options": ["lest", "unless", "whereas"], "answer": 0, "explain": "Lest + should + verbo base."}, {"id": "c1_192_6", "q": "____ anyone should doubt my word, I have proof.", "options": ["Lest", "Unless", "So that"], "answer": 0, "explain": "Lest anyone should doubt... = por si alguien dudara..."}, {"id": "c1_192_7", "q": "She left early ____ she should miss the bus.", "options": ["lest", "unless", "in case of"], "answer": 0, "explain": "Lest she should miss the bus = para no perder el autobús."}, {"id": "c1_192_8", "q": "Be careful with the knife ____ you should cut yourself.", "options": ["lest", "unless", "although"], "answer": 0, "explain": "Lest you should cut yourself = no vayas a cortarte."}]});
+
+DATA.grammar.topics.push({"id": "c1_193", "emoji": "✅", "title": "193. Infinitivo perfecto activo (to have done) y pasivo (to have been done)", "rule": "El <b>infinitivo perfecto</b> (<i>to have + participio</i>) expresa una acción anterior al verbo principal; el <b>pasivo</b> es <i>to have been + participio</i>.<br>Ej.: She seems <b>to have heard</b> the news. / He is believed <b>to have stolen</b> the money. / The building appears <b>to have been damaged</b>.", "items": [{"id": "c1_193_1", "q": "She seems ____ the news already.", "options": ["to have heard", "to hear", "hearing"], "answer": 0, "explain": "Infinitivo perfecto: acción anterior (to have heard)."}, {"id": "c1_193_2", "q": "He is believed ____ the money.", "options": ["to have stolen", "to steal", "stealing"], "answer": 0, "explain": "Pasiva personal + infinitivo perfecto: is believed to have stolen."}, {"id": "c1_193_3", "q": "The building appears ____ damaged by the storm.", "options": ["to have been", "to be", "to have"], "answer": 0, "explain": "Infinitivo perfecto pasivo: to have been damaged."}, {"id": "c1_193_4", "q": "I would like ____ able to help you, but I can't.", "options": ["to have been", "to be", "being"], "answer": 0, "explain": "To have been able = haber podido (habilidad irreal/pasada)."}, {"id": "c1_193_5", "q": "He claims ____ in Paris as a child.", "options": ["to have lived", "to live", "living"], "answer": 0, "explain": "Afirma haber vivido: infinitivo perfecto (to have lived)."}, {"id": "c1_193_6", "q": "The painting is thought ____ in the 17th century.", "options": ["to have been painted", "to paint", "to have painted"], "answer": 0, "explain": "Infinitivo perfecto pasivo: to have been painted."}, {"id": "c1_193_7", "q": "She was lucky ____ such a good teacher.", "options": ["to have had", "to have", "having"], "answer": 0, "explain": "To have had = haber tenido (infinitivo perfecto)."}, {"id": "c1_193_8", "q": "The suspect is said ____ the country.", "options": ["to have left", "to leave", "leaving"], "answer": 0, "explain": "Is said + infinitivo perfecto: to have left."}]});
+
+DATA.grammar.topics.push({"id": "c1_194", "emoji": "🏃", "title": "194. Infinitivo continuo (to be doing) y perfecto continuo (to have been doing)", "rule": "<b>Infinitivo continuo</b>: <i>to be + verbo-ing</i> = estar haciendo algo (en progreso).<br><b>Infinitivo perfecto continuo</b>: <i>to have been + verbo-ing</i> = haber estado haciendo algo durante un tiempo.<br>Ej.: She seems <b>to be working</b> very hard. / The team is said <b>to have been playing</b> badly all season.", "items": [{"id": "c1_194_1", "q": "She seems ____ very hard these days.", "options": ["to be working", "to work", "to have worked"], "answer": 0, "explain": "Infinitivo continuo: to be + verbo-ing (en progreso)."}, {"id": "c1_194_2", "q": "When I called, he seemed ____ a nap.", "options": ["to be taking", "to take", "to have taken"], "answer": 0, "explain": "Acción en progreso: to be taking a nap."}, {"id": "c1_194_3", "q": "The team is said ____ badly all season.", "options": ["to have been playing", "to have played", "to play"], "answer": 0, "explain": "Infinitivo perfecto continuo: to have been playing."}, {"id": "c1_194_4", "q": "This time next week I hope ____ on a beach.", "options": ["to be lying", "to lie", "to have been lying"], "answer": 0, "explain": "Futuro en progreso: to be lying."}, {"id": "c1_194_5", "q": "He is believed ____ for the company for ten years.", "options": ["to have been working", "to be working", "to work"], "answer": 0, "explain": "Duración en progreso hasta ahora: to have been working."}, {"id": "c1_194_6", "q": "She pretended ____ when I walked in.", "options": ["to be reading", "to read", "to have read"], "answer": 0, "explain": "Acción en progreso fingida: to be reading."}, {"id": "c1_194_7", "q": "What would you like ____ doing in five years?", "options": ["to be", "to have been", "to have"], "answer": 0, "explain": "Would like to be doing = te gustaría estar haciendo."}, {"id": "c1_194_8", "q": "He was reported ____ in Germany for years before returning.", "options": ["to have been living", "to be living", "to live"], "answer": 0, "explain": "Duración anterior: to have been living."}]});
+
+DATA.grammar.topics.push({"id": "c1_195", "emoji": "📝", "title": "195. Gerundio perfecto activo (having done) y pasivo (having been done)", "rule": "El <b>gerundio perfecto</b> (<i>having + participio</i>) indica una acción anterior a la del verbo principal; el <b>pasivo</b> es <i>having been + participio</i>.<br>Ej.: <b>Having finished</b> his work, he went home. / She denied <b>having written</b> the letter. / <b>Having been warned</b> about the traffic, we left early.", "items": [{"id": "c1_195_1", "q": "____ finished his work, he went home.", "options": ["Having", "Have", "To have"], "answer": 0, "explain": "Gerundio perfecto activo: Having finished..."}, {"id": "c1_195_2", "q": "She denied ____ the letter.", "options": ["having written", "to have written", "have written"], "answer": 0, "explain": "Deny + gerundio perfecto (having written)."}, {"id": "c1_195_3", "q": "____ been warned about the traffic, we left early.", "options": ["Having", "Have", "To have"], "answer": 0, "explain": "Gerundio perfecto pasivo: Having been warned..."}, {"id": "c1_195_4", "q": "He was proud of ____ passed the exam.", "options": ["having", "have", "to have"], "answer": 0, "explain": "Preposición + gerundio perfecto: of having passed."}, {"id": "c1_195_5", "q": "The criminal was punished for ____ stolen the money.", "options": ["having", "have", "to have"], "answer": 0, "explain": "For + gerundio perfecto: for having stolen."}, {"id": "c1_195_6", "q": "____ been given a second chance, she decided not to waste it.", "options": ["Having", "Have", "To have"], "answer": 0, "explain": "Gerundio perfecto pasivo: Having been given..."}, {"id": "c1_195_7", "q": "I regret ____ told him the secret.", "options": ["having", "to have", "have"], "answer": 0, "explain": "Regret having told = arrepentirse de haber contado."}, {"id": "c1_195_8", "q": "He apologised for ____ forgotten her birthday.", "options": ["having", "have", "to have"], "answer": 0, "explain": "For + gerundio perfecto: for having forgotten."}]});
+
+DATA.grammar.topics.push({"id": "c1_196", "emoji": "🕰️", "title": "196. Futuro en el pasado: was/were going to, would, was/were to", "rule": "<b>Futuro en el pasado</b>: desde un punto del pasado, lo que iba a ocurrir después se expresa con <i>was/were going to + infinitivo</i>, <i>would + verbo base</i> o <i>was/were to + infinitivo</i> (programado, formal).<br>Ej.: She told me she <b>would call</b> later. / I <b>was going to tell</b> you, but I forgot. / The meeting <b>was to take place</b> at noon.", "items": [{"id": "c1_196_1", "q": "She told me she ____ call me later.", "options": ["would", "will", "can"], "answer": 0, "explain": "Would = futuro visto desde el pasado (estilo indirecto)."}, {"id": "c1_196_2", "q": "I ____ going to tell you, but I forgot.", "options": ["was", "am", "were"], "answer": 0, "explain": "Was going to + infinitivo: intención futura vista desde el pasado."}, {"id": "c1_196_3", "q": "The meeting ____ to take place at noon.", "options": ["was", "is", "were"], "answer": 0, "explain": "Was/were to + infinitivo: acción programada en el pasado."}, {"id": "c1_196_4", "q": "We knew it ____ be a long journey.", "options": ["would", "will", "can"], "answer": 0, "explain": "Would + verbo base en futuro en el pasado."}, {"id": "c1_196_5", "q": "They ____ going to buy a house when the prices went up.", "options": ["were", "are", "was"], "answer": 0, "explain": "Sujeto plural: were going to."}, {"id": "c1_196_6", "q": "He ____ to become the next president before the scandal.", "options": ["was", "is", "were"], "answer": 0, "explain": "Was to become = estaba destinado a / iba a ser."}, {"id": "c1_196_7", "q": "I thought she ____ arrive before dinner.", "options": ["would", "will", "can"], "answer": 0, "explain": "Futuro en el pasado: would arrive."}, {"id": "c1_196_8", "q": "The train ____ to leave at 6, but it was cancelled.", "options": ["was", "were", "is"], "answer": 0, "explain": "Was to leave = estaba programado para salir."}]});
+
+DATA.grammar.topics.push({"id": "c1_197", "emoji": "⏳", "title": "197. Inminencia en pasado y presente: be about to, be on the point/verge of", "rule": "<b>Be about to + infinitivo</b> = estar a punto de.<br><b>Be on the point of / on the verge of + verbo-ing</b> = estar a punto de / al borde de.<br>Ej.: Hurry up! The film <b>is about to start</b>. / She was <b>on the point of crying</b>. / They are <b>on the verge of losing</b> their patience.", "items": [{"id": "c1_197_1", "q": "Hurry up! The film ____ about to start.", "options": ["is", "are", "was"], "answer": 0, "explain": "Be about to + infinitivo: the film is about to start."}, {"id": "c1_197_2", "q": "She was ____ the point of crying when he apologised.", "options": ["on", "in", "at"], "answer": 0, "explain": "On the point of + verbo-ing = a punto de."}, {"id": "c1_197_3", "q": "I was ____ to call you when you walked in.", "options": ["about", "on", "due"], "answer": 0, "explain": "Was about to call = estaba a punto de llamar."}, {"id": "c1_197_4", "q": "They are on the verge ____ losing their patience.", "options": ["of", "to", "for"], "answer": 0, "explain": "On the verge of + verbo-ing = al borde de."}, {"id": "c1_197_5", "q": "We were about ____ leave when the phone rang.", "options": ["to", "of", "for"], "answer": 0, "explain": "Be about + to + infinitivo (to leave)."}, {"id": "c1_197_6", "q": "The company is on the point ____ signing the deal.", "options": ["of", "to", "for"], "answer": 0, "explain": "On the point of + verbo-ing (signing)."}, {"id": "c1_197_7", "q": "The referee was about to blow his whistle when the goal ____ scored.", "options": ["was", "is", "had"], "answer": 0, "explain": "Pasado + pasiva: the goal was scored."}, {"id": "c1_197_8", "q": "She looked as if she were on the verge ____ tears.", "options": ["of", "to", "in"], "answer": 0, "explain": "On the verge of tears = al borde de las lágrimas."}]});
+
+DATA.grammar.topics.push({"id": "c1_198", "emoji": "📅", "title": "198. Obligación programada: be due to, be bound to, be likely to", "rule": "<b>Be due to + infinitivo</b> = estar previsto / programado (horarios, obligaciones).<br><b>Be bound to + infinitivo</b> = seguro que / con toda seguridad (obligación o certeza).<br><b>Be likely to + infinitivo</b> = ser probable.<br>Ej.: The plane <b>is due to land</b> at 3 p.m. / He <b>is bound to succeed</b>. / Prices <b>are likely to rise</b>.", "items": [{"id": "c1_198_1", "q": "The plane is ____ to land at 3 p.m.", "options": ["due", "bound", "about"], "answer": 0, "explain": "Be due to = estar previsto (horario)."}, {"id": "c1_198_2", "q": "He is ____ to succeed — he works so hard.", "options": ["bound", "due", "about"], "answer": 0, "explain": "Be bound to = seguro que / con toda seguridad."}, {"id": "c1_198_3", "q": "Prices are ____ to rise next month.", "options": ["likely", "bound", "due"], "answer": 0, "explain": "Be likely to = ser probable."}, {"id": "c1_198_4", "q": "The birth is ____ to take place in July.", "options": ["due", "bound", "likely"], "answer": 0, "explain": "Be due to = estar previsto para una fecha."}, {"id": "c1_198_5", "q": "Given the heavy traffic, they are ____ to miss the flight.", "options": ["bound", "due", "about"], "answer": 0, "explain": "Be bound to = seguro que (certeza)."}, {"id": "c1_198_6", "q": "The meeting is ____ to begin at 9 sharp.", "options": ["due", "bound", "likely"], "answer": 0, "explain": "Be due to = programado para una hora."}, {"id": "c1_198_7", "q": "The results are ____ to be announced tomorrow.", "options": ["due", "bound", "about"], "answer": 0, "explain": "Be due to be announced = están previstos para mañana."}, {"id": "c1_198_8", "q": "With such a talented team, they are ____ to win the championship.", "options": ["bound", "due", "about"], "answer": 0, "explain": "Be bound to win = seguro que ganan."}]});
+
+DATA.grammar.topics.push({"id": "c1_199", "emoji": "🗝️", "title": "199. Verbos semi-modales en registro formal: dare y need (como modales vs. léxicos)", "rule": "<b>Dare</b> y <b>need</b> pueden funcionar como <b>modales</b> (sin do, con <i>not</i>, seguidos de verbo base sin <i>to</i>: <i>He dare not say a word</i>; <i>You need not worry</i>) o como <b>verbos léxicos</b> (con do y to: <i>Do we need to book?</i>; <i>She hardly dared to complain</i>).<br>Ej.: <b>Need</b> we book in advance? / You <b>needn't buy</b> tickets. / <b>How dare he</b> speak to me like that!", "items": [{"id": "c1_199_1", "q": "He ____ not say a word during the whole meeting.", "options": ["dared", "dares", "dare"], "answer": 0, "explain": "Dare como modal: dare not + verbo base (say)."}, {"id": "c1_199_2", "q": "____ he dare speak to me like that!", "options": ["How", "Does", "Is"], "answer": 0, "explain": "Expresión fija: How dare he + verbo base!"}, {"id": "c1_199_3", "q": "You ____ not worry about the cost — it's covered.", "options": ["need", "dare", "must"], "answer": 0, "explain": "Need como modal (formal): need not + verbo base (worry)."}, {"id": "c1_199_4", "q": "She hardly ____ to complain about the food.", "options": ["dared", "dares", "dare"], "answer": 0, "explain": "Dare léxico (verbo normal): hardly dared to complain."}, {"id": "c1_199_5", "q": "____ we need to book in advance?", "options": ["Do", "Need", "Are"], "answer": 0, "explain": "Need léxico (con do): Do we need to book...?"}, {"id": "c1_199_6", "q": "No one ____ challenge his authority.", "options": ["dared", "dares", "daring"], "answer": 0, "explain": "Dare + verbo base sin to tras sujeto negativo: No one dared challenge."}, {"id": "c1_199_7", "q": "You needn't ____ the tickets — they're free.", "options": ["buy", "to buy", "buying"], "answer": 0, "explain": "Needn't + verbo base sin to: needn't buy."}, {"id": "c1_199_8", "q": "He wouldn't ____ admit that he was wrong.", "options": ["dare", "to dare", "daring"], "answer": 0, "explain": "Wouldn't dare + verbo base (admit)."}]});
+
+DATA.grammar.topics.push({"id": "c1_200", "emoji": "✂️", "title": "200. Elipsis verbal (omisión tras auxiliares y 'to')", "rule": "Para evitar repeticiones, se omite el verbo tras un auxiliar o tras <b>to</b>:<br>• <i>I'd love <b>to</b> (come), but I'm busy.</i><br>• <i>I can play the piano, but my brother <b>can't</b> (play).</i><br>• <i>— Have you finished? — Yes, I <b>have</b> (finished).</i> / <i>He didn't pass, but she <b>did</b> (pass).</i>", "items": [{"id": "c1_200_1", "q": "— Are you coming to the party? — I'd love ____, but I'm busy.", "options": ["to", "to come", "coming"], "answer": 0, "explain": "Elipsis tras 'to': I'd love to (come)."}, {"id": "c1_200_2", "q": "She asked me to help her, but I didn't want ____.", "options": ["to", "to help", "so"], "answer": 0, "explain": "Want to (help) — con to final."}, {"id": "c1_200_3", "q": "I can play the piano, but my brother ____.", "options": ["can't", "can't play", "doesn't"], "answer": 0, "explain": "Elipsis tras auxiliar modal: can't (play)."}, {"id": "c1_200_4", "q": "— Have you finished the report? — Yes, I ____.", "options": ["have", "have finished", "do"], "answer": 0, "explain": "Respuesta corta con el mismo auxiliar: Yes, I have."}, {"id": "c1_200_5", "q": "He didn't pass the exam, but she ____.", "options": ["did", "passed", "does"], "answer": 0, "explain": "Elipsis tras did: but she did (pass)."}, {"id": "c1_200_6", "q": "You can leave if you want ____.", "options": ["to", "to leave", "so"], "answer": 0, "explain": "Want to (leave)."}, {"id": "c1_200_7", "q": "— Did you enjoy the film? — Yes, I ____.", "options": ["did", "did enjoy", "enjoyed"], "answer": 0, "explain": "Respuesta corta con auxiliar: Yes, I did."}, {"id": "c1_200_8", "q": "I asked him to call me, but he forgot ____.", "options": ["to", "to call", "so"], "answer": 0, "explain": "Forget to (call) — elipsis tras to."}]});
+
+DATA.grammar.topics.push({"id": "c1_201", "emoji": "🔁", "title": "201. Sustitución nominal y verbal (one/ones, so, neither/nor, do so)", "rule": "Para no repetir:<br>• <b>one / ones</b> sustituyen a un sustantivo contable: <i>the blue <b>one</b>, bigger <b>ones</b></i>.<br>• <b>so</b> sustituye a una idea positiva: <i>I think <b>so</b></i>; <b>not</b> a una negativa: <i>I hope <b>not</b></i>.<br>• <b>neither/nor</b> y <b>so</b> en respuestas: <i>So have I. / Nor do I.</i><br>• <b>do so</b> sustituye a verbo + objeto: <i>She promised to help and she <b>did so</b>.</i>", "items": [{"id": "c1_201_1", "q": "— Is this your umbrella? — No, mine is the blue ____.", "options": ["one", "ones", "it"], "answer": 0, "explain": "One sustituye a un sustantivo contable singular (umbrella)."}, {"id": "c1_201_2", "q": "These shoes are too small; do you have bigger ____?", "options": ["ones", "one", "them"], "answer": 0, "explain": "Ones sustituye a un sustantivo plural (shoes)."}, {"id": "c1_201_3", "q": "— I think it's going to rain. — I ____ so.", "options": ["think", "do", "am"], "answer": 0, "explain": "I think so = creo que sí (so sustituye a la oración)."}, {"id": "c1_201_4", "q": "She promised to help us, and she ____ so.", "options": ["did", "made", "was"], "answer": 0, "explain": "Did so sustituye a verbo + objeto (helped us)."}, {"id": "c1_201_5", "q": "— I don't like coffee. — ____ do I.", "options": ["Nor", "So", "Either"], "answer": 0, "explain": "Nor do I = yo tampoco (inversión tras nor)."}, {"id": "c1_201_6", "q": "— I've finished my homework. — ____ have I.", "options": ["So", "Neither", "Nor"], "answer": 0, "explain": "So have I = yo también (inversión tras so)."}, {"id": "c1_201_7", "q": "He asked me to lock the door and I ____ so before leaving.", "options": ["did", "made", "was"], "answer": 0, "explain": "Did so = sustituye a 'lock the door'."}, {"id": "c1_201_8", "q": "— Will it rain tomorrow? — I hope ____.", "options": ["not", "no", "neither"], "answer": 0, "explain": "I hope not = espero que no."}]});
+
+DATA.grammar.topics.push({"id": "c1_202", "emoji": "⚖️", "title": "202. Conectores formales de concesión (albeit, notwithstanding, nevertheless, nonetheless)", "rule": "<b>Albeit</b> = aunque (va seguido de adjetivo, adverbio, participio o frase nominal, sin sujeto ni verbo).<br><b>Notwithstanding</b> = a pesar de (delante o detrás de un sustantivo).<br><b>Nevertheless / Nonetheless</b> = sin embargo / no obstante (adverbios de enlace, seguidos de coma).<br>Ej.: Completed, <b>albeit</b> late. / <b>Notwithstanding</b> the weather, we went out. / It was hard; <b>nevertheless</b>, we did it.", "items": [{"id": "c1_202_1", "q": "The task was completed, ____ late.", "options": ["albeit", "although", "despite"], "answer": 0, "explain": "Albeit + adjetivo/adverbio (late), sin sujeto ni verbo."}, {"id": "c1_202_2", "q": "____ the bad weather, the match went ahead.", "options": ["Notwithstanding", "Nevertheless", "Albeit"], "answer": 0, "explain": "Notwithstanding + sustantivo = a pesar de."}, {"id": "c1_202_3", "q": "It was a difficult decision. ____, we believe it was the right one.", "options": ["Nevertheless", "Albeit", "Whereas"], "answer": 0, "explain": "Nevertheless = sin embargo (adverbio de enlace)."}, {"id": "c1_202_4", "q": "The team played well; ____, they lost the match.", "options": ["nonetheless", "albeit", "whereas"], "answer": 0, "explain": "Nonetheless = no obstante."}, {"id": "c1_202_5", "q": "____ his lack of experience, he was offered the job.", "options": ["Notwithstanding", "Albeit", "Nevertheless"], "answer": 0, "explain": "Notwithstanding + sustantivo = a pesar de."}, {"id": "c1_202_6", "q": "The film was a success, ____ mixed reviews.", "options": ["albeit", "despite", "although"], "answer": 0, "explain": "Albeit + frase nominal (mixed reviews)."}, {"id": "c1_202_7", "q": "The new regulations, ____ controversial, were introduced last month.", "options": ["albeit", "although", "despite"], "answer": 0, "explain": "Albeit + adjetivo (controversial)."}, {"id": "c1_202_8", "q": "____ the financial difficulties, the project was completed on time.", "options": ["Notwithstanding", "Nevertheless", "Albeit"], "answer": 0, "explain": "Notwithstanding + sustantivo = a pesar de."}]});
+
+DATA.grammar.topics.push({"id": "c1_203", "emoji": "🔄", "title": "203. Conectores de contraste y paralelismo (whereas, while, conversely, on the contrary)", "rule": "<b>Whereas / While</b> = mientras que (contraste entre dos hechos paralelos).<br><b>Conversely</b> = a la inversa / por el contrario (invierte la perspectiva).<br><b>On the contrary</b> = al contrario (niega una afirmación previa).<br>Ej.: My brother loves football, <b>whereas</b> I prefer tennis. / High taxes discourage investment; <b>conversely</b>, low taxes may attract it.", "items": [{"id": "c1_203_1", "q": "My brother loves football, ____ I prefer tennis.", "options": ["whereas", "despite", "moreover"], "answer": 0, "explain": "Whereas = mientras que (contraste paralelo)."}, {"id": "c1_203_2", "q": "Some people enjoy winter sports; ____, others prefer the beach.", "options": ["conversely", "thus", "hence"], "answer": 0, "explain": "Conversely = a la inversa / por el contrario."}, {"id": "c1_203_3", "q": "You were late, ____ Tom was early.", "options": ["whereas", "unless", "so"], "answer": 0, "explain": "Whereas contrapone dos hechos paralelos."}, {"id": "c1_203_4", "q": "He isn't lazy. ____, he's one of the hardest-working people I know.", "options": ["On the contrary", "Conversely", "Whereas"], "answer": 0, "explain": "On the contrary niega una afirmación previa."}, {"id": "c1_203_5", "q": "The north is industrial, ____ the south is mainly agricultural.", "options": ["whereas", "despite", "therefore"], "answer": 0, "explain": "Whereas = mientras que."}, {"id": "c1_203_6", "q": "High taxes discourage investment; ____, low taxes may attract it.", "options": ["conversely", "hence", "albeit"], "answer": 0, "explain": "Conversely = a la inversa."}, {"id": "c1_203_7", "q": "____ the earlier study focused on adults, this one examines children.", "options": ["Whereas", "Unless", "Therefore"], "answer": 0, "explain": "Whereas al inicio para contrastar dos estudios."}, {"id": "c1_203_8", "q": "— You must be tired. — ____, I've never felt more energetic!", "options": ["On the contrary", "Conversely", "Nevertheless"], "answer": 0, "explain": "On the contrary = al contrario (contrarresta lo dicho)."}]});
+
+DATA.grammar.topics.push({"id": "c1_204", "emoji": "➡️", "title": "204. Conectores de causa y consecuencia formal (thereby, whereby, hence, thus, consequently)", "rule": "<b>Thereby + verbo-ing</b> = de ese modo / con lo cual.<br><b>Whereby</b> = por medio del cual / mediante el cual (relativo).<br><b>Hence / Thus</b> = por lo tanto / de ahí (formales; hence + sustantivo o frase).<br><b>Consequently</b> = como consecuencia.<br>Ej.: Reduced costs, <b>thereby increasing</b> profits. / A system <b>whereby</b> employees could book online. / Overcrowded, and <b>hence</b> the need for better transport.", "items": [{"id": "c1_204_1", "q": "The company reduced its costs, ____ increasing its profits.", "options": ["thereby", "whereby", "hence"], "answer": 0, "explain": "Thereby + verbo-ing = con lo cual / de ese modo."}, {"id": "c1_204_2", "q": "They introduced a new system ____ employees could book holidays online.", "options": ["whereby", "thereby", "hence"], "answer": 0, "explain": "Whereby = por medio del cual (relativo)."}, {"id": "c1_204_3", "q": "The weather was terrible; ____, the event was cancelled.", "options": ["consequently", "albeit", "whereas"], "answer": 0, "explain": "Consequently = como consecuencia."}, {"id": "c1_204_4", "q": "He didn't study for the exam and ____ failed.", "options": ["thus", "albeit", "whereas"], "answer": 0, "explain": "Thus = por lo tanto."}, {"id": "c1_204_5", "q": "The city is overcrowded and ____ the need for better public transport.", "options": ["hence", "albeit", "whereas"], "answer": 0, "explain": "Hence + sustantivo = de ahí (la necesidad de...)."}, {"id": "c1_204_6", "q": "She arrived late, ____ missing the beginning of the film.", "options": ["thereby", "whereby", "hence"], "answer": 0, "explain": "Thereby + verbo-ing = con lo cual."}, {"id": "c1_204_7", "q": "It was a simple solution ____ everyone benefited.", "options": ["whereby", "thereby", "hence"], "answer": 0, "explain": "Whereby = mediante el cual (relativo)."}, {"id": "c1_204_8", "q": "The evidence was inconclusive; ____, no charges were brought.", "options": ["consequently", "nevertheless", "albeit"], "answer": 0, "explain": "Consequently = como consecuencia."}]});
+
+DATA.grammar.topics.push({"id": "c1_205", "emoji": "🔗", "title": "205. Preposiciones complejas y locuciones prepositivas (in light of, on behalf of, with regard to)", "rule": "Locuciones prepositivas formales:<br><b>In light of</b> = a la luz de / en vista de. <b>On behalf of</b> = en nombre de / de parte de. <b>With regard to</b> = en relación con / respecto a. <b>In the event of</b> = en caso de. <b>By means of</b> = por medio de. <b>In terms of</b> = en cuanto a. <b>In spite of</b> = a pesar de. <b>With the aim of</b> + verbo-ing = con el objetivo de.", "items": [{"id": "c1_205_1", "q": "____ new evidence, the case has been reopened.", "options": ["In light of", "In case of", "In spite"], "answer": 0, "explain": "In light of = a la luz de / en vista de."}, {"id": "c1_205_2", "q": "She accepted the award ____ the whole team.", "options": ["on behalf of", "in favour of", "with regard to"], "answer": 0, "explain": "On behalf of = en nombre de / de parte de."}, {"id": "c1_205_3", "q": "I'm writing ____ your recent application.", "options": ["with regard to", "in light of", "by means of"], "answer": 0, "explain": "With regard to = en relación con."}, {"id": "c1_205_4", "q": "____ fire, leave the building immediately.", "options": ["In the event of", "In light of", "On behalf of"], "answer": 0, "explain": "In the event of = en caso de."}, {"id": "c1_205_5", "q": "The data can be transmitted ____ a secure network.", "options": ["by means of", "on behalf of", "in case of"], "answer": 0, "explain": "By means of = por medio de."}, {"id": "c1_205_6", "q": "____ terms of quality, this product is superior to the others.", "options": ["In", "On", "With"], "answer": 0, "explain": "In terms of = en cuanto a."}, {"id": "c1_205_7", "q": "____ all the delays, the project was completed on time.", "options": ["In spite of", "In light of", "In the event of"], "answer": 0, "explain": "In spite of = a pesar de."}, {"id": "c1_205_8", "q": "The new policy was introduced ____ improving customer service.", "options": ["with the aim of", "on behalf of", "in the event of"], "answer": 0, "explain": "With the aim of + verbo-ing = con el objetivo de."}]});
+
+DATA.grammar.topics.push({"id": "c1_206", "emoji": "🎨", "title": "206. Orden de los adjetivos múltiples (OSASCOMP: Opinión, Tamaño, Edad, Forma, Color, Origen, Material, Propósito)", "rule": "Cuando varios adjetivos modifican a un sustantivo, el orden habitual es <b>OSASCOMP</b>:<br><b>O</b>pinión · <b>S</b>ize (tamaño) · <b>A</b>ge (edad) · <b>S</b>hape (forma) · <b>C</b>olor · <b>O</b>rigin (origen) · <b>M</b>aterial · <b>P</b>urpose (propósito).<br>Ej.: a <b>beautiful old wooden</b> table / a <b>lovely little country</b> house / <b>two comfortable new leather</b> chairs.", "items": [{"id": "c1_206_1", "q": "She bought a ____ table.", "options": ["beautiful old wooden", "old beautiful wooden", "wooden beautiful old"], "answer": 0, "explain": "Orden OSASCOMP: opinión + edad + material."}, {"id": "c1_206_2", "q": "He lives in a ____ house.", "options": ["lovely little country", "little lovely country", "country lovely little"], "answer": 0, "explain": "Opinión (lovely) + tamaño (little) + tipo/origen (country)."}, {"id": "c1_206_3", "q": "They have a ____ dog.", "options": ["friendly big black", "big friendly black", "black big friendly"], "answer": 0, "explain": "Opinión (friendly) + tamaño (big) + color (black)."}, {"id": "c1_206_4", "q": "I bought two ____ chairs.", "options": ["comfortable new leather", "new comfortable leather", "leather new comfortable"], "answer": 0, "explain": "Opinión + edad + material."}, {"id": "c1_206_5", "q": "She wore a ____ dress.", "options": ["stunning red silk", "red stunning silk", "silk stunning red"], "answer": 0, "explain": "Opinión + color + material."}, {"id": "c1_206_6", "q": "It was a ____ building.", "options": ["tall modern glass", "modern tall glass", "glass tall modern"], "answer": 0, "explain": "Tamaño (tall) + edad (modern) + material (glass)."}, {"id": "c1_206_7", "q": "He's a ____ man.", "options": ["charming young French", "young charming French", "French charming young"], "answer": 0, "explain": "Opinión + edad + origen."}, {"id": "c1_206_8", "q": "We stayed in a ____ cottage.", "options": ["pretty little stone", "little pretty stone", "stone pretty little"], "answer": 0, "explain": "Opinión + tamaño + material."}]});
+
+DATA.grammar.topics.push({"id": "c1_207", "emoji": "🌡️", "title": "207. Gradabilidad de adjetivos (adjetivos graduables vs. extremos/absolutos y sus adverbios)", "rule": "Los adjetivos <b>graduables</b> (good, cold, tired, difficult) aceptan intensificadores de grado: <i>very, really, quite, fairly, slightly, a bit</i>.<br>Los adjetivos <b>extremos o absolutos</b> (fantastic, exhausted, spotless, perfect, delicious, amazing) ya expresan el grado máximo y se intensifican con <i>absolutely, completely, totally, utterly</i> (no con <i>very</i>).<br>Ej.: <b>really good</b> / <b>fairly cold</b> — <b>absolutely fantastic</b> / <b>completely exhausted</b>.", "items": [{"id": "c1_207_1", "q": "The film was ____ good — I'd definitely recommend it.", "options": ["really", "absolutely", "completely"], "answer": 0, "explain": "Good es graduable: se intensifica con really/very/quite."}, {"id": "c1_207_2", "q": "The film was ____ fantastic.", "options": ["absolutely", "slightly", "fairly"], "answer": 0, "explain": "Fantastic es extremo: absolutely fantastic."}, {"id": "c1_207_3", "q": "The soup was ____ delicious.", "options": ["absolutely", "a bit", "fairly"], "answer": 0, "explain": "Delicious es extremo: absolutely delicious."}, {"id": "c1_207_4", "q": "I'm ____ exhausted after the trip.", "options": ["completely", "very", "quite"], "answer": 0, "explain": "Exhausted es extremo: completely/totally/absolutely."}, {"id": "c1_207_5", "q": "It's ____ cold today, but it was colder yesterday.", "options": ["fairly", "absolutely", "completely"], "answer": 0, "explain": "Cold es graduable: fairly/quite/very."}, {"id": "c1_207_6", "q": "The room was ____ spotless.", "options": ["absolutely", "very", "rather"], "answer": 0, "explain": "Spotless es extremo: absolutely spotless."}, {"id": "c1_207_7", "q": "The test was ____ difficult, so most students passed.", "options": ["fairly", "absolutely", "completely"], "answer": 0, "explain": "Difficult es graduable: fairly difficult."}, {"id": "c1_207_8", "q": "The ending of the film was ____ perfect.", "options": ["absolutely", "slightly", "fairly"], "answer": 0, "explain": "Perfect es extremo: absolutely perfect."}]});
 
 const PRACTICE = {
   r1: { section: 'reading', partId: 'r1', label: 'Reading · Part 1 (Multiple-choice cloze)', btn: 'Part 1' },
@@ -2525,8 +2569,6 @@ function renderExamSection() {
   $('#btnSubmitSection').textContent = out.submit;
   const content = $('#examContent');
   content.innerHTML = out.html;
-  content.insertAdjacentHTML('beforeend', '<div class="btn-row no-print" style="justify-content:center;margin:28px 0;padding:16px;border-top:1px solid var(--border)"><button type="button" class="btn primary lg" id="btnFinishAtEnd">' + esc(out.submit) + '</button></div>');
-  $('#btnFinishAtEnd', content).addEventListener('click', () => submitCurrentSection(false));
   $$('textarea[data-writing]', content).forEach(t => updateWordCount(t.dataset.writing));
   renderPalette();
   refreshAudioButtons();
@@ -2627,15 +2669,7 @@ function warnUnload(e) {
   }
 }
 function quitExam() {
-  const attempt = state.attempt;
   if (!leaveExamIfNeeded()) return;
-  if (attempt) {
-    if (attempt.kind === 'full' && attempt.section) {
-      const ids = Array.isArray(state.renderedIds) ? state.renderedIds : [];
-      if (ids.length && countUnanswered(ids) < ids.length) markCompletedExamSection(attempt, attempt.section);
-    }
-    sendGradeProgress(attempt, true);
-  }
   goHome();
 }
 
@@ -2646,9 +2680,6 @@ function submitCurrentSection(auto) {
     let un = (a.section === 'reading' || a.section === 'listening') ? countUnanswered(state.renderedIds) : 0;
     if (a.section === 'reading') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Reading. ¿Entregar?' : '¿Entregar Reading & Use of English?')) return;
-      Timer.stop();
-      markCompletedExamSection(a, 'reading');
-      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'listening';
       a.remainingMs = null;
@@ -2657,9 +2688,6 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else if (a.section === 'listening') {
       if (!auto && !confirm(un > 0 ? 'Hay ' + un + ' pregunta(s) sin responder en Listening. ¿Entregar?' : '¿Entregar Listening?')) return;
-      Timer.stop();
-      markCompletedExamSection(a, 'listening');
-      sendGradeProgress(a, !auto);
       stopAllAudio();
       a.section = 'speaking';
       a.remainingMs = null;
@@ -2668,7 +2696,6 @@ function submitCurrentSection(auto) {
       renderExamSection();
     } else {
       if (!auto && !confirm('¿Finalizar el examen y ver resultados?')) return;
-      markCompletedExamSection(a, 'speaking');
       finishFullExam(a, auto);
     }
   } else if (a.kind === 'practice') {
@@ -2684,7 +2711,6 @@ function finishFullExam(a, auto) {
   a.section = null;
   a.deadline = null;
   a.date = a.date || new Date().toISOString();
-  sendGradeProgress(a, !auto);
   state.attempt = null;
   state.target = null;
   clearDraft();
@@ -2692,7 +2718,7 @@ function finishFullExam(a, auto) {
   upsertHistory(a);
   window.removeEventListener('beforeunload', warnUnload);
   state.submitting = false;
-  showResults(a, true);
+  showResults(a);
   if (auto) toast('Se acabó el tiempo: la sección se ha entregado automáticamente.', 3800);
 }
 function finishPractice(a) {
@@ -2702,13 +2728,12 @@ function finishPractice(a) {
   Timer.stop();
   a.done = true;
   a.date = new Date().toISOString();
-  sendGradeProgress(a, true);
   state.attempt = null;
   state.target = null;
   Rec.reset();
   upsertHistory(a);
   state.submitting = false;
-  showResults(a, true);
+  showResults(a);
 }
 function countUnanswered(ids) {
   const t = state.target;
@@ -2975,7 +3000,7 @@ function grammarReviewHTML(attempt) {
   return html;
 }
 
-function showResults(attempt, allowGradeRegistration = false) {
+function showResults(attempt) {
   stopAllAudio();
   Timer.stop();
   Rec.reset();
@@ -2983,27 +3008,14 @@ function showResults(attempt, allowGradeRegistration = false) {
   state.target = null;
   const a = normalizeAttempt(attempt) || attempt;
   state.resultsAttempt = a;
-  renderResults(a, allowGradeRegistration);
+  renderResults(a);
 }
-function renderResults(attempt, allowGradeRegistration = false) {
+function renderResults(attempt) {
   const s = computeSummary(attempt);
   attempt.summary = s;
   const body = $('#resultsBody');
   if (!body) return;
-  let html = '';
-  if (allowGradeRegistration) {
-    const identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : { name: '', email: '' };
-    html += '<form id="gradeRegistrationForm" class="res-block no-print" style="margin-bottom:16px">'
-      + '<h3>Guardar o actualizar avance en Google Sheets</h3>'
-      + '<p class="muted small" style="margin:8px 0 12px">El nombre es obligatorio y el correo es opcional. Los avances de este intento se actualizan en una sola fila.</p>'
-      + '<label for="gradeStudentName">Nombre</label>'
-      + '<input id="gradeStudentName" name="name" type="text" autocomplete="name" maxlength="100" required value="' + esc(identity.name) + '" style="display:block;width:min(100%,420px);margin:6px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
-      + '<label for="gradeStudentEmail">Correo electrónico (opcional)</label>'
-      + '<input id="gradeStudentEmail" name="email" type="email" autocomplete="email" value="' + esc(identity.email) + '" style="display:block;width:min(100%,420px);margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">'
-      + '<div class="btn-row"><button type="submit" class="btn primary" id="btnRegisterGrade">Guardar / actualizar</button>'
-      + '<span id="gradeSubmitStatus" class="fineprint" role="status" aria-live="polite"></span></div></form>';
-  }
-  html += '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
+  let html = '<div id="resSummary">' + summaryHTML(attempt, s) + '</div>';
   html += '<div class="btn-row no-print" style="margin:0 0 16px">'
     + '<button type="button" class="btn primary" id="btnPrintReport">🖨️ Imprimir informe</button>'
     + '<button type="button" class="btn" id="btnResultsHome">Volver al inicio</button>'
@@ -3031,7 +3043,6 @@ function renderResults(attempt, allowGradeRegistration = false) {
   body.innerHTML = html;
   showView('results');
   bindResultsButtons(attempt);
-  if (allowGradeRegistration) bindGradeRegistration(attempt);
 }
 function bindResultsButtons(attempt) {
   const p = $('#btnPrintReport');
@@ -3040,141 +3051,6 @@ function bindResultsButtons(attempt) {
   if (h) h.addEventListener('click', goHome);
   const hi = $('#btnResultsHistory');
   if (hi) hi.addEventListener('click', openHistory);
-}
-function bindGradeRegistration(attempt) {
-  const form = $('#gradeRegistrationForm');
-  if (!form) return;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const nameField = $('#gradeStudentName', form);
-    const emailField = $('#gradeStudentEmail', form);
-    const name = nameField.value.trim();
-    nameField.setCustomValidity(name ? '' : 'Escribe el nombre del estudiante.');
-    emailField.value = emailField.value.trim();
-    if (!form.reportValidity()) return;
-    gradeIdentity = { attemptId: attempt.id, name, email: emailField.value };
-    sendGradePayload(attempt, gradeIdentity, $('#btnRegisterGrade', form), $('#gradeSubmitStatus', form));
-  });
-}
-function markCompletedExamSection(attempt, section) {
-  const sections = ['reading', 'listening', 'speaking'];
-  const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
-  const index = sections.indexOf(section);
-  if (index >= 0) sections.slice(0, index).forEach(name => completed.add(name));
-  completed.add(section);
-  attempt.completedSections = sections.filter(name => completed.has(name));
-}
-function gradeProgressPayload(attempt, identity) {
-  const summary = computeSummary(attempt);
-  const areas = [];
-  let stateLabel, note, score = '', percentage = '';
-
-  if (attempt.kind === 'full') {
-    const completed = new Set(Array.isArray(attempt.completedSections) ? attempt.completedSections : []);
-    const parts = [
-      ['reading', 'Reading', summary.reading],
-      ['listening', 'Listening', summary.listening],
-      ['writing', 'Writing', summary.writing],
-      ['speaking', 'Speaking', summary.speaking]
-    ];
-    parts.forEach(([key, label, result]) => {
-      const evaluated = key === 'writing' || key === 'speaking'
-        ? result && result.complete
-        : completed.has(key);
-      if (evaluated && result && Number.isFinite(result.pct)) areas.push({ label, result });
-    });
-
-    if (summary.complete) {
-      percentage = Math.round(summary.overallPct);
-      score = summary.overallScale;
-      note = summary.grade ? summary.grade.label + ' · ' + summary.overallScale + '/210' : summary.badge;
-      stateLabel = attempt.done ? 'Completo' : 'En progreso';
-    } else {
-      percentage = areas.length
-        ? Math.round(areas.reduce((total, area) => total + area.result.pct, 0) / areas.length)
-        : '';
-      score = percentage === '' ? '' : percentage + '% parcial';
-      note = percentage === '' ? 'Sin nota evaluada todavía' : 'Parcial · ' + percentage + '% de las áreas evaluadas';
-      stateLabel = attempt.done ? 'Incompleto al finalizar' : 'En progreso';
-    }
-  } else {
-    const hasScore = summary.complete && Number.isFinite(summary.pct);
-    percentage = hasScore ? Math.round(summary.pct) : '';
-    score = hasScore && summary.raw != null && summary.max
-      ? summary.raw + '/' + summary.max
-      : (percentage === '' ? '' : percentage + '%');
-    note = summary.badge || 'Sin nota evaluada todavía';
-    stateLabel = attempt.done && summary.complete ? 'Completo' : attempt.done ? 'Incompleto al finalizar' : 'En progreso';
-    areas.push({
-      label: attempt.label || attempt.practiceKey || attempt.kind,
-      result: hasScore ? { raw: summary.raw, max: summary.max, pct: percentage } : null
-    });
-  }
-
-  const type = attempt.label || (attempt.kind === 'full' ? 'Examen completo' : attempt.kind === 'grammar' ? 'Grammar Lab' : 'Práctica');
-  const detail = areas.map(area => area.result
-    ? area.label + ': ' + (area.result.raw != null && area.result.max ? area.result.raw + '/' + area.result.max + ' · ' : '') + Math.round(area.result.pct) + '%'
-    : area.label + ': rúbrica pendiente').join('; ');
-  return {
-    estudiante: identity.name,
-    correo: identity.email,
-    tipo: 'C1 Advanced · ' + type,
-    estado: stateLabel,
-    nota: note,
-    puntaje: score,
-    porcentaje: percentage,
-    avance: detail,
-    intentoId: attempt.id
-  };
-}
-function sendGradePayload(attempt, identity, button, status) {
-  if (button) {
-    button.disabled = true;
-    status.textContent = 'Enviando actualización…';
-  }
-  const payload = gradeProgressPayload(attempt, identity);
-  gradeSubmissionQueue = gradeSubmissionQueue.catch(() => {}).then(() => fetch(GRADE_SUBMISSION_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  }));
-  gradeSubmissionQueue.then(() => {
-    if (button) {
-      button.textContent = 'Actualización enviada';
-      status.textContent = 'Confirma que la fila de este intento se actualizó en la pestaña NOTAS C1.';
-    } else {
-      toast('Se solicitó actualizar el avance en Google Sheets; verifica la fila en NOTAS C1.', 4200);
-    }
-  }).catch(() => {
-    if (button) {
-      button.disabled = false;
-      status.textContent = 'No se pudo enviar. Revisa Apps Script e inténtalo otra vez.';
-    } else {
-      toast('No se pudo enviar el avance. Revisa Apps Script.', 4200);
-    }
-  });
-}
-function sendGradeProgress(attempt, requestIdentity) {
-  let identity = gradeIdentity && gradeIdentity.attemptId === attempt.id ? gradeIdentity : null;
-  if (!identity && requestIdentity) {
-    const name = window.prompt('Para registrar el avance, escribe el nombre del estudiante. Si lo cancelas, podrás continuar sin registrar esta sección.');
-    if (name === null || !name.trim()) {
-      toast('Este avance no se registró porque falta el nombre; puedes continuar.');
-      return false;
-    }
-    let email = window.prompt('Correo electrónico opcional. Déjalo vacío si no deseas compartirlo.', '') || '';
-    email = email.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      email = '';
-      toast('El correo no parece válido; se enviará el avance sin correo.');
-    }
-    identity = { attemptId: attempt.id, name: name.trim(), email };
-    gradeIdentity = identity;
-  }
-  if (!identity) return false;
-  sendGradePayload(attempt, identity, null, null);
-  return true;
 }
 
 function ensureGrammarState() {
@@ -3251,8 +3127,7 @@ function submitGrammar() {
   g.active = false;
   state.target = null;
   upsertHistory(a);
-  sendGradeProgress(a, true);
-  showResults(a, true);
+  showResults(a);
 }
 
 function openHistory() {
@@ -3414,13 +3289,8 @@ function wireEvents() {
 function init() {
   Speech.init();
   applyTheme();
-  const grammarTotal = grammarCount();
   const sg = $('#statGrammar');
-  if (sg) sg.textContent = String(grammarTotal);
-  const sgTopicsHome = $('#statGrammarTopicsHome');
-  if (sgTopicsHome) sgTopicsHome.textContent = DATA.grammar.topics.length + ' temas';
-  const sgCountHome = $('#statGrammarCountHome');
-  if (sgCountHome) sgCountHome.textContent = grammarTotal + ' preguntas';
+  if (sg) sg.textContent = String(grammarCount());
   renderPracticeHome();
   renderResumeBanner();
   wireEvents();
